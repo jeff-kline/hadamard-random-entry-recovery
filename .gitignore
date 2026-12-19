@@ -1,0 +1,10 @@
+# Private working material (audits, frozen third-party texts, research notes) stays out of git.
+audit/
+build/
+*.aux
+*.log
+*.out
+*.toc
+.DS_Store
+# Lean build products
+lean/.lake/
