@@ -1,4 +1,5 @@
-import LocalCount.Level.Statements
+import LocalCount.Level.LawCompat
+import LocalCount.Level.EntropyExperimentProof
 
 /-!
 # Proposition 3.1, step 1 (round 15, plan item E6): the law and its mean size
@@ -74,11 +75,11 @@ theorem level_law_exists :
       ∃ μ : Law m, μ.meanCard ≤ 3 * Real.exp 1 * m * Real.exp (-(a / 4)) ∧
         ∀ τ : TypeT (Zset P S C) k P.u, Θ < τ.rate →
           β < μ.prob fun J => ¬ τ.Good L R β d₀ J := by
-  obtain ⟨a₀, C₃, h⟩ := entropy_experiment L
+  obtain ⟨a₀, C₃, h⟩ := entropy_experiment_proved L
   refine ⟨a₀, C₃, ?_⟩
   intro m t P S aS C hC k hk hu w a ha R β d₀ c Θ
   have hent := h m t P S aS C hC k hk hu ha
-  obtain ⟨μ, hperm, hμ⟩ := law_exists L P S C k C₃ hk hent
+  obtain ⟨μ, hperm, hμ⟩ := law_exists_c L P S C k C₃ hk hent
   refine ⟨μ, ?_, hμ⟩
   have hm : 0 < m := lt_of_lt_of_le (by norm_num) P.two_le_m
   have hw : 0 < w := by

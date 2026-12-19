@@ -124,3 +124,5 @@ import LocalCount
 #print axioms LocalCount.Level.level_law_exists
 #print axioms LocalCount.Level.round_bad_empty
 #print axioms LocalCount.Level.anchor_mem_outLists
+#print axioms LocalCount.Level.law_exists_c
+#print axioms LocalCount.Level.sdiff_bound
