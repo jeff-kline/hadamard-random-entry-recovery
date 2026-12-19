@@ -52,13 +52,10 @@ lemma l1_le_normSq {m : ℕ} (x : IVec m) : (l1 x : ℤ) ≤ normSq x := by
   push_cast
   apply Finset.sum_le_sum
   intro i _
-  have h := Int.natAbs_sq (x i)
-  rcases Nat.eq_zero_or_pos (x i).natAbs with h0 | h0
-  · rw [h0]
-    have : (0 : ℤ) ≤ x i ^ 2 := sq_nonneg _
-    simpa using this
-  · have h1 : (1 : ℤ) ≤ ((x i).natAbs : ℤ) := by exact_mod_cast h0
-    nlinarith
+  by_cases h0 : x i = 0
+  · simp [h0]
+  · have h1 : (1 : ℤ) ≤ |x i| := Int.one_le_abs h0
+    nlinarith [sq_abs (x i), abs_nonneg (x i)]
 
 lemma l1_add_le {N : ℕ} (x y : Fin N → ℤ) : l1 (x + y) ≤ l1 x + l1 y := by
   unfold l1
