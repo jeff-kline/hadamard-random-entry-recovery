@@ -1,4 +1,5 @@
 import LocalCount.Defs
+import LocalCount.L1.Prediction
 import LocalCount.L1.CountPredict
 import LocalCount.L1.Pigeonhole
 import LocalCount.L1.Distance
@@ -84,7 +85,7 @@ theorem prediction_of_local {C : ℝ} (hC : LocalCountBound C) {n : ℕ} (hn : 2
     (hb : b < n ^ 2) :
     Real.log F.card ≤ b * Real.log 2 + Real.log ((n : ℝ) ^ 2 + 1) +
       C * (n + ((n : ℝ) ^ 2 - b) * predErr F b) / Real.log n := by
-  sorry
+  exact L1.prediction_aux hC hn F hF hne hb
 
 /-- **Corollary 1.6, direction ⇒ (unconditional).** Let `S` be an infinite set of orders with
 `𝓗_n ≠ ∅`. If `log |𝓗_n| = o(N_n)` along `S`, there are `b_n = o(N_n)` with `e_{b_n}(𝓗_n) → 0`
