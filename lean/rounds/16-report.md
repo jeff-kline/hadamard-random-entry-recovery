@@ -5,7 +5,7 @@ CI runs used: 5 of 14.
 * 50535419167 (full chain; failed: two `Option.noConfusion` uses)
 * 50537272651 (failed: missing type ascription `Rep m k` in `hk_core`)
 * 50538586122 (SUCCESS: all new lemmas and `one_level_proved` with standard axioms)
-* final run on commit 0bc4bc1 (delegation from `Level/Statements.lean`): see the end of this file.
+* 50541184291 (commit 0bc4bc1, delegation from `Level/Statements.lean`): SUCCESS, 26m50s (close to the 30-minute workflow timeout).
 
 ## New files (all under `lean/LocalCount/Level/`, imported from `LocalCount.lean`, audit lines added)
 * `LawCompat.lean`: `law_exists_c`, a copy of the proof of the pinned `law_exists` (same statement), so the one-level chain does not import `Statements.lean`. `OneLevelLaw.lean` now imports `LawCompat` and `EntropyExperimentProof` instead of `Statements`.
@@ -50,6 +50,9 @@ CI runs used: 5 of 14.
 * `Level/Statements.lean` diff (statement text unchanged, byte-identical to `one_level_proved`):
   * `import LocalCount.Level.OneLevelProved` added after `import LocalCount.Level.EntropyExperimentProof`;
   * `sorry` of `one_level` replaced by `exact one_level_proved L`.
+
+## Final axioms (run 50541184291)
+`one_level` and `one_level_proved`: `[propext, Classical.choice, Quot.sound]`. `local_count` still has `sorryAx`. Note the CI job now takes about 27 minutes of the 30-minute limit; consider raising `timeout-minutes` (`.github/` is pinned, not edited).
 
 ## Remaining work
 `one_level` is closed. The import closure of `LocalCount.Level.Statements` contains no placeholder. What remains for L3 (not this round): the proof of Theorem 1.1 / Proposition 5.2 consumers (`local_count`, still `sorry`), which use `one_level` and `entropy_experiment`.
