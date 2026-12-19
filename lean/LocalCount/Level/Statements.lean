@@ -1,4 +1,6 @@
 import LocalCount.Level.Defs
+import LocalCount.Level.Proofs.Fibres
+import LocalCount.Level.Proofs.Minimax
 
 /-!
 # Pinned statements, tiers L2–L3 (milestone L0: statements only)
@@ -38,7 +40,7 @@ of dimension `r` and all entries are at most `b` in absolute value, then `|F| �
 theorem fibres {m : ℕ} (F : Finset (IVec m)) (X : Sub m) (b : ℕ)
     (hdiff : ∀ y ∈ F, ∀ y' ∈ F, toVec y - toVec y' ∈ X) (hbox : F ⊆ box m b) :
     F.card ≤ (2 * b + 1) ^ dim X := by
-  sorry
+  exact Proofs.fibres_aux F X b hdiff hbox
 
 /-- **Lemma 2.9 (rank under coordinate extension).** Let `R > 1`, `V` rational, `J ⊆ K ⊆ [m]`
 with `|K \ J| ≤ w`, and `dim U_R(V ∩ E_J) ≤ d₀`. Then `dim U_{√R}(V ∩ E_K) ≤ 2(w + d₀)`. -/
@@ -111,7 +113,137 @@ theorem law_exists {m t : ℕ} (P : RowProblem m t) (S : Finset (Fin t))
     ∃ μ : Law m, (∀ J, μ.w J ≠ 0 → (J.card : ℝ) ≤ 3 * c * w * Real.exp (a / 4)) ∧
       ∀ τ : TypeT (Zset P S C) k P.u, Θ < τ.rate →
         β < μ.prob fun J => ¬ τ.Good L R β d₀ J := by
-  sorry
+  intro w a R β d₀ c Θ hent
+  have hperm0 : (∅ : Finset (Fin m)).card ≤ 0 := by simp
+  by_cases ha : a < 0
+  · have hβ : β < 0 := by
+      show a ^ (-(3 : ℝ)) < 0
+      rw [show (-(3 : ℝ)) = -((3 : ℕ) : ℝ) by norm_num, Real.rpow_neg_natCast]
+      apply inv_lt_zero.mpr
+      have e : a ^ 3 = a * (a * a) := by ring
+      rw [e]
+      exact mul_neg_of_neg_of_nonneg ha (mul_self_nonneg a)
+    refine ⟨⟨fun J => if J = ∅ then 1 else 0, fun J => by split_ifs <;> norm_num, ?_⟩, ?_, ?_⟩
+    · simp
+    · intro J hJ
+      have : J = ∅ := by by_contra h; exact hJ (by simp [h])
+      subst this
+      simp only [Finset.card_empty, Nat.cast_zero]
+      positivity
+    · intro τ _
+      refine lt_of_lt_of_le hβ ?_
+      exact Finset.sum_nonneg (fun J _ => by
+        split_ifs
+        · split_ifs <;> norm_num
+        · exact le_rfl)
+  · push_neg at ha
+    -- finiteness of the type of types
+    have hfin : Finite (TypeT (Zset P S C) k P.u) :=
+      Finite.of_injective
+        (fun τ : TypeT (Zset P S C) k P.u =>
+          (⟨τ.reps, Finset.mem_powerset.mpr τ.sub⟩ :
+            ↥((Level.reps (Zset P S C) k P.u).powerset)))
+        (by
+          intro τ1 τ2 h
+          cases τ1; cases τ2
+          simp only [Subtype.mk.injEq] at h
+          subst h; rfl)
+    let ι := {τ : TypeT (Zset P S C) k P.u // Θ < τ.rate}
+    let κ := {J : Finset (Fin m) // (J.card : ℝ) ≤ 3 * c * w * Real.exp (a / 4)}
+    haveI : Finite ι := Subtype.finite
+    haveI : Fintype ι := Fintype.ofFinite ι
+    haveI : Fintype κ := Fintype.ofFinite κ
+    have hwnn : 0 ≤ 3 * (c : ℝ) * w * Real.exp (a / 4) := by positivity
+    haveI : Nonempty κ := ⟨⟨∅, by simpa using hwnn⟩⟩
+    have hlt : ∀ ν ∈ stdSimplex ℝ ι, ∃ j : κ,
+        β < ∑ i : ι, if ¬ i.1.Good L R β d₀ j.1 then ν i else 0 := by
+      intro ν hν
+      by_contra hcon
+      push_neg at hcon
+      let ν' : TypeDist (Zset P S C) k P.u :=
+        { supp := (Finset.univ : Finset ι).image Subtype.val
+          wt := fun τ => if h : Θ < τ.rate then ν ⟨τ, h⟩ else 0
+          nonneg := fun τ => by
+            by_cases h : Θ < τ.rate
+            · simp only [h, dif_pos]; exact hν.1 _
+            · simp [h]
+          sum_one := by
+            rw [Finset.sum_image (fun x _ y _ h => Subtype.ext h)]
+            have : ∀ i : ι, (if h : Θ < i.1.rate then ν ⟨i.1, h⟩ else 0) = ν i := by
+              intro i; simp [i.2]
+            simp only [this]
+            exact hν.2 }
+      have hbad : ∀ J : Finset (Fin m), (J.card : ℝ) ≤ 3 * c * w * Real.exp (a / 4) →
+          (∑ τ ∈ ν'.supp, if τ.Good L R β d₀ J then 0 else ν'.wt τ) ≤ β := by
+        intro J hJ
+        have h1 := hcon ⟨J, hJ⟩
+        have : (∑ τ ∈ ν'.supp, if τ.Good L R β d₀ J then 0 else ν'.wt τ)
+            = ∑ i : ι, if ¬ i.1.Good L R β d₀ J then ν i else 0 := by
+          show (∑ τ ∈ (Finset.univ : Finset ι).image Subtype.val, _) = _
+          rw [Finset.sum_image (fun x _ y _ h => Subtype.ext h)]
+          apply Finset.sum_congr rfl
+          intro i _
+          by_cases hg : i.1.Good L R β d₀ J
+          · simp [hg]
+          · simp [hg, i.2]
+        rw [this]; exact h1
+      have hE := hent ν' hbad
+      have hsum : (∑ τ ∈ ν'.supp, ν'.wt τ * τ.rate) = ∑ i : ι, ν i * i.1.rate := by
+        show (∑ τ ∈ (Finset.univ : Finset ι).image Subtype.val, _) = _
+        rw [Finset.sum_image (fun x _ y _ h => Subtype.ext h)]
+        apply Finset.sum_congr rfl
+        intro i _
+        simp [i.2]
+      rw [hsum] at hE
+      -- Θ₃ ≤ Θ
+      have hHk : 0 ≤ Hk P S C (k * c) := by
+        unfold Hk
+        exact div_nonneg (Real.log_natCast_nonneg _) (by positivity)
+      have hrp : 0 ≤ a ^ (-(1 : ℝ) / 3) := Real.rpow_nonneg ha _
+      have hΘ : (1 + C₃ * a ^ (-(1 : ℝ) / 3)) * Hk P S C (k * c) + C₃ * a ^ (-(1 : ℝ) / 3) ≤ Θ := by
+        show _ ≤ (1 + (C₃ + 1) * a ^ (-(1 : ℝ) / 3)) * Hk P S C (k * c) +
+          (C₃ + 1) * a ^ (-(1 : ℝ) / 3)
+        nlinarith [mul_nonneg hrp hHk]
+      have hpos : 0 < ∑ i : ι, ν i * (i.1.rate - Θ) := by
+        apply Finset.sum_pos'
+        · intro i _; exact mul_nonneg (hν.1 i) (by linarith [i.2])
+        · by_contra hno
+          push_neg at hno
+          have h0 : ∀ i : ι, ν i = 0 := by
+            intro i
+            have := hno i (Finset.mem_univ _)
+            have h2 : 0 < i.1.rate - Θ := by linarith [i.2]
+            nlinarith [hν.1 i]
+          have := hν.2
+          simp [h0] at this
+      have hsplit : ∑ i : ι, ν i * (i.1.rate - Θ) = (∑ i : ι, ν i * i.1.rate) - Θ := by
+        simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hν.2, one_mul]
+      linarith
+    obtain ⟨μ', hμ', hμ⟩ := minimax_aux (fun (i : ι) (j : κ) => ¬ i.1.Good L R β d₀ j.1) β hlt
+    let p : Finset (Fin m) → Prop := fun J => (J.card : ℝ) ≤ 3 * c * w * Real.exp (a / 4)
+    have hsumP : ∀ F : Finset (Fin m) → ℝ, (∀ J, ¬ p J → F J = 0) →
+        ∑ J, F J = ∑ j : κ, F j.1 := by
+      intro F hF
+      rw [← Finset.sum_subtype (Finset.univ.filter p) (by simp) F]
+      exact (Finset.sum_filter_of_ne (fun J _ hne => by
+        by_contra h; exact hne (hF J h))).symm
+    let wμ : Finset (Fin m) → ℝ := fun J => if h : p J then μ' ⟨J, h⟩ else 0
+    have hwμ : ∀ j : κ, wμ j.1 = μ' j := by intro j; simp [wμ, j.2]
+    refine ⟨⟨wμ, fun J => ?_, ?_⟩, ?_, ?_⟩
+    · by_cases h : p J
+      · simp only [wμ, h, dif_pos]; exact hμ'.1 _
+      · simp [wμ, h]
+    · rw [hsumP wμ (fun J h => by simp [wμ, h])]
+      simp only [hwμ]; exact hμ'.2
+    · intro J hJ
+      by_contra h
+      exact hJ (by simp [wμ, h])
+    · intro τ hτ
+      have h := hμ ⟨τ, hτ⟩
+      show β < ∑ J, if ¬ τ.Good L R β d₀ J then wμ J else 0
+      rw [hsumP _ (fun J hJ => by simp [wμ, hJ])]
+      simpa [hwμ] using h
+
 
 /-- **Proposition 3.1 (one level).** There are absolute constants `a₀ ≥ 3` and `C₂` such that:
 in the row problem let `u ≥ m^{9/10}`, `k ≥ 1`, `w = ku`, `a = log(em/w) ≥ a₀`, `R = 2a²`, `ε = a⁻⁶`,
