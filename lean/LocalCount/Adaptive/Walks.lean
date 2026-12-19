@@ -58,7 +58,7 @@ lemma card_monotone_le (s T : ℕ) (hT : 1 ≤ T) :
           funext i
           have := congrFun (e1.trans e2.symm) i
           apply Fin.ext
-          simp only at this
+          try simp only at this
           omega
     _ = 2 ^ (s + T - 1) := by rw [card_powerset, card_range]
 
@@ -83,7 +83,7 @@ lemma isWalk_snoc (R : Finset X) {s : ℕ} (x' : Fin (s + 1) → X) (y : X) :
           ≠ (Fin.snoc (α := fun _ => X) x' y : Fin (s + 1 + 1) → X) i.succ)
       ↔ (∀ i : Fin s, x' i.castSucc ≠ x' i.succ) ∧ x' (Fin.last s) ≠ y := by
     rw [Fin.forall_fin_succ']
-    simp [Fin.succ_castSucc, Fin.succ_last]
+    simp only [Fin.succ_castSucc, Fin.snoc_castSucc, Fin.succ_last, Fin.snoc_last]
   unfold IsWalk
   rw [h0, hstep]
   tauto
@@ -91,7 +91,8 @@ lemma isWalk_snoc (R : Finset X) {s : ℕ} (x' : Fin (s + 1) → X) (y : X) :
 lemma stepSum_snoc (a : X → X → ℝ) {s : ℕ} (x' : Fin (s + 1) → X) (y : X) :
     stepSum a (Fin.snoc (α := fun _ => X) x' y : Fin (s + 1 + 1) → X)
       = stepSum a x' + a (x' (Fin.last s)) y := by
-  simp [stepSum, Fin.sum_univ_castSucc, Fin.succ_castSucc, Fin.succ_last]
+  simp only [stepSum, Fin.sum_univ_castSucc, Fin.succ_castSucc, Fin.snoc_castSucc, Fin.succ_last,
+    Fin.snoc_last]
 
 lemma sum_fin_one {β : Type*} [AddCommMonoid β] (F : (Fin 1 → X) → β) :
     ∑ x, F x = ∑ y : X, F (fun _ => y) := by
@@ -168,7 +169,7 @@ lemma walk_sum_le (a : X → X → ℝ) (lam : ℝ)
               (Fin.snoc (α := fun _ => X) x' y : Fin (s + 1 + 1) → X))) else 0)
             = if z ≠ y then c * (Real.exp (-(lam * a z y)) * Real.exp (-(lam * a z y))) else 0 := by
           intro y
-          rw [isWalk_snoc, stepSum_snoc]
+          rw [isWalk_snoc, stepSum_snoc, ← hz]
           by_cases hy : z = y
           · simp [hy]
           · have : Real.exp (-(2 * lam * (stepSum a x' + a z y)))
@@ -180,7 +181,11 @@ lemma walk_sum_le (a : X → X → ℝ) (lam : ℝ)
         simp only [hterm]
         have hz0 : (if z ≠ z then c * (Real.exp (-(lam * a z z)) * Real.exp (-(lam * a z z))) else 0)
             = 0 := by simp
-        rw [← Finset.sum_erase _ hz0]
+        have hs : ∑ x ∈ (univ : Finset X).erase z,
+            (if z ≠ x then c * (Real.exp (-(lam * a z x)) * Real.exp (-(lam * a z x))) else 0)
+            = ∑ x : X, (if z ≠ x then c * (Real.exp (-(lam * a z x)) * Real.exp (-(lam * a z x))) else 0) :=
+          Finset.sum_erase _ hz0
+        rw [← hs]
         have hcongr : ∑ y ∈ univ.erase z,
             (if z ≠ y then c * (Real.exp (-(lam * a z y)) * Real.exp (-(lam * a z y))) else 0)
             = ∑ y ∈ univ.erase z, c * (Real.exp (-(lam * a z y)) * Real.exp (-(lam * a z y))) := by
@@ -279,7 +284,7 @@ theorem walk_weight_sum_le (a : X → X → ℝ) (lam : ℝ)
               = (1 / 2) * ((2 : ℝ) ^ (s + T') * (1 / 2) ^ T') * (1 / 2) ^ s * (1 / 2) ^ s
                 * ((R.card : ℝ)⁻¹ * R.card) := by
             rw [h4, pow_succ]; ring
-          rw [e, h2, mul_inv_cancel₀ hRpos.ne']
+          rw [e, h2, inv_mul_cancel₀ hRpos.ne']
           calc (1 / 2 : ℝ) * 2 ^ s * (1 / 2) ^ s * (1 / 2) ^ s * 1
               = (1 / 2) * ((2 : ℝ) ^ s * (1 / 2) ^ s) * (1 / 2) ^ s := by ring
             _ = (1 / 2) * (1 / 2) ^ s := by rw [h3]; ring
