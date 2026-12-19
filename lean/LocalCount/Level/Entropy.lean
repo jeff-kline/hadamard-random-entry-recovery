@@ -95,20 +95,18 @@ lemma sum_prob_jnt (t : Ω → γ) (f : Ω → β) (A : Finset β) (hA : ∀ ω,
   unfold prob
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun ω _ => ?_
-  have e : ∀ a, (if jnt t f ω = (c, a) then P.p ω else 0) =
-      if t ω = c then (if f ω = a then P.p ω else 0) else 0 := by
-    intro a
-    unfold jnt
+  refine Eq.trans (Finset.sum_congr rfl
+    (g := fun a => if t ω = c then (if f ω = a then P.p ω else 0) else 0) fun a _ => ?_) ?_
+  · unfold jnt
     by_cases h1 : t ω = c <;> by_cases h2 : f ω = a <;> simp [h1, h2]
-  rw [Finset.sum_congr rfl (fun a _ => e a)]
-  by_cases h : t ω = c
-  · rw [if_pos h]
-    calc ∑ a ∈ A, (if t ω = c then (if f ω = a then P.p ω else 0) else 0)
-        = ∑ a ∈ A, (if f ω = a then P.p ω else 0) :=
-          Finset.sum_congr rfl fun a _ => by rw [if_pos h]
-      _ = P.p ω := by rw [Finset.sum_ite_eq, if_pos (hA ω)]
-  · rw [if_neg h]
-    exact Finset.sum_eq_zero fun a _ => by rw [if_neg h]
+  · by_cases h : t ω = c
+    · rw [if_pos h]
+      calc ∑ a ∈ A, (if t ω = c then (if f ω = a then P.p ω else 0) else 0)
+          = ∑ a ∈ A, (if f ω = a then P.p ω else 0) :=
+            Finset.sum_congr rfl fun a _ => by rw [if_pos h]
+        _ = P.p ω := by rw [Finset.sum_ite_eq, if_pos (hA ω)]
+    · rw [if_neg h]
+      exact Finset.sum_eq_zero fun a _ => by rw [if_neg h]
 
 lemma expect_const (c : ℝ) : P.expect (fun _ => c) = c := by
   unfold expect
@@ -339,7 +337,7 @@ theorem condEnt_le_of_determined {δ γ' : Type*} {Y : Ω → β} {M : Ω → δ
     have h1 := congrArg Prod.fst hh
     have h2 := congrArg Prod.snd hh
     simp only [jnt] at h1 h2 ⊢
-    rw [h h1 h2, h2]
+    rw [h ω ω' h1 h2, h2]
   linarith
 
 end FinProb
