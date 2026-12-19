@@ -1,0 +1,51 @@
+# Lean build for the formalization in lean/.
+# Runs on pushes to main or lean that touch lean/ (and on manual dispatch); a newer push cancels a
+# superseded run; no GitHub cache of .lake; 30-minute timeout.
+name: lean
+on:
+  push:
+    branches: [main, lean]
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: lean
+          build: false
+          use-github-cache: false
+      - name: Build LocalCount
+        working-directory: lean
+        run: lake build LocalCount
+      - name: Print axioms
+        working-directory: lean
+        run: lake env lean LocalCountAudit.lean | tee axioms.txt
+      - name: Check for placeholders and extra axioms
+        working-directory: lean
+        run: |
+          # Strict unless a development file lean/ALLOW_SORRY exists.
+          strict=1; if [ -f ALLOW_SORRY ]; then strict=0; fi
+          if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b|native_decide|^axiom ' LocalCount.lean LocalCount; then
+            echo "placeholders found"; if [ $strict = 1 ]; then exit 1; fi
+          fi
+          if awk '/does not depend on any axioms/ {next}
+                  /depends on axioms: \[/ { s=$0; sub(/.*depends on axioms: \[/, "", s); sub(/\].*/, "", s);
+                    n=split(s, a, /, */); for (i=1;i<=n;i++) if (a[i]!="propext" && a[i]!="Classical.choice" && a[i]!="Quot.sound") bad=1; next }
+                  NF {bad=1}
+                  END {exit bad?0:1}' axioms.txt; then
+            echo "non-standard axiom output (sorryAx expected while ALLOW_SORRY is present)"; if [ $strict = 1 ]; then exit 1; fi
+          fi
+          if [ $strict = 1 ]; then echo "No placeholders found; every audited declaration uses only the standard axioms."; else echo "ALLOW_SORRY present: development run, not a release check."; fi

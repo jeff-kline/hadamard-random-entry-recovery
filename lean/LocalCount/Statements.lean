@@ -1,0 +1,97 @@
+import LocalCount.Defs
+
+/-!
+# Pinned statements, tier L1 (milestone L0: statements only)
+
+Each statement is paired with the paper item it formalizes. Theorem 1.2 (the local count) is not
+formalized at this tier; it enters as the hypothesis `LocalCountBound C`.
+
+Not formalized at this tier: the second and third sampling models of Theorem 1.1 (independent
+cells; draws with replacement), Remark 1.7 (noise), and Theorem 1.2 itself.
+-/
+
+open Finset Filter Topology
+
+noncomputable section
+open Classical
+
+namespace LocalCount
+
+/-- **Lemma 5.1.** Distinct Hadamard matrices of order `n` differ in at least `n` entries. -/
+theorem dist_ge {n : ℕ} {H Y : SignMatrix n} (hH : H ∈ hadamards n) (hY : Y ∈ hadamards n)
+    (hne : H ≠ Y) : n ≤ hdist H Y := by
+  sorry
+
+/-- **Theorem 1.1 (recovery), conditional on Theorem 1.2**, for a uniformly random set of
+`⌈q n²⌉` cells. With `C' = 2C`: for `n ≥ 2`, a fixed `H ∈ 𝓗_n` and `C'/log n ≤ q ≤ 1`, the
+fraction of such masks on which some other Hadamard matrix agrees with `H` is at most
+`n² e^{-qn/2}`. -/
+theorem recovery_of_local {C : ℝ} (hC : LocalCountBound C) {n : ℕ} (hn : 2 ≤ n)
+    {H : SignMatrix n} (hH : H ∈ hadamards n) {q : ℝ} (hq : 2 * C / Real.log n ≤ q)
+    (hq1 : q ≤ 1) :
+    ((badMasks H ⌈q * (n : ℝ) ^ 2⌉₊).card : ℝ) ≤
+      (n : ℝ) ^ 2 * Real.exp (-(q * n / 2)) * (Nat.choose (n ^ 2) ⌈q * (n : ℝ) ^ 2⌉₊ : ℝ) := by
+  sorry
+
+/-- **Proposition 1.3 (all targets at once).** Let `n ≥ 2` be an order for which Hadamard matrices
+exist. For every set `M` of at most `n²/4` cells there are distinct `Y, Y' ∈ 𝓗_n` that agree on
+`M`. -/
+theorem all_targets {n : ℕ} (hn : 2 ≤ n) (hex : (hadamards n).Nonempty)
+    (M : Finset (Cell n)) (hM : 4 * M.card ≤ n ^ 2) :
+    ∃ Y ∈ hadamards n, ∃ Y' ∈ hadamards n, Y ≠ Y' ∧ AgreeOn M Y Y' := by
+  sorry
+
+/-- **Proposition 1.4 (pigeonhole), main inequality**, multiplied by `|F|`: for a nonempty family
+`F`, a law on masks of at most `b` cells independent of `X`, and `B ≥ 1`,
+`P(#{Y ∈ F : Y = X on M} ≤ B) · |F| ≤ 2^b B`. -/
+theorem pigeonhole {n b : ℕ} (F : Finset (SignMatrix n)) (hF : F.Nonempty) (μ : MaskLaw n b)
+    {B : ℝ} (hB : 1 ≤ B) :
+    smallClassMass μ F B ≤ 2 ^ b * B := by
+  sorry
+
+/-- **Proposition 1.4 (i).** If for some fixed `p > 0` and some `b_n = o(N_n)`, for all large `n`
+a random set of `b_n` cells (independent of `X`) determines a uniformly random `X ∈ 𝓗_n` with
+probability at least `p`, then `log |𝓗_n| = o(N_n)`. -/
+theorem pigeonhole_small_count (b : ℕ → ℕ) (μ : ∀ n, MaskLaw n (b n)) {p : ℝ} (hp : 0 < p)
+    (hb : Tendsto (fun n => (b n : ℝ) / Nscale n) atTop (𝓝 0))
+    (hsucc : ∀ᶠ n in atTop,
+      p * ((hadamards n).card : ℝ) ≤ smallClassMass (μ n) (hadamards n) 1) :
+    Tendsto (fun n => Real.log (max 1 ((hadamards n).card : ℝ)) / Nscale n) atTop (𝓝 0) := by
+  sorry
+
+/-- **Proposition 1.4 (ii)**, for one order `n`: if `log |𝓗_n| ≥ c N_n`, then every random set
+of at most `c N_n / (2 log 2)` cells, independent of `X`, determines a uniformly random
+`X ∈ 𝓗_n` with probability at most `e^{-c N_n / 2}`. -/
+theorem pigeonhole_large_count {n b : ℕ} {c : ℝ} (hc : 0 < c) (hex : (hadamards n).Nonempty)
+    (hcount : c * Nscale n ≤ Real.log (hadamards n).card)
+    (hb : (b : ℝ) ≤ c * Nscale n / (2 * Real.log 2)) (μ : MaskLaw n b) :
+    smallClassMass μ (hadamards n) 1 ≤
+      Real.exp (-(c * Nscale n / 2)) * ((hadamards n).card : ℝ) := by
+  sorry
+
+/-- **Corollary 1.5 (prediction), conditional on Theorem 1.2.** For `n ≥ 2`, nonempty
+`F ⊆ 𝓗_n` and `0 ≤ b < n²`,
+`log |F| ≤ b log 2 + log(n² + 1) + C (n + (n² − b) e_b) / log n`. -/
+theorem prediction_of_local {C : ℝ} (hC : LocalCountBound C) {n : ℕ} (hn : 2 ≤ n)
+    (F : Finset (SignMatrix n)) (hF : F ⊆ hadamards n) (hne : F.Nonempty) {b : ℕ}
+    (hb : b < n ^ 2) :
+    Real.log F.card ≤ b * Real.log 2 + Real.log ((n : ℝ) ^ 2 + 1) +
+      C * (n + ((n : ℝ) ^ 2 - b) * predErr F b) / Real.log n := by
+  sorry
+
+/-- **Corollary 1.6 (counting is prediction), conditional on Theorem 1.2.** Let `𝒩` be an
+infinite set of orders with `𝓗_n ≠ ∅`. Then `log |𝓗_n| = o(N_n)` along `𝒩` if and only if
+there are `b_n = o(N_n)` with `e_{b_n}(𝓗_n) → 0` along `𝒩`. -/
+theorem count_iff_predict {C : ℝ} (hC : LocalCountBound C) (𝒩 : Set ℕ) (hinf : 𝒩.Infinite)
+    (hex : ∀ n ∈ 𝒩, (hadamards n).Nonempty) :
+    Tendsto (fun n => Real.log (hadamards n).card / Nscale n) (atTop ⊓ 𝓟 𝒩) (𝓝 0) ↔
+      ∃ b : ℕ → ℕ, Tendsto (fun n => (b n : ℝ) / Nscale n) (atTop ⊓ 𝓟 𝒩) (𝓝 0) ∧
+        Tendsto (fun n => predErr (hadamards n) (b n)) (atTop ⊓ 𝓟 𝒩) (𝓝 0) := by
+  sorry
+
+/-- **Theorem 1.2 (local count).** Target of tier L4; not formalized. Recorded here so the
+fidelity audit can compare `LocalCountBound` with the paper. -/
+theorem local_count : ∃ C : ℝ, LocalCountBound C := by
+  sorry
+
+end LocalCount
