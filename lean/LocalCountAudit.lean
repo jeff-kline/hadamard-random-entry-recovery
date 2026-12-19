@@ -89,6 +89,13 @@ import LocalCount
 #print axioms LocalCount.Level.Experiment.condEnt_Y_le_chain
 #print axioms LocalCount.Level.Experiment.cost1
 #print axioms LocalCount.Level.Experiment.cost2
+#print axioms LocalCount.Level.Experiment.cost3
+#print axioms LocalCount.Level.Experiment.cost4
+#print axioms LocalCount.Level.Experiment.cost5
+#print axioms LocalCount.Level.Experiment.cost6
+#print axioms LocalCount.Level.Experiment.cost8
+#print axioms LocalCount.Level.Experiment.decode_outside_chain
+#print axioms LocalCount.Level.Experiment.expect_card_msg3_le_theta
 #print axioms LocalCount.DecisionTree.dt_dist
 #print axioms LocalCount.DecisionTree.dt_count
 #print axioms LocalCount.DecisionTree.dt_identification

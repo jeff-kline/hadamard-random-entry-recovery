@@ -15,6 +15,11 @@ import LocalCount.Level.EntropyFibre
 import LocalCount.Level.Pivot
 import LocalCount.Level.Messages
 import LocalCount.Level.MessageChain
+import LocalCount.Level.CostCommon
+import LocalCount.Level.CostM3
+import LocalCount.Level.CostM4
+import LocalCount.Level.CostM6
+import LocalCount.Level.CostM8
 import LocalCount.Adaptive
 import LocalCount.Adaptive.Combinators
 import LocalCount.Adaptive.Averaging
