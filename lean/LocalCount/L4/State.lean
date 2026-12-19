@@ -57,7 +57,7 @@ lemma subset_roundStep (L : LatticeFacts) (a : Fin t → IVec m) (R : ℝ) (μ :
 
 lemma subset_round (L : LatticeFacts) (a : Fin t → IVec m) (R : ℝ) (μ : Law m) (ε : ℝ)
     (S₀ : Finset (Fin t)) : S₀ ⊆ round L a R μ ε S₀ := by
-  unfold round
+  unfold Level.round
   have key : ∀ n : ℕ, S₀ ⊆ (roundStep L a R μ ε)^[n] S₀ := by
     intro n
     induction n with

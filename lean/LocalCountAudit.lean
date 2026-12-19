@@ -105,3 +105,8 @@ import LocalCount
 #print axioms LocalCount.L4.chain_final
 #print axioms LocalCount.L4.tele_sum_le
 #print axioms LocalCount.L4.a_step
+#print axioms LocalCount.L4.Hk_le_l1
+#print axioms LocalCount.L4.logc_list_le
+#print axioms LocalCount.L4.chain_levels
+#print axioms LocalCount.L4.open_step
+#print axioms LocalCount.L4.Hk_open_le

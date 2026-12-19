@@ -44,3 +44,7 @@ import LocalCount.L4.Retain
 import LocalCount.L4.State
 import LocalCount.L4.Sched
 import LocalCount.L4.SchedSeq
+import LocalCount.L4.DenseL1
+import LocalCount.L4.Chain
+import LocalCount.L4.Open
+import LocalCount.L4.DenseOpen
