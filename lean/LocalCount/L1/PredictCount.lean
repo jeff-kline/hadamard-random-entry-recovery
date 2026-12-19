@@ -83,7 +83,7 @@ theorem predict_of_count_aux (S : Set ℕ)
     have h1 : Tendsto (fun n : ℕ => Real.log n) atTop atTop :=
       Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
     have h2 := (tendsto_inv_atTop_zero.comp h1).mono_left hle
-    simpa [one_div] using h2
+    simpa [Function.comp_def, one_div] using h2
   have hε : Tendsto (fun n : ℕ => max (Real.log (hadamards n).card / Nscale n) (1 / Real.log n))
       (atTop ⊓ 𝓟 S) (𝓝 0) := by
     have := hcount.max hinvlog
@@ -92,7 +92,7 @@ theorem predict_of_count_aux (S : Set ℕ)
       Real.sqrt (max (Real.log (hadamards n).card / Nscale n) (1 / Real.log n)))
       (atTop ⊓ 𝓟 S) (𝓝 0) := by
     have := (Real.continuous_sqrt.tendsto 0).comp hε
-    simpa using this
+    simpa [Function.comp_def] using this
   have hS : ∀ᶠ n in (atTop ⊓ 𝓟 S : Filter ℕ), n ∈ S := mem_inf_of_right (mem_principal_self S)
   have h3 : ∀ᶠ n in (atTop ⊓ 𝓟 S : Filter ℕ), 3 ≤ n :=
     Filter.Eventually.filter_mono hle (eventually_ge_atTop 3)
@@ -137,7 +137,9 @@ theorem predict_of_count_aux (S : Set ℕ)
     have hNinv : Tendsto (fun n : ℕ => 1 / Nscale n) (atTop ⊓ 𝓟 S) (𝓝 0) :=
       (Tendsto.div_atTop tendsto_const_nhds Nscale_tendsto).mono_left hle
     have hup := hr.add hNinv
-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds (by simpa using hup) ?_ ?_
+    have hup' : Tendsto (fun n : ℕ => Real.sqrt (max (Real.log (hadamards n).card / Nscale n)
+        (1 / Real.log n)) + 1 / Nscale n) (atTop ⊓ 𝓟 S) (𝓝 0) := by simpa using hup
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hup' ?_ ?_
     · filter_upwards [h3] with n hn3
       have hn0 : (0 : ℝ) < n := by
         have : (3 : ℝ) ≤ n := by exact_mod_cast hn3
