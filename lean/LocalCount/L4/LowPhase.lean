@@ -59,7 +59,7 @@ lemma low_phase (L : LatticeFacts) {a₀ C₂ : ℝ} (hOL : OLBody L a₀ C₂) 
     (hρ0 : ∀ i, i ∉ σ0.S → logc (σ0.C i) ≤ P.u * (2 * K * 2 ^ J)) :
     ∃ σ : St m t, σ.Inv P ∧ σ.F ⊆ σ0.F ∧
       logc σ0.F ≤ logc σ.F + J * (Real.log m * (t * Real.log 2)) +
-        C₂ * (2 * K / (κ * D ^ 4)) * (m * P.u / Real.log m) ∧
+        C₂ * (2 * K / ((1 - (3 / 4 : ℝ) ^ (4 : ℝ)) * D ^ 4)) * (m * P.u / Real.log m) ∧
       ∀ i, i ∉ σ.S → logc (σ.C i) ≤ P.u * (2 * K) := by
   have hu1 : (1 : ℝ) ≤ P.u := by exact_mod_cast P.one_le_u
   have hK0 : 0 ≤ K := by linarith
@@ -72,6 +72,8 @@ lemma low_phase (L : LatticeFacts) {a₀ C₂ : ℝ} (hOL : OLBody L a₀ C₂) 
     have : (2 : ℝ) ≤ m := by exact_mod_cast hm2
     linarith
   have hκ' : κ ≠ 0 := hκ.ne'
+  have hD' : D ≠ 0 := hD0.ne'
+  have hlogm' : Real.log m ≠ 0 := hlogm.ne'
   let ρ : ℕ → ℝ := fun n => 2 * K * 2 ^ (J - n)
   let α : ℕ → ℝ := fun n =>
     C₂ * m / Real.log m * (((D * 2 ^ (J - n)) ^ (-(4 : ℝ))) / κ)
@@ -113,7 +115,7 @@ lemma low_phase (L : LatticeFacts) {a₀ C₂ : ℝ} (hOL : OLBody L a₀ C₂) 
         rw [this]; ring
       have hρ1' : ρ (n + 1) = K * 2 ^ (J - n) := by linarith
       rw [hρ1']
-      nlinarith
+      nlinarith [mul_nonneg (sub_nonneg.2 hK) (le_trans zero_le_one hr1)]
   obtain ⟨σN, hσN, hFN, hlog, hrate⟩ :=
     run_stages P ρ α c J hρ hstage σ0 h0 (fun i hi => by simpa [ρ] using hρ0 i hi)
   refine ⟨σN, hσN, hFN, ?_, fun i hi => by simpa [ρ] using hrate i hi⟩
@@ -132,6 +134,7 @@ lemma low_phase (L : LatticeFacts) {a₀ C₂ : ℝ} (hOL : OLBody L a₀ C₂) 
         have hr1 : (1 : ℝ) ≤ 2 ^ (J - n) := one_le_pow₀ (by norm_num)
         have hr0 : (0 : ℝ) < 2 ^ (J - n) := by positivity
         have hDr : 0 < D * 2 ^ (J - n) := by positivity
+        have hr' : (2 : ℝ) ^ (J - n) ≠ 0 := hr0.ne'
         simp only [α, ρ]
         rw [rpow_neg_four hDr, mul_pow]
         have e : C₂ * m / Real.log m * (((D ^ 4 * (2 ^ (J - n)) ^ 4)⁻¹) / κ) *
@@ -157,7 +160,8 @@ lemma low_phase (L : LatticeFacts) {a₀ C₂ : ℝ} (hOL : OLBody L a₀ C₂) 
         have : 0 ≤ m * (P.u : ℝ) / Real.log m := by positivity
         have : 0 ≤ 2 * K / (κ * D ^ 4) := by positivity
         positivity
-      nlinarith
+      have := mul_le_mul_of_nonneg_left h1 h0'
+      linarith
     linarith
   linarith
 

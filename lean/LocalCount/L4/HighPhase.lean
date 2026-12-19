@@ -85,8 +85,8 @@ lemma high_phase (L : LatticeFacts) {a₀ C₂ : ℝ} (hOL : OLBody L a₀ C₂)
     (hu9 : (m : ℝ) ^ ((9 : ℝ) / 10) ≤ P.u) (hum : P.u ≤ m)
     {D K : ℝ} (hDa : a₀ ≤ D) (hD4 : 4 ≤ D)
     (hXD : ∀ T : ℝ, D ≤ T →
-      C₂ * (T ^ (-((1 : ℝ) / 3)) / δ) ≤ 1 / 2)
-    (hK : 1 + c1 * (D + 6) / 2 + 2 * C₂ / δ ≤ K)
+      C₂ * (T ^ (-((1 : ℝ) / 3)) / (1 - (3 / 4 : ℝ) ^ ((1 : ℝ) / 3))) ≤ 1 / 2)
+    (hK : 1 + c1 * (D + 6) / 2 + 2 * C₂ / (1 - (3 / 4 : ℝ) ^ ((1 : ℝ) / 3)) ≤ K)
     (J : ℕ) (hJ : (2 : ℝ) ^ J ≤ Real.log m)
     (hden : (Real.log (2 * t + 2) +
         max 0 L.Cnu * (m : ℝ) ^ ((2 : ℝ) / 5) * Real.log (3 * m) ^ 4) / P.u ≤
@@ -96,7 +96,7 @@ lemma high_phase (L : LatticeFacts) {a₀ C₂ : ℝ} (hOL : OLBody L a₀ C₂)
     (hρ0 : ∀ i, i ∉ σ0.S → logc (σ0.C i) ≤ P.u * (2 * K)) :
     ∃ σ : St m t, σ.Inv P ∧ σ.F ⊆ σ0.F ∧
       logc σ0.F ≤ logc σ.F + (J + 1) * ((Real.log m + 1) * (t * Real.log 2)) +
-        8 * K * (42 + C₂ / κ) * (m * P.u / Real.log m) ∧
+        8 * K * (42 + C₂ / (1 - (3 / 4 : ℝ) ^ (4 : ℝ))) * (m * P.u / Real.log m) ∧
       ∀ i, i ∉ σ.S → logc (σ.C i) ≤ P.u * (2 * K / 2 ^ (J + 1)) := by
   have hu1 : (1 : ℝ) ≤ P.u := by exact_mod_cast P.one_le_u
   have hu0 : (0 : ℝ) < P.u := by linarith
@@ -114,6 +114,7 @@ lemma high_phase (L : LatticeFacts) {a₀ C₂ : ℝ} (hOL : OLBody L a₀ C₂)
       Real.rpow_lt_one (by norm_num) (by norm_num) (by norm_num)
     rw [hδe]; linarith
   have hκ' : κ ≠ 0 := hκ.ne'
+  have hlogm' : Real.log m ≠ 0 := hlogm.ne'
   have hc1 : 0 ≤ c1 := by unfold c1; positivity
   have hK0 : 0 ≤ K := by
     have : 0 ≤ 2 * C₂ / δ := by positivity
@@ -246,7 +247,8 @@ lemma high_phase (L : LatticeFacts) {a₀ C₂ : ℝ} (hOL : OLBody L a₀ C₂)
         have : 0 ≤ C₂ / κ := by positivity
         have : 0 ≤ m * (P.u : ℝ) / Real.log m := by positivity
         positivity
-      nlinarith
+      have := mul_le_mul_of_nonneg_left h1 h0'
+      linarith
     linarith
   have hfin : ∑ n ∈ range (J + 1), (c n + α n * (P.u * ρ n)) ≤
       (J + 1) * ((Real.log m + 1) * (t * Real.log 2)) +
