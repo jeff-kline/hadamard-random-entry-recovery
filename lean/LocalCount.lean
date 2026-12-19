@@ -45,3 +45,4 @@ import LocalCount.L4Plus.Inputs
 import LocalCount.L4Plus.QuotCount
 import LocalCount.L4Plus.DualInputs
 import LocalCount.L4Plus.CheapClasses
+import LocalCount.L4Plus.Assemble
