@@ -1,3 +1,4 @@
+import LocalCount.Level.Defs
 import LocalCount.Level.EntropyBounds
 
 /-!

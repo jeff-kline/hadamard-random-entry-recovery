@@ -46,7 +46,7 @@ lemma m7_qcond_le_one {n : ℕ} (F : Finset (Fin n → ℤ)) (S : Finset (Fin n)
   unfold qcond
   rw [div_le_one (m7_den_pos F S j y hy)]
   refine Finset.sum_le_sum fun y' _ => ?_
-  split_ifs <;> first | norm_num | (exfalso; tauto)
+  split_ifs <;> first | (exfalso; tauto) | norm_num
 
 /-- **Tower identity.** For `f` constant on the classes of the prefix equivalence,
 `∑_y f(y) q_j(y) = ∑_y f(y) 1[y(j) ≠ 0]`. -/
@@ -718,6 +718,7 @@ lemma m7_l1_msg7_le (ω : Fin c → Ω0 ν) (i : Fin c) :
           else ∑ h ∈ Finset.univ.erase i, m7ab (Y0 (ω h) j)) := by
       by_cases hq : m7Q ν D j (ω i) < ρ0
       · rw [if_pos hq] at hval ⊢
+        simp only [m7ab]
         exact_mod_cast hval
       · rw [if_neg hq] at hval ⊢
         have h5 := (Nat.cast_le (α := ℝ)).mpr hval
