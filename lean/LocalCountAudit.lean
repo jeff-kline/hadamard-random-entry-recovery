@@ -54,3 +54,6 @@ import LocalCount
 #print axioms LocalCount.Level.Entropy.FinProb.condEnt_bool
 #print axioms LocalCount.Level.Entropy.FinProb.chain_binary
 #print axioms LocalCount.Level.Entropy.FinProb.expect_pi_indep
+#print axioms LocalCount.DecisionTree.dt_dist
+#print axioms LocalCount.DecisionTree.dt_count
+#print axioms LocalCount.DecisionTree.dt_identification
