@@ -70,6 +70,8 @@ theorem condEnt_of_fibre {f : Ω → β} {T : Ω → γ}
   unfold condEnt ent expect
   rw [← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun ω _ => ?_
+  show P.p ω * -Real.log (P.prob (jnt f T) (jnt f T ω)) - P.p ω * -Real.log (P.prob T (T ω)) =
+    P.p ω * Real.log (N (T ω))
   rw [hj ω]
   rcases (P.nonneg ω).eq_or_lt with h0 | h0
   · rw [← h0]
@@ -199,7 +201,7 @@ lemma chain_arg_eq {n : ℕ} (F : Finset (Fin n → ℤ)) (hF : F.Nonempty) (S :
     refine (unif_prob F hF (fun y' => (prefv S j y', decide (y' j ≠ 0)))
       (prefv S j y.1, true)).trans ?_
     congr 1
-    refine Finset.sum_congr rfl fun y' _ => if_congr ?_ rfl rfl
+    refine Finset.sum_congr rfl fun y' _ => ?_
     simp only [Prod.mk.injEq, prefv_eq_iff, decide_eq_true_iff]
   have hden : (unif F hF).prob (pref (fun ω : ↥F => ω.1) (0 : ℤ) S j.val)
         (pref (fun ω : ↥F => ω.1) (0 : ℤ) S j.val y)
@@ -207,8 +209,8 @@ lemma chain_arg_eq {n : ℕ} (F : Finset (Fin n → ℤ)) (hF : F.Nonempty) (S :
           / F.card := by
     refine (unif_prob F hF (fun y' => prefv S j y') (prefv S j y.1)).trans ?_
     congr 1
-    refine Finset.sum_congr rfl fun y' _ => if_congr ?_ rfl rfl
-    exact prefv_eq_iff S j y.1 y'
+    refine Finset.sum_congr rfl fun y' _ => ?_
+    simp only [prefv_eq_iff]
   rw [hnum, hden]
   have hc : (F.card : ℝ) ≠ 0 := by exact_mod_cast hF.card_pos.ne'
   have hb' : (0 : ℝ) < ∑ y' ∈ F, if (∀ k ∈ S, (k : ℕ) < j.val → y' k = y.1 k) then (1 : ℝ) else 0 := by

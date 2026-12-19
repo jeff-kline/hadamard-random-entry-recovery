@@ -1,4 +1,4 @@
-import LocalCount.Level.Defs
+import LocalCount.Level.Statements
 import LocalCount.Level.EntropyProduct
 import LocalCount.Level.ExperimentGreedy
 
