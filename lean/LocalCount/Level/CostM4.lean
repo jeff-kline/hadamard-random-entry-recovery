@@ -204,8 +204,6 @@ lemma log_card_S5_good {m k : ℕ} {s : ℝ} (hs0 : 0 < s) (hsm : s ≤ m) :
     rw [Finset.card_product, Finset.card_univ, Fintype.card_finset, Fintype.card_fin]
     push_cast
     rw [Real.log_mul (by positivity) (by exact_mod_cast hN.ne'), Real.log_pow]
-    push_cast
-    ring
   rw [e]
   have := log_card_ball hs0 hsm
   linarith

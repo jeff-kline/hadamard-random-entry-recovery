@@ -1,4 +1,5 @@
 import LocalCount.Level.MessageChain
+import LocalCount.Level.EntropyBounds
 
 /-!
 # Tools for the per-message cost bounds (plan item E3d)
