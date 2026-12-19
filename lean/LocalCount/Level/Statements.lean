@@ -123,7 +123,9 @@ theorem law_exists {m t : ℕ} (P : RowProblem m t) (S : Finset (Fin t))
         rw [e]
         exact mul_neg_of_neg_of_pos hx (mul_self_pos.mpr hx.ne)
       have e2 : x ^ (-(3 : ℝ)) = (x ^ 3)⁻¹ := by
-        rw [show (-(3 : ℝ)) = -((3 : ℕ) : ℝ) by norm_num, Real.rpow_neg_natCast]
+        have e3 : (-(3 : ℝ)) = (((-3 : ℤ)) : ℝ) := by norm_num
+        rw [e3, Real.rpow_intCast]
+        first | simp [zpow_neg] | (rw [zpow_neg]; norm_cast)
       rw [e2]
       exact inv_lt_zero.mpr h3
     have hβ : β < 0 := key a ha
@@ -232,7 +234,7 @@ theorem law_exists {m t : ℕ} (P : RowProblem m t) (S : Finset (Fin t))
     have hsumP : ∀ F : Finset (Fin m) → ℝ, (∀ J, ¬ p J → F J = 0) →
         ∑ J, F J = ∑ j : κ, F j.1 := by
       intro F hF
-      have h1 := Finset.sum_subtype (Finset.univ.filter p) (fun J => by simp [p]) F
+      have h1 := Finset.sum_subtype (Finset.univ.filter p) (fun J => by simp only [Finset.mem_filter, Finset.mem_univ, true_and]) F
       have h2 : ∑ J, F J = ∑ J ∈ Finset.univ.filter p, F J :=
         (Finset.sum_filter_of_ne (fun J _ hne => by
           by_contra h; exact hne (hF J h))).symm
@@ -262,11 +264,11 @@ theorem law_exists {m t : ℕ} (P : RowProblem m t) (S : Finset (Fin t))
       have h2 : ∑ J, (if ¬ τ.Good L R β d₀ J then wμ J else 0)
           = ∑ j : κ, (if ¬ τ.Good L R β d₀ j.1 then wμ j.1 else 0) :=
         hsumP _ (fun J hJ => by rw [hwμ0 J hJ]; split_ifs <;> rfl)
-      refine lt_of_lt_of_eq h ?_
+      have h' : β < ∑ j : κ, (if ¬ τ.Good L R β d₀ j.1 then μ' j else 0) := h
       have h3 : ∑ j : κ, (if ¬ τ.Good L R β d₀ j.1 then μ' j else 0)
           = ∑ J, (if ¬ τ.Good L R β d₀ J then wμ J else 0) :=
         (Finset.sum_congr rfl (fun j _ => by rw [hwμ j])).trans h2.symm
-      first | exact h3 | convert h3 using 2
+      first | exact lt_of_lt_of_eq h' h3 | convert lt_of_lt_of_eq h' h3 using 2
 
 
 /-- **Proposition 3.1 (one level).** There are absolute constants `a₀ ≥ 3` and `C₂` such that:
