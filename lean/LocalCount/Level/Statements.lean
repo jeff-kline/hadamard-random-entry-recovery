@@ -1,6 +1,8 @@
 import LocalCount.Level.Defs
 import LocalCount.Level.Proofs.Fibres
 import LocalCount.Level.Proofs.Minimax
+import LocalCount.Level.Proofs.Rank
+import LocalCount.Level.Proofs.Anchors
 
 /-!
 # Pinned statements, tiers L2–L3 (milestone L0: statements only)
@@ -47,7 +49,7 @@ with `|K \ J| ≤ w`, and `dim U_R(V ∩ E_J) ≤ d₀`. Then `dim U_{√R}(V �
 theorem rank_coord_ext {m : ℕ} {R : ℝ} (hR : 1 < R) (V : Sub m) {J K : Finset (Fin m)}
     (hJK : J ⊆ K) {w d₀ : ℕ} (hw : (K \ J).card ≤ w) (hd : dim (L.U R (V ⊓ E J)) ≤ d₀) :
     dim (L.U (Real.sqrt R) (V ⊓ E K)) ≤ 2 * (w + d₀) := by
-  sorry
+  exact Proofs.rank_coord_ext_aux L hR V hJK hw hd
 
 /-- **Lemma 2.10 (anchors under a fixed law).** For `m ≥ 2`, `2 ≤ R ≤ 2 log²(3m)`, any law `μ`
 and `0 < ε < 1`, an `(R, μ, ε)`-round from any `S₀` adds at most
@@ -58,7 +60,7 @@ theorem anchors_fixed_law {m t : ℕ} (hm : 2 ≤ m) (a : Fin t → IVec m) {R :
     ((round L a R μ ε S₀ \ S₀).card : ℝ) ≤
       ε⁻¹ * μ.meanCard *
         (10 * Real.log R / Real.log m + 1 / (⌊(m : ℝ) ^ ((1 : ℝ) / 10)⌋₊ : ℝ)) := by
-  sorry
+  exact Proofs.anchors_aux L hm a hR2 μ hε0 S₀
 
 /-- A finitely supported probability distribution on types. -/
 structure TypeDist {m : ℕ} (Z : Finset (IVec m)) (k u : ℕ) where
