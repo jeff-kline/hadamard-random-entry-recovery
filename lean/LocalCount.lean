@@ -38,3 +38,6 @@ import LocalCount.DecisionTree.Theorem
 import LocalCount.Sparse.Theorem
 import LocalCount.L4Plus.Height
 import LocalCount.L4Plus.Minimizer
+import LocalCount.L4Plus.ProjOrth
+import LocalCount.L4Plus.ImageCard
+import LocalCount.L4Plus.DualBound
