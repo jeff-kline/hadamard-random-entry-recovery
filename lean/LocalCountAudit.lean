@@ -99,3 +99,4 @@ import LocalCount
 #print axioms LocalCount.DecisionTree.dt_dist
 #print axioms LocalCount.DecisionTree.dt_count
 #print axioms LocalCount.DecisionTree.dt_identification
+#print axioms LocalCount.sparse_range
