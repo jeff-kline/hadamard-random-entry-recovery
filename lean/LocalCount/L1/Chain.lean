@@ -113,9 +113,7 @@ lemma class_gain {n : ℕ} (F : Finset (SignMatrix n)) (M : Finset (Cell n)) (c 
   have hQ' : ((cls F M x).filter fun y => ¬ y c.1 c.2 = true).card = Q := by
     rw [hQ]
     congr 1
-    apply Finset.filter_congr
-    intro y _
-    simp
+    try (apply Finset.filter_congr; intro y _; simp)
   have hkPQ : (cls F M x).card = P + Q := by
     have := Finset.card_filter_add_card_filter_not (s := cls F M x)
       (fun y => y c.1 c.2 = true)
@@ -298,7 +296,7 @@ lemma phi_step {n : ℕ} (F : Finset (SignMatrix n)) (hne : F.Nonempty) {j : ℕ
     rw [h1]
     field_simp
   rw [e, mul_div_assoc']
-  exact div_le_div_of_nonneg_right hgain hden.le
+  exact div_le_div_of_nonneg_right hgain (mul_pos (mul_pos hFpos hBpos) hnj).le
 
 lemma chain {n : ℕ} (F : Finset (SignMatrix n)) (hne : F.Nonempty) {B : ℕ} (hB : B ≤ n ^ 2) :
     Real.log 2 * ∑ j ∈ range B, predErr F j ≤ Real.log (F.card : ℝ) - phi F B := by
