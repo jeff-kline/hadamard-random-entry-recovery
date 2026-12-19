@@ -226,7 +226,7 @@ theorem bundle_bound {ν : TypeDist Zs k u} {c : ℕ} (hc : 0 < c)
       exact_mod_cast card_Kset_sdiff_le ν D i ω
     have hd : dim (L.U R (Vp (T0 (ω i)) (msg5 bad (IofG L R β d₀) D ω i) ⊓ E (Jset ν D i ω))) ≤
         ⌊d₀⌋₊ := Nat.le_floor hdim
-    have h2 := rank_coord_ext L hR (Vp (T0 (ω i)) (msg5 bad (IofG L R β d₀) D ω i))
+    have h2 := rank_coord_ext_c L hR (Vp (T0 (ω i)) (msg5 bad (IofG L R β d₀) D ω i))
       (Jset_subset_Kset ν D i ω) hw hd
     have h3 : dim (Usp bad (IofG L R β d₀) Uf D ω i) ≤ 2 * (k * u + ⌊d₀⌋₊) := by
       unfold Usp

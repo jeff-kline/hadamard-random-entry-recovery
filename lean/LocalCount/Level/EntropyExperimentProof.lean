@@ -5,9 +5,8 @@ import LocalCount.Level.ZNorm
 /-!
 # Lemma 3.2 (entropy experiment): the proof (round 14, plan items E3d bundling and E5)
 
-`entropy_experiment_proved` has exactly the type of the pinned `entropy_experiment` (checked by
-`entropy_experiment_agrees`). It is not used by `Level/Statements.lean`, because the proof depends on
-`TypeDist`, which `Level/Statements.lean` defines (delegating from that file would make a cycle).
+`entropy_experiment_proved` has exactly the type of the pinned `entropy_experiment`, which
+`Level/Statements.lean` delegates to this theorem.
 
 Proof outline, following the paper: the bundled bound `c ∑ ν log |τ| ≤ M1 + … + M8`
 (`Experiment.bundle_bound`) with the choices `bad = ¬ Good`, `D = Dset ν (e^{-a/4}/c)`,
@@ -174,8 +173,5 @@ theorem entropy_experiment_proved :
     hsdef hL
   rw [← hx, ← hPkdef, hrate]
   exact hfinal
-
-/-- The proved statement has the type of the pinned `entropy_experiment`. -/
-theorem entropy_experiment_agrees : @entropy_experiment = @entropy_experiment_proved := rfl
 
 end LocalCount.Level

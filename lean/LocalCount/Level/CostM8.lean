@@ -158,7 +158,7 @@ theorem log_card_G8_le (L : LatticeFacts) {Rp : ℝ} (hRp : 1 ≤ Rp) (τ : Type
   have hfib : ∀ a ∈ F.image (fun y => Submodule.mkQ X (toVec y)),
       (F.filter fun y => Submodule.mkQ X (toVec y) = a).card ≤ (2 * b + 1) ^ dim X := by
     intro a _
-    refine fibres _ X b ?_ ?_
+    refine fibres_c _ X b ?_ ?_
     · intro y hy y' hy'
       have h1 := (Finset.mem_filter.mp hy).2
       have h2 := (Finset.mem_filter.mp hy').2

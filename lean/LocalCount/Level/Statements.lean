@@ -3,6 +3,8 @@ import LocalCount.Level.Proofs.Fibres
 import LocalCount.Level.Proofs.Minimax
 import LocalCount.Level.Proofs.Rank
 import LocalCount.Level.Proofs.Anchors
+import LocalCount.Level.TypeDist
+import LocalCount.Level.EntropyExperimentProof
 
 /-!
 # Pinned statements, tiers L2–L3 (milestone L0: statements only)
@@ -62,13 +64,6 @@ theorem anchors_fixed_law {m t : ℕ} (hm : 2 ≤ m) (a : Fin t → IVec m) {R :
         (10 * Real.log R / Real.log m + 1 / (⌊(m : ℝ) ^ ((1 : ℝ) / 10)⌋₊ : ℝ)) := by
   exact Proofs.anchors_aux L hm a hR2 μ hε0 S₀
 
-/-- A finitely supported probability distribution on types. -/
-structure TypeDist {m : ℕ} (Z : Finset (IVec m)) (k u : ℕ) where
-  supp : Finset (TypeT Z k u)
-  wt : TypeT Z k u → ℝ
-  nonneg : ∀ τ, 0 ≤ wt τ
-  sum_one : ∑ τ ∈ supp, wt τ = 1
-
 /-- **Lemma 3.2 (entropy experiment).** There are absolute constants `a₀` and `C₃` such that, in
 the row problem with `u ≥ m^{9/10}`, `k ≥ 1` and `a = log(em/(ku)) ≥ a₀`, for every list system `𝒞`
 (`𝒞_i ⊆ 𝒦_i(S)` for the anchor rows `a_S`)
@@ -90,7 +85,7 @@ theorem entropy_experiment :
           (∑ τ ∈ ν.supp, if τ.Good L R β d₀ J then 0 else ν.wt τ) ≤ β) →
         (∑ τ ∈ ν.supp, ν.wt τ * τ.rate) ≤
           (1 + C₃ * a ^ (-(1 : ℝ) / 3)) * Hk P S C (k * c) + C₃ * a ^ (-(1 : ℝ) / 3) := by
-  sorry
+  exact entropy_experiment_proved L
 
 /-- **Lemma 3.3 (the law)**, from the conclusion of Lemma 3.2. Fix the data of Proposition 3.1 and
 suppose the conclusion of Lemma 3.2 holds with constant `C₃` for these data. Let `C₁ = C₃ + 1` and

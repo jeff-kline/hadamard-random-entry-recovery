@@ -118,3 +118,5 @@ import LocalCount
 #print axioms LocalCount.Level.Experiment.condEnt_Y_eq
 #print axioms LocalCount.Level.Experiment.bundle_bound
 #print axioms LocalCount.Level.entropy_experiment_proved
+#print axioms LocalCount.Level.fibres_c
+#print axioms LocalCount.Level.rank_coord_ext_c

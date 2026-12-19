@@ -2,6 +2,8 @@ import LocalCount.Defs
 import LocalCount.Statements
 import LocalCount.RandomSigns
 import LocalCount.Level.Defs
+import LocalCount.Level.TypeDist
+import LocalCount.Level.StatementsCompat
 import LocalCount.Level.Statements
 import LocalCount.Level.Entropy
 import LocalCount.Level.EntropyBounds
