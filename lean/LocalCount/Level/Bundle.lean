@@ -56,11 +56,10 @@ lemma prob_pi {Ω₀ : Type*} [Fintype Ω₀] (P₀ : FinProb Ω₀) (c : ℕ) {
         exact h (funext hne)
       rw [if_neg h]
       exact (Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)).symm
-  refine (Finset.sum_congr rfl (fun ω _ => h1 ω)).trans ?_
   have h2 := Finset.sum_prod_piFinset (Finset.univ : Finset Ω₀)
     (fun (i : Fin c) (a : Ω₀) => if T a = x i then P₀.p a else 0)
   rw [Fintype.piFinset_univ] at h2
-  exact h2
+  exact (Finset.sum_congr rfl (fun ω _ => by convert h1 ω)).trans h2
 
 /-- **`H(Y | T) = c ∑_τ ν(τ) log |τ|`** (`= c w 𝔼 r(T)`). -/
 theorem condEnt_Y_eq (ν : TypeDist Zs k u) (c : ℕ) :
