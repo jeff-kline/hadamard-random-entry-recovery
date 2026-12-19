@@ -235,7 +235,7 @@ structure TypeT (Z : Finset (IVec m)) (k u : ℕ) where
   reps : Finset (Rep m k)
   nonempty : reps.Nonempty
   sub : reps ⊆ Level.reps Z k u
-  inj : Set.InjOn Rep.val reps
+  inj : Set.InjOn Rep.val (reps : Set (Rep m k))
 
 /-- The rate `r(τ) = log |F| / w`, `w = k u`. -/
 def TypeT.rate {Z : Finset (IVec m)} {k u : ℕ} (τ : TypeT Z k u) : ℝ :=

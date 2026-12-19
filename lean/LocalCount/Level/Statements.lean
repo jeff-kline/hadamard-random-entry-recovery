@@ -56,11 +56,12 @@ structure TypeDist {m : ℕ} (Z : Finset (IVec m)) (k u : ℕ) where
 
 /-- **Lemma 3.2 (entropy experiment).** There are absolute constants `a₀` and `C₃` such that, in
 the row problem with `u ≥ m^{9/10}`, `k ≥ 1` and `a = log(em/(ku)) ≥ a₀`, for every list system `𝒞`
+(`𝒞_i ⊆ 𝒦_i(S)` for the anchor rows `a_S`)
 and every distribution `ν` on types with `ℙ_{T∼ν}(T bad on J) ≤ β` for every permitted `J`,
 `𝔼_{T∼ν} r(T) ≤ (1 + C₃ a^{-1/3}) P + C₃ a^{-1/3}` with `P = H_{kc}(𝒞)`. -/
 theorem entropy_experiment :
-    ∃ a₀ C₃ : ℝ, ∀ (m t : ℕ) (P : RowProblem m t) (S : Finset (Fin t))
-      (C : Fin t → Finset (IVec m)) (k : ℕ), 1 ≤ k →
+    ∃ a₀ C₃ : ℝ, ∀ (m t : ℕ) (P : RowProblem m t) (S : Finset (Fin t)) (aS : Fin t → IVec m)
+      (C : Fin t → Finset (IVec m)), (∀ i, i ∉ S → C i ⊆ K P aS S i) → ∀ (k : ℕ), 1 ≤ k →
       (m : ℝ) ^ ((9 : ℝ) / 10) ≤ P.u →
       let w : ℝ := k * P.u
       let a : ℝ := Real.log (Real.exp 1 * m / w)

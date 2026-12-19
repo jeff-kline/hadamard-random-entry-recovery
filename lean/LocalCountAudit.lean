@@ -14,3 +14,5 @@ import LocalCount
 #print axioms LocalCount.Level.entropy_experiment
 #print axioms LocalCount.Level.law_exists
 #print axioms LocalCount.Level.one_level
+#print axioms LocalCount.completionProb_le
+#print axioms LocalCount.random_signs_of_local
