@@ -30,3 +30,11 @@ import LocalCount.Adaptive.Step
 import LocalCount.Adaptive.Cost
 import LocalCount.Adaptive.Final
 import LocalCount.DecisionTree.Theorem
+import LocalCount.L4.Contracts
+import LocalCount.L4.Fibre
+import LocalCount.L4.Combine
+import LocalCount.L4.Perm
+import LocalCount.L4.Strip
+import LocalCount.L4.RecArith
+import LocalCount.L4.Rec
+import LocalCount.L4.Dense

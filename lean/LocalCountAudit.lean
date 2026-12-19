@@ -92,3 +92,8 @@ import LocalCount
 #print axioms LocalCount.DecisionTree.dt_dist
 #print axioms LocalCount.DecisionTree.dt_count
 #print axioms LocalCount.DecisionTree.dt_identification
+#print axioms LocalCount.L4.fibre_log
+#print axioms LocalCount.L4.combine
+#print axioms LocalCount.L4.strip_step
+#print axioms LocalCount.L4.rec_bound
+#print axioms LocalCount.L4.dense_of_rows
