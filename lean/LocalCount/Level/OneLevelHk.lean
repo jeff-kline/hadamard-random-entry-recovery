@@ -86,7 +86,7 @@ theorem hk_core (P : RowProblem m t) (S : Finset (Fin t)) (aS : Fin t → IVec m
       refine ⟨fun _ => Finset.mem_univ _, fun _ => ?_⟩
       unfold Zset
       exact Finset.mem_insert_self _ _
-    · have : normSq (Rep.val ⟨fun _ => true, fun _ => (0 : IVec m)⟩) = 0 := by
+    · have : normSq (Rep.val (⟨fun _ => true, fun _ => (0 : IVec m)⟩ : Rep m k)) = 0 := by
         simp [normSq, Rep.val]
       rw [this]
       positivity
