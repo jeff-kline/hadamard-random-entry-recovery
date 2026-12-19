@@ -12,3 +12,7 @@ import LocalCount.Adaptive.Concrete
 import LocalCount.Adaptive.Potential
 import LocalCount.Adaptive.Size
 import LocalCount.Adaptive.Extend
+import LocalCount.Adaptive.Numeric
+import LocalCount.Adaptive.State2
+import LocalCount.Adaptive.Step
+import LocalCount.Adaptive.Cost

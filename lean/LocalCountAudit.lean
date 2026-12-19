@@ -35,3 +35,6 @@ import LocalCount
 #print axioms LocalCount.Adaptive.loop_exists'
 #print axioms LocalCount.Adaptive.bound_W
 #print axioms LocalCount.Adaptive.extend
+#print axioms LocalCount.Adaptive.step_b
+#print axioms LocalCount.Adaptive.step_sat
+#print axioms LocalCount.Adaptive.identify_cost
