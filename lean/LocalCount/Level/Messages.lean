@@ -161,7 +161,7 @@ def msgAll (ω : Fin c → Ω0 ν) :=
 lemma exists_of_Zfin_ne (ω : Fin c → Ω0 ν) (j : Fin m) (h : Zfin ω j ≠ 0) :
     ∃ i, Y0 (ω i) j ≠ 0 := by
   by_contra hcon
-  push Not at hcon
+  push_neg at hcon
   apply h
   rw [Zfin_eq, Finset.sum_apply]
   exact Finset.sum_eq_zero fun i _ => by simp [hcon i]
