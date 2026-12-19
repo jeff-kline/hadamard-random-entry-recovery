@@ -1,4 +1,7 @@
 import LocalCount.Defs
+import LocalCount.L1.Pigeonhole
+import LocalCount.L1.Distance
+import LocalCount.L1.AllTargets
 
 /-!
 # Pinned statements, tier L1 (milestone L0: statements only)
@@ -20,7 +23,7 @@ namespace LocalCount
 /-- **Lemma 5.1.** Distinct Hadamard matrices of order `n` differ in at least `n` entries. -/
 theorem dist_ge {n : ℕ} {H Y : SignMatrix n} (hH : H ∈ hadamards n) (hY : Y ∈ hadamards n)
     (hne : H ≠ Y) : n ≤ hdist H Y := by
-  sorry
+  exact L1.dist_ge_aux (L1.mem_hadamards.mp hH) (L1.mem_hadamards.mp hY) hne
 
 /-- **Theorem 1.1 (recovery), conditional on Theorem 1.2**, for a uniformly random set of
 `⌈q n²⌉` cells. With `C' = 2C`: for `n ≥ 2`, a fixed `H ∈ 𝓗_n` and `C'/log n ≤ q ≤ 1`, the
@@ -39,7 +42,7 @@ exist. For every set `M` of at most `n²/4` cells there are distinct `Y, Y' ∈ 
 theorem all_targets {n : ℕ} (hn : 2 ≤ n) (hex : (hadamards n).Nonempty)
     (M : Finset (Cell n)) (hM : 4 * M.card ≤ n ^ 2) :
     ∃ Y ∈ hadamards n, ∃ Y' ∈ hadamards n, Y ≠ Y' ∧ AgreeOn M Y Y' := by
-  sorry
+  exact L1.all_targets_aux hn hex M hM
 
 /-- **Proposition 1.4 (pigeonhole), main inequality**, multiplied by `|F|`: for a nonempty family
 `F`, a law on masks of at most `b` cells independent of `X`, and `B ≥ 1`,
@@ -47,7 +50,7 @@ theorem all_targets {n : ℕ} (hn : 2 ≤ n) (hex : (hadamards n).Nonempty)
 theorem pigeonhole {n b : ℕ} (F : Finset (SignMatrix n)) (hF : F.Nonempty) (μ : MaskLaw n b)
     {B : ℝ} (hB : 1 ≤ B) :
     smallClassMass μ F B ≤ 2 ^ b * B := by
-  sorry
+  exact L1.pigeonhole_main F μ hB
 
 /-- **Proposition 1.4 (i).** If for some fixed `p > 0` and some `b_n = o(N_n)`, for all large `n`
 a random set of `b_n` cells (independent of `X`) determines a uniformly random `X ∈ 𝓗_n` with
@@ -57,7 +60,7 @@ theorem pigeonhole_small_count (b : ℕ → ℕ) (μ : ∀ n, MaskLaw n (b n)) {
     (hsucc : ∀ᶠ n in atTop,
       p * ((hadamards n).card : ℝ) ≤ smallClassMass (μ n) (hadamards n) 1) :
     Tendsto (fun n => Real.log (max 1 ((hadamards n).card : ℝ)) / Nscale n) atTop (𝓝 0) := by
-  sorry
+  exact L1.pigeonhole_small_count_aux b μ hp hb hsucc
 
 /-- **Proposition 1.4 (ii)**, for one order `n`: if `log |𝓗_n| ≥ c N_n`, then every random set
 of at most `c N_n / (2 log 2)` cells, independent of `X`, determines a uniformly random
@@ -67,7 +70,7 @@ theorem pigeonhole_large_count {n b : ℕ} {c : ℝ} (hc : 0 < c) (hex : (hadama
     (hb : (b : ℝ) ≤ c * Nscale n / (2 * Real.log 2)) (μ : MaskLaw n b) :
     smallClassMass μ (hadamards n) 1 ≤
       Real.exp (-(c * Nscale n / 2)) * ((hadamards n).card : ℝ) := by
-  sorry
+  exact L1.pigeonhole_large_count_aux hex hcount hb μ
 
 /-- **Corollary 1.5 (prediction), conditional on Theorem 1.2.** For `n ≥ 2`, nonempty
 `F ⊆ 𝓗_n` and `0 ≤ b < n²`,
