@@ -120,3 +120,7 @@ import LocalCount
 #print axioms LocalCount.Level.entropy_experiment_proved
 #print axioms LocalCount.Level.fibres_c
 #print axioms LocalCount.Level.rank_coord_ext_c
+#print axioms LocalCount.Level.permitted_le
+#print axioms LocalCount.Level.level_law_exists
+#print axioms LocalCount.Level.round_bad_empty
+#print axioms LocalCount.Level.anchor_mem_outLists

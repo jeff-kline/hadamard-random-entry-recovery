@@ -26,6 +26,8 @@ import LocalCount.Level.ZNorm
 import LocalCount.Level.CostM7
 import LocalCount.Level.EntropyAlgebra
 import LocalCount.Level.Bundle
+import LocalCount.Level.OneLevelLaw
+import LocalCount.Level.OneLevelRound
 import LocalCount.Level.EntropyExperimentProof
 import LocalCount.Adaptive
 import LocalCount.Adaptive.Combinators
