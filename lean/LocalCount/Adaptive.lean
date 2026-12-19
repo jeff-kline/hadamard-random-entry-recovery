@@ -12,7 +12,8 @@ its number of rounds on `x` is the number of `ask` nodes on that path.
 A binary code of length `ℓ = card ι` is a finite set `X` of words with `|X| ≥ 2`; distances are
 Hamming distances (`hammingDist`). The paper's `Δ` is the minimum distance of `X`; here `Δ` is any
 lower bound for it with `Δ ≥ 1`, which only weakens the round bound, and equals the paper's when
-`Δ` is the minimum distance. `Nat.log 2 (ℓ / Δ) = ⌊log₂(ℓ/Δ)⌋`, so `Nat.log 2 (ℓ / Δ) + 2 = h + 1`.
+`Δ` is the minimum distance. For `1 ≤ Δ ≤ ℓ` (forced by the hypotheses), `Nat.log 2 (ℓ / Δ) = ⌊log₂(ℓ/Δ)⌋`,
+so `Nat.log 2 (ℓ / Δ) + 2 = h + 1`.
 
 Corollary 1.10 is conditional on Theorem 1.2 (`LocalCountBound C`), like the other `_of_local`
 results; its constant may depend on `C`, which is absolute in the paper.
@@ -57,7 +58,7 @@ def flat {n : ℕ} (H : SignMatrix n) : Cell n → Bool := fun c => H c.1 c.2
 binary code `X` of length `ℓ` and every `0 < p ≤ 1` with
 `∑_{y ∈ X, y ≠ x} (1 - p)^{d(x,y)} ≤ 1/2` for all `x ∈ X`, a deterministic adaptive strategy of cost
 at most `K p ℓ` identifies every codeword, in at most `(h + 1)²` rounds,
-`h = 1 + ⌊log₂(ℓ/Δ)⌋`. -/
+`h = 1 + ⌊log₂(ℓ/Δ)⌋`. Here `Δ ≥ 1` may be any lower bound for the minimum distance. -/
 theorem adaptive_identification :
     ∃ K : ℝ, ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (X : Finset (ι → Bool)) (p : ℝ) (Δ : ℕ),
       2 ≤ X.card → 0 < p → p ≤ 1 → 1 ≤ Δ →
