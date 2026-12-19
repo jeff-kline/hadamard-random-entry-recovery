@@ -28,7 +28,7 @@ lemma natAbs_le_sq (a : ℤ) : (a.natAbs : ℤ) ≤ a ^ 2 := by
 
 lemma l1_le_normSq (y : IVec m) : (Entropy.l1 y : ℤ) ≤ normSq y := by
   unfold Entropy.l1 normSq
-  push_cast
+  rw [Nat.cast_sum]
   exact Finset.sum_le_sum (fun i _ => natAbs_le_sq (y i))
 
 lemma zero_mem_Zset (P : RowProblem m t) (S : Finset (Fin t)) (C : Fin t → Finset (IVec m)) :

@@ -85,9 +85,10 @@ lemma roundStep_fixed_iff (X : Finset (Fin t)) :
       unfold roundStep
       rw [dif_pos hb]
     rw [h2] at h
-    apply hnot
-    rw [← h]
-    exact Finset.mem_insert_self _ _
+    have hin : (roundBad L a R μ ε X).min' hb ∈
+        insert ((roundBad L a R μ ε X).min' hb) X := Finset.mem_insert_self _ _
+    rw [h] at hin
+    exact hnot hin
   · intro h
     unfold roundStep
     rw [dif_neg (by rw [h]; exact Finset.not_nonempty_empty)]

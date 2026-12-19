@@ -110,3 +110,11 @@ import LocalCount
 #print axioms LocalCount.L4.chain_levels
 #print axioms LocalCount.L4.open_step
 #print axioms LocalCount.L4.Hk_open_le
+#print axioms LocalCount.L4.run_stages
+#print axioms LocalCount.L4.logc_F_le
+#print axioms LocalCount.L4.levels_core
+#print axioms LocalCount.L4.low_stage
+#print axioms LocalCount.L4.high_stage
+#print axioms LocalCount.L4.rows_small_u
+#print axioms LocalCount.L4.rows_init_bound
+#print axioms LocalCount.L4.OLBody_max
