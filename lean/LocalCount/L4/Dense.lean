@@ -20,7 +20,7 @@ def profile {n : ℕ} (H Y : SignMatrix n) : (Fin n → ℕ) × (Fin n → ℕ) 
 
 lemma Fa_le_sum (a : ℕ → ℕ) (m n : ℕ) (h : (m + 1) / 2 ≤ n) :
     Fa a m ≤ ∑ i ∈ range n, (a i : ℝ) :=
-  Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset.mpr h)
+  Finset.sum_le_sum_of_subset_of_nonneg (fun x hx => Finset.mem_range.mpr (lt_of_lt_of_le (Finset.mem_range.mp hx) h))
     (fun _ _ _ => Nat.cast_nonneg _)
 
 lemma logc_empty_le {α : Type*} {F : Finset α} (h : F = ∅) : logc F ≤ 0 := by
@@ -93,7 +93,7 @@ theorem dense_of_rows {B : ℝ} (hB : RowsBound B) (hB1 : 1 ≤ B) : DenseBound 
     intro Y hY
     have := hGF hY
     rw [hFdef, Finset.mem_filter] at this
-    exact L1.mem_hadamards.mp this.1
+    exact (Finset.mem_filter.mp this.1).2
   have hprof : ∀ Y ∈ G, profile H Y = profile H Y1 := fun Y hY => hGc Y hY Y1 hY1
   have hrowEq : ∀ Y ∈ G, ∀ i, rdist H Y i = rdist H Y1 i := fun Y hY i =>
     congrFun (congrArg Prod.fst (hprof Y hY)) i
