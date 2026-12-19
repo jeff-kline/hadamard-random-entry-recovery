@@ -121,7 +121,7 @@ theorem law_exists {m t : ℕ} (P : RowProblem m t) (S : Finset (Fin t))
       have h3 : x ^ 3 < 0 := by
         have e : x ^ 3 = x * (x * x) := by ring
         rw [e]
-        exact mul_neg_of_neg_of_nonneg hx (mul_self_nonneg x)
+        exact mul_neg_of_neg_of_pos hx (mul_self_pos.mpr hx.ne)
       have e2 : x ^ (-(3 : ℝ)) = (x ^ 3)⁻¹ := by
         rw [show (-(3 : ℝ)) = -((3 : ℕ) : ℝ) by norm_num, Real.rpow_neg_natCast]
       rw [e2]
@@ -157,7 +157,7 @@ theorem law_exists {m t : ℕ} (P : RowProblem m t) (S : Finset (Fin t))
     let κ := {J : Finset (Fin m) // (J.card : ℝ) ≤ 3 * c * w * Real.exp (a / 4)}
     haveI : Finite ι := Subtype.finite
     haveI : Fintype ι := Fintype.ofFinite ι
-    haveI : Fintype κ := Fintype.ofFinite κ
+    haveI : Fintype κ := Subtype.fintype _
     have hwnn : 0 ≤ 3 * (c : ℝ) * w * Real.exp (a / 4) := by positivity
     haveI : Nonempty κ := ⟨⟨∅, by simpa using hwnn⟩⟩
     have hlt : ∀ ν ∈ stdSimplex ℝ ι, ∃ j : κ,
@@ -224,30 +224,49 @@ theorem law_exists {m t : ℕ} (P : RowProblem m t) (S : Finset (Fin t))
       have hsplit : ∑ i : ι, ν i * (i.1.rate - Θ) = (∑ i : ι, ν i * i.1.rate) - Θ := by
         simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hν.2, one_mul]
       linarith
-    obtain ⟨μ', hμ', hμ⟩ := Proofs.minimax_aux (fun (i : ι) (j : κ) => ¬ i.1.Good L R β d₀ j.1) β hlt
+    obtain ⟨μ', hμ', hμ⟩ := Proofs.minimax_aux (fun (i : ι) (j : κ) => ¬ i.1.Good L R β d₀ j.1) β
+      (fun ν hν => by
+        obtain ⟨j, hj⟩ := hlt ν hν
+        exact ⟨j, by convert hj⟩)
     let p : Finset (Fin m) → Prop := fun J => (J.card : ℝ) ≤ 3 * c * w * Real.exp (a / 4)
     have hsumP : ∀ F : Finset (Fin m) → ℝ, (∀ J, ¬ p J → F J = 0) →
         ∑ J, F J = ∑ j : κ, F j.1 := by
       intro F hF
-      rw [← Finset.sum_subtype (Finset.univ.filter p) (by simp) F]
-      exact (Finset.sum_filter_of_ne (fun J _ hne => by
-        by_contra h; exact hne (hF J h))).symm
+      have h1 := Finset.sum_subtype (Finset.univ.filter p) (fun J => by simp [p]) F
+      have h2 : ∑ J, F J = ∑ J ∈ Finset.univ.filter p, F J :=
+        (Finset.sum_filter_of_ne (fun J _ hne => by
+          by_contra h; exact hne (hF J h))).symm
+      exact h2.trans h1
     let wμ : Finset (Fin m) → ℝ := fun J => if h : p J then μ' ⟨J, h⟩ else 0
-    have hwμ : ∀ j : κ, wμ j.1 = μ' j := by intro j; simp [wμ, j.2]
+    have hwμ : ∀ j : κ, wμ j.1 = μ' j := by
+      intro j
+      show (if h : p j.1 then μ' ⟨j.1, h⟩ else 0) = μ' j
+      rw [dif_pos j.2]
+    have hwμ0 : ∀ J, ¬ p J → wμ J = 0 := by
+      intro J hJ
+      show (if h : p J then μ' ⟨J, h⟩ else 0) = 0
+      rw [dif_neg hJ]
     refine ⟨⟨wμ, fun J => ?_, ?_⟩, ?_, ?_⟩
     · by_cases h : p J
-      · simp only [wμ, h, dif_pos]; exact hμ'.1 _
-      · simp [wμ, h]
-    · rw [hsumP wμ (fun J h => by simp [wμ, h])]
+      · show 0 ≤ (if h : p J then μ' ⟨J, h⟩ else 0)
+        rw [dif_pos h]; exact hμ'.1 _
+      · rw [hwμ0 J h]
+    · rw [hsumP wμ (fun J h => hwμ0 J h)]
       simp only [hwμ]; exact hμ'.2
     · intro J hJ
       by_contra h
-      exact hJ (by simp [wμ, h])
+      exact hJ (hwμ0 J h)
     · intro τ hτ
       have h := hμ ⟨τ, hτ⟩
-      show β < ∑ J, if ¬ τ.Good L R β d₀ J then wμ J else 0
-      rw [hsumP _ (fun J hJ => by simp [wμ, hJ])]
-      simpa [hwμ] using h
+      unfold Law.prob
+      have h2 : ∑ J, (if ¬ τ.Good L R β d₀ J then wμ J else 0)
+          = ∑ j : κ, (if ¬ τ.Good L R β d₀ j.1 then wμ j.1 else 0) :=
+        hsumP _ (fun J hJ => by rw [hwμ0 J hJ]; split_ifs <;> rfl)
+      refine lt_of_lt_of_eq h ?_
+      have h3 : ∑ j : κ, (if ¬ τ.Good L R β d₀ j.1 then μ' j else 0)
+          = ∑ J, (if ¬ τ.Good L R β d₀ J then wμ J else 0) :=
+        (Finset.sum_congr rfl (fun j _ => by rw [hwμ j])).trans h2.symm
+      first | exact h3 | convert h3 using 2
 
 
 /-- **Proposition 3.1 (one level).** There are absolute constants `a₀ ≥ 3` and `C₂` such that:
