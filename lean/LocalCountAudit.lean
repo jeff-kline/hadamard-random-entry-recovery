@@ -23,3 +23,6 @@ import LocalCount
 #print axioms LocalCount.local_count
 #print axioms LocalCount.Adaptive.adaptive_identification
 #print axioms LocalCount.Adaptive.adaptive_hadamard_of_local
+#print axioms LocalCount.Adaptive.averaging
+#print axioms LocalCount.Adaptive.walk_log_bound
+#print axioms LocalCount.Adaptive.walk_weight_sum_le
