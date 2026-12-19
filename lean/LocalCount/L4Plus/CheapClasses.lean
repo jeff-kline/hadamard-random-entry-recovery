@@ -92,7 +92,7 @@ theorem cheap_classes_bound (D : HeightData) (hd : DualVolIdentity D) (hc : Cata
         intro t ht
         have htU : t ∈ U := hTU ht
         have htp : t ∈ perp y := (D.U_le R hR1 _ ht).2
-        rw [dot_comm, projU_dot U _ _ htU, dot_comm]
+        rw [dot_comm, projU_dot U _ _ htU]
         have : dotLin (toVec y) t = 0 := htp
         rwa [dotLin_apply] at this
       · have hdim := dim_split hTU
