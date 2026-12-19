@@ -135,13 +135,13 @@ lemma initState_inv (P : RowProblem m t) (F : Finset (Fin t → IVec m)) (hF : F
     (initState P F A0).Inv P := by
   refine ⟨hF, hreal, ?_, ?_, ?_⟩
   · intro A _ j hj
-    exact absurd hj (by simp)
+    exact absurd hj (by simp [initState])
   · intro i _ x hx
     exact hx
   · intro A hA i _
     have hr := hreal A hA
     simp only [initState, K, Finset.mem_filter]
-    refine ⟨?_, hr.2.2 i, fun j hj => absurd hj (by simp)⟩
+    refine ⟨?_, hr.2.2 i, fun j hj => absurd hj (by simp [initState])⟩
     unfold signVecs
     rw [Fintype.mem_piFinset]
     intro k
