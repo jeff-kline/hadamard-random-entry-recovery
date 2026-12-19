@@ -10,3 +10,4 @@ import LocalCount.Adaptive.Walks
 import LocalCount.Adaptive.Strategy
 import LocalCount.Adaptive.Concrete
 import LocalCount.Adaptive.Potential
+import LocalCount.Adaptive.Size

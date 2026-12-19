@@ -223,8 +223,7 @@ lemma trip (S : Setting ι) {R : Finset (CW S)} {Pk Bk : ℕ → Finset ι} {n T
         intro t ht
         simp only [Fin.snoc_last] at ht
         rw [Dw_snoc_last]
-        have : (Fin.snoc (α := fun _ => CW S) x y : Fin (s + 1 + 1) → CW S) (Fin.last (s + 1))
-            = y := Fin.snoc_last _ _
+        have : x1 (Fin.last (s + 1)) = y := Fin.snoc_last _ _
         rw [this, Dset_comm]
         exact hP t (by have : (d : ℕ) = n - 1 := rfl; omega)
       | cast e' =>
@@ -260,8 +259,7 @@ lemma trip (S : Setting ι) {R : Finset (CW S)} {Pk Bk : ℕ → Finset ι} {n T
     simp only [Cov, Finset.mem_filter, Finset.mem_univ, true_and]
     refine ⟨Fin.last (s + 1), ?_, t, ?_, hcb⟩
     · rw [Dw_snoc_last]
-      have h1 : (Fin.snoc (α := fun _ => CW S) x y : Fin (s + 1 + 1) → CW S) (Fin.last (s + 1))
-          = y := Fin.snoc_last _ _
+      have h1 : x1 (Fin.last (s + 1)) = y := Fin.snoc_last _ _
       rw [h1, Dset_comm]; exact hcD
     · simp only [Fin.snoc_last]
       have : (d : ℕ) = n - 1 := rfl
