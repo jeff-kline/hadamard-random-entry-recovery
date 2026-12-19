@@ -1,4 +1,5 @@
 import LocalCount.Defs
+import LocalCount.L1.CountPredict
 import LocalCount.L1.Pigeonhole
 import LocalCount.L1.Distance
 import LocalCount.L1.AllTargets
@@ -101,7 +102,8 @@ theorem count_of_predict {C : ℝ} (hC : LocalCountBound C) (S : Set ℕ) (hinf 
     (hb : Tendsto (fun n => (b n : ℝ) / Nscale n) (atTop ⊓ 𝓟 S) (𝓝 0))
     (he : Tendsto (fun n => predErr (hadamards n) (b n)) (atTop ⊓ 𝓟 S) (𝓝 0)) :
     Tendsto (fun n => Real.log (hadamards n).card / Nscale n) (atTop ⊓ 𝓟 S) (𝓝 0) := by
-  sorry
+  exact L1.count_of_predict_aux S hex b hb he
+    (fun n hn F hF hne b' hb' => prediction_of_local hC hn F hF hne hb')
 
 /-- **Corollary 1.6 (counting is prediction), conditional on Theorem 1.2.** Let `S` be an
 infinite set of orders with `𝓗_n ≠ ∅`. Then `log |𝓗_n| = o(N_n)` along `S` if and only if

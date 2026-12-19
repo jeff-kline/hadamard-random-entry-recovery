@@ -116,17 +116,22 @@ theorem law_exists {m t : ℕ} (P : RowProblem m t) (S : Finset (Fin t))
   intro w a R β d₀ c Θ hent
   have hperm0 : (∅ : Finset (Fin m)).card ≤ 0 := by simp
   by_cases ha : a < 0
-  · have hβ : β < 0 := by
-      show a ^ (-(3 : ℝ)) < 0
-      rw [show (-(3 : ℝ)) = -((3 : ℕ) : ℝ) by norm_num, Real.rpow_neg_natCast]
-      apply inv_lt_zero.mpr
-      have e : a ^ 3 = a * (a * a) := by ring
-      rw [e]
-      exact mul_neg_of_neg_of_nonneg ha (mul_self_nonneg a)
-    refine ⟨⟨fun J => if J = ∅ then 1 else 0, fun J => by split_ifs <;> norm_num, ?_⟩, ?_, ?_⟩
-    · simp
+  · have key : ∀ x : ℝ, x < 0 → x ^ (-(3 : ℝ)) < 0 := by
+      intro x hx
+      have h3 : x ^ 3 < 0 := by
+        have e : x ^ 3 = x * (x * x) := by ring
+        rw [e]
+        exact mul_neg_of_neg_of_nonneg hx (mul_self_nonneg x)
+      have e2 : x ^ (-(3 : ℝ)) = (x ^ 3)⁻¹ := by
+        rw [show (-(3 : ℝ)) = -((3 : ℕ) : ℝ) by norm_num, Real.rpow_neg_natCast]
+      rw [e2]
+      exact inv_lt_zero.mpr h3
+    have hβ : β < 0 := key a ha
+    let μ0 : Law m := ⟨fun J => if J = ∅ then 1 else 0,
+      fun J => by by_cases h : J = ∅ <;> simp [h], by simp [Finset.sum_ite_eq']⟩
+    refine ⟨μ0, ?_, ?_⟩
     · intro J hJ
-      have : J = ∅ := by by_contra h; exact hJ (by simp [h])
+      have : J = ∅ := by by_contra h; exact hJ (by simp [μ0, h])
       subst this
       simp only [Finset.card_empty, Nat.cast_zero]
       positivity
@@ -134,7 +139,7 @@ theorem law_exists {m t : ℕ} (P : RowProblem m t) (S : Finset (Fin t))
       refine lt_of_lt_of_le hβ ?_
       exact Finset.sum_nonneg (fun J _ => by
         split_ifs
-        · split_ifs <;> norm_num
+        · exact μ0.nonneg J
         · exact le_rfl)
   · push_neg at ha
     -- finiteness of the type of types
@@ -184,8 +189,8 @@ theorem law_exists {m t : ℕ} (P : RowProblem m t) (S : Finset (Fin t))
           apply Finset.sum_congr rfl
           intro i _
           by_cases hg : i.1.Good L R β d₀ J
-          · simp [hg]
-          · simp [hg, i.2]
+          · simp [ν', hg]
+          · simp [ν', hg, i.2]
         rw [this]; exact h1
       have hE := hent ν' hbad
       have hsum : (∑ τ ∈ ν'.supp, ν'.wt τ * τ.rate) = ∑ i : ι, ν i * i.1.rate := by
@@ -193,7 +198,7 @@ theorem law_exists {m t : ℕ} (P : RowProblem m t) (S : Finset (Fin t))
         rw [Finset.sum_image (fun x _ y _ h => Subtype.ext h)]
         apply Finset.sum_congr rfl
         intro i _
-        simp [i.2]
+        simp [ν', i.2]
       rw [hsum] at hE
       -- Θ₃ ≤ Θ
       have hHk : 0 ≤ Hk P S C (k * c) := by
@@ -219,7 +224,7 @@ theorem law_exists {m t : ℕ} (P : RowProblem m t) (S : Finset (Fin t))
       have hsplit : ∑ i : ι, ν i * (i.1.rate - Θ) = (∑ i : ι, ν i * i.1.rate) - Θ := by
         simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hν.2, one_mul]
       linarith
-    obtain ⟨μ', hμ', hμ⟩ := minimax_aux (fun (i : ι) (j : κ) => ¬ i.1.Good L R β d₀ j.1) β hlt
+    obtain ⟨μ', hμ', hμ⟩ := Proofs.minimax_aux (fun (i : ι) (j : κ) => ¬ i.1.Good L R β d₀ j.1) β hlt
     let p : Finset (Fin m) → Prop := fun J => (J.card : ℝ) ≤ 3 * c * w * Real.exp (a / 4)
     have hsumP : ∀ F : Finset (Fin m) → ℝ, (∀ J, ¬ p J → F J = 0) →
         ∑ J, F J = ∑ j : κ, F j.1 := by
