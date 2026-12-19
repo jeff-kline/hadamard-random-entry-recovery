@@ -6,8 +6,9 @@ import LocalCount.Sparse.Final
 
 For every `n × n` sign matrix `H` and `n ≤ d ≤ n²`, with `δ = d/n²` and `L = log(e/δ)`,
 `log max(1, N_H(d)) ≤ C d √δ L²` for an absolute constant `C`. Here `N_H(d) = localCount H d` is
-the number of Hadamard matrices within Hamming distance `d` of `H`. Unconditional: the proof uses
-only Lemma 5.1 (distinct Hadamard matrices differ in at least `n` entries) and counting.
+the number of Hadamard matrices within Hamming distance `d` of `H`. Unconditional: the proof
+(`LocalCount.Sparse.*`) is a counting form of the paper's sample-and-decode argument and uses no
+lattice facts.
 -/
 
 noncomputable section
