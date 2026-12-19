@@ -192,7 +192,8 @@ lemma ch_afterA (S : Setting ι) {i j : ℕ} (hj : j ≤ S.jstar) {σ : St2 ι}
     ch S (afterA2 i j σ P a) = ch S σ + S.q j * ((σ.A j \ σ.Bl j).card : ℝ) := by
   have hmem : j ∈ range (S.jstar + 1) := Finset.mem_range.mpr (by omega)
   have hcard : ((σ.A j).card : ℝ) = ((σ.A j \ σ.Bl j).card : ℝ) + ((σ.Bl j).card : ℝ) := by
-    have h := Finset.card_union_of_disjoint (Finset.disjoint_sdiff (s := σ.A j) (t := σ.Bl j))
+    have hd : Disjoint (σ.A j \ σ.Bl j) (σ.Bl j) := Finset.sdiff_disjoint
+    have h := Finset.card_union_of_disjoint hd
     rw [Finset.sdiff_union_of_subset hBA] at h
     exact_mod_cast h
   have hrest : ∑ m ∈ (range (S.jstar + 1)).erase j,

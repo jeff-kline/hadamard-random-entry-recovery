@@ -2,6 +2,7 @@ import LocalCount.Defs
 import LocalCount.Adaptive.Defs
 import LocalCount.Statements
 import LocalCount.Adaptive.HadamardAux
+import LocalCount.Adaptive.Final
 
 /-!
 # Adaptive identification (Theorem 1.9, Corollary 1.10), statements only
@@ -41,7 +42,7 @@ theorem adaptive_identification :
       ∃ S : Strategy ι, ∀ x ∈ X, S.result x = x ∧
         (S.cost x : ℝ) ≤ K * p * Fintype.card ι ∧
         S.rounds x ≤ (Nat.log 2 (Fintype.card ι / Δ) + 2) ^ 2 := by
-  sorry
+  exact adaptive_identification_main
 
 /-- **Corollary 1.10 (adaptive identification of Hadamard matrices)**, conditional on Theorem 1.2
 with constant `C`. There is a constant `K'` such that for every `n ≥ 2` with `𝓗_n ≠ ∅`, a
