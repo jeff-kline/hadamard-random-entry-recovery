@@ -166,17 +166,24 @@ lemma step_c (S : Setting ι) {V : Finset (ι → Bool)} (hV : V ⊆ S.X) {ρ : 
       apply Real.exp_le_exp.mpr
       have := hfar y hy y' hy' hfarr
       nlinarith [S.lam_pos]
-    have hterm : (if Disjoint P (Dset y y' ∩ A)
-          then (1 : ℝ) * Real.exp (12 * S.lam * ((Dset y y' ∩ A).card : ℝ)) else 0)
-        ≤ ∑ p ∈ W, (if Disjoint P (Dset p.1 p.2 ∩ A)
-          then (1 : ℝ) * Real.exp (12 * S.lam * ((Dset p.1 p.2 ∩ A).card : ℝ)) else 0) :=
-      Finset.single_le_sum
-        (f := fun p : (ι → Bool) × (ι → Bool) =>
-          (if Disjoint P (Dset p.1 p.2 ∩ A)
-            then (1 : ℝ) * Real.exp (12 * S.lam * ((Dset p.1 p.2 ∩ A).card : ℝ)) else 0))
-        (fun p _ => by split_ifs <;> positivity) hmem
-    rw [if_pos hdis] at hterm
-    have hfin := le_trans hterm hPs
+    let f : (ι → Bool) × (ι → Bool) → ℝ := fun p =>
+      if Disjoint P (Dset p.1 p.2 ∩ A)
+        then (1 : ℝ) * Real.exp (12 * S.lam * ((Dset p.1 p.2 ∩ A).card : ℝ)) else 0
+    have hf0 : ∀ p ∈ W, 0 ≤ f p := by
+      intro p _
+      by_cases hp : Disjoint P (Dset p.1 p.2 ∩ A)
+      · have : f p = (1 : ℝ) * Real.exp (12 * S.lam * ((Dset p.1 p.2 ∩ A).card : ℝ)) := if_pos hp
+        rw [this]
+        exact (mul_pos one_pos (Real.exp_pos _)).le
+      · have : f p = 0 := if_neg hp
+        rw [this]
+    have hterm := Finset.single_le_sum hf0 hmem
+    have hfy : f (y, y') = (1 : ℝ) * Real.exp (12 * S.lam * ((Dset y y' ∩ A).card : ℝ)) :=
+      if_pos hdis
+    have hfin : (1 : ℝ) * Real.exp (12 * S.lam * ((Dset y y' ∩ A).card : ℝ))
+        ≤ ∑ ω ∈ W, (1 : ℝ) := by
+      rw [← hfy]
+      exact le_trans hterm hPs
     rw [Finset.sum_const, nsmul_eq_mul, mul_one] at hfin
     have hWc : (W.card : ℝ) ≤ (V.card : ℝ) * (V.card : ℝ) := by
       have : W.card ≤ V.card * V.card := by
@@ -475,9 +482,10 @@ lemma afterC_inv {S : Setting ι} {i j : ℕ} {σ : St ι} (hI : Inv S i j σ) (
   · intro m hm hmj y hy y' hy'
     exact hI.done m hm hmj y (Finset.mem_filter.mp hy).1 y' (Finset.mem_filter.mp hy').1
 
-lemma sat_diam {S : Setting ι} {i : ℕ} {σ : St ι} (hI : Inv S i S.jstar σ)
-    (hQ : σ.A S.jstar ⊆ σ.Qd) :
+lemma sat_diam {S : Setting ι} {i j : ℕ} {σ : St ι} (hI : Inv S i j σ) (hj : j = S.jstar)
+    (hQ : σ.A j ⊆ σ.Qd) :
     ∀ y ∈ σ.V, ∀ y' ∈ σ.V, (hammingDist y y' : ℝ) ≤ S.rho (i + 1) := by
+  subst hj
   intro y hy y' hy'
   have h := diam_decomp hI S.jstar le_rfl le_rfl hy hy'
   have h0 : Dset y y' ∩ σ.A S.jstar = ∅ := by
@@ -524,8 +532,7 @@ theorem layer_goal (S : Setting ι) (i : ℕ)
           have hy2 := (Finset.mem_filter.mp hy')
           obtain ⟨c, hc⟩ := hQm y hy1.1 y' hy2.1 hlt
           rw [Finset.mem_inter, mem_Dset] at hc
-          apply hc.2
-          rw [hy1.2 ⟨c, hc.1⟩, hy2.2 ⟨c, hc.1⟩]
+          exact hc.2 ((hy1.2 ⟨c, hc.1⟩).trans (hy2.2 ⟨c, hc.1⟩).symm)
         exact K (afterC σ Q a) hI2
       choose Ts hTs using hall
       exact ⟨Strategy.ask Q Ts, (Sv.ask Q Ts hTs).mono (by omega)⟩
@@ -553,13 +560,12 @@ theorem layer_goal (S : Setting ι) (i : ℕ)
       have := Finset.eq_of_subset_of_card_le hPB (le_of_eq hPc'.symm)
       rw [this]
     have hall : ∀ a : P → Bool, ∃ T, Sv (σ.V.filter fun y => ∀ c : P, y c.1 = a c) T
-        (((k + 1) + S.rb (i + 1)) + 1) := by
+        ((k + 1) + S.rb (i + 1)) := by
       intro a
       obtain ⟨hI1, hBl1, hsatQ⟩ := afterA_inv hI a hPB hsat
       by_cases hjs : j = S.jstar
-      · subst hjs
-        have hI2 : Inv S (i + 1) 0 (afterA i j σ P a) :=
-          inv_next hI1 (sat_diam hI1 (hsatQ rfl))
+      · have hI2 : Inv S (i + 1) 0 (afterA i j σ P a) :=
+          inv_next hI1 (sat_diam hI1 hjs (hsatQ hjs))
         obtain ⟨T, hT⟩ := K (afterA i j σ P a) hI2
         exact ⟨T, hT.mono (by omega)⟩
       · have hjlt : j < S.jstar := lt_of_le_of_ne hj hjs
@@ -589,8 +595,8 @@ theorem phase_goal (S : Setting ι) :
   | zero =>
     intro i hi σ hI
     have hiH : i = S.H := by omega
-    subst hiH
-    have hrb : S.rb i = 0 := by simp [Setting.rb]
+    rw [hiH] at hI
+    have hrb : S.rb i = 0 := by rw [hiH]; simp [Setting.rb]
     rw [hrb]
     have hsub : ∀ y ∈ σ.V, ∀ y' ∈ σ.V, y = y' := by
       intro y hy y' hy'
