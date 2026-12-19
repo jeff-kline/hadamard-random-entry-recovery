@@ -1,4 +1,5 @@
 import LocalCount.Defs
+import LocalCount.L1.Signs
 
 /-!
 # Corollary 1.7 (random signs), statements only
@@ -42,7 +43,7 @@ def uniqueCompletionProb (n s : ℕ) : ℝ :=
 /-- The pigeonhole half of Corollary 1.7, unconditional: `p_n ≤ |𝓗_n| 2^{-s}` for `s ≤ n²`. -/
 theorem completionProb_le {n s : ℕ} (hs : s ≤ n ^ 2) :
     completionProb n s ≤ ((hadamards n).card : ℝ) / 2 ^ s := by
-  sorry
+  exact L1.completionProb0_le hs
 
 /-- **Corollary 1.7 (random signs)**, conditional on Theorem 1.2 with constant `C`. Let `n ≥ 2` with
 `𝓗_n ≠ ∅`, `2C / log n ≤ q ≤ 1`, `s = ⌈q n²⌉`, `δ = n² e^{-qn/2}`. Then
@@ -59,6 +60,12 @@ theorem random_signs_of_local {C : ℝ} (hC : LocalCountBound C) {n : ℕ} (hn :
       completionProb n s ≤ Real.exp (C * (n : ℝ) ^ 2 / Real.log n - s * Real.log 2) ∧
       (δ ≤ 1 / 2 → ∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 2 * δ ∧
         Real.logb 2 ((hadamards n).card : ℝ) = s + Real.logb 2 (completionProb n s) + θ) := by
-  sorry
+  intro s δ
+  have hs1 : q * (n : ℝ) ^ 2 ≤ s := Nat.le_ceil _
+  have hs2 : s ≤ n ^ 2 := by
+    apply Nat.ceil_le.mpr
+    push_cast
+    nlinarith [mul_nonneg (sub_nonneg.mpr hq1) (sq_nonneg (n : ℝ))]
+  exact L1.random_signs_aux hC hn hne hq s hs1 hs2 δ rfl
 
 end LocalCount
