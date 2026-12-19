@@ -71,18 +71,28 @@ lemma chain_levels (L : LatticeFacts) {a₀ C₂ : ℝ} (hOL : OLBody L a₀ C�
       level_step L hOL P (kseq m P.u i) (hk1 i his) hu (le_trans hT hTi) σ' hσ' S0 hcsub Cf B hB0
         (fun A hA j hj => hfro A (hF' hA) j hj) hBf
     refine ⟨σ'', hσ'', hF''.trans hF', hS'.trans hS'', ?_, ?_, ?_⟩
-    · have hsub : σ''.S \ σ.S ⊆ (σ'.S \ σ.S) ∪ (σ''.S \ σ'.S) := by
-        intro x hx
-        rw [Finset.mem_sdiff] at hx
-        rw [Finset.mem_union, Finset.mem_sdiff, Finset.mem_sdiff]
-        by_cases h : x ∈ σ'.S
-        · left; exact ⟨h, hx.2⟩
-        · right; exact ⟨hx.1, h⟩
-      have hc : ((σ''.S \ σ.S).card : ℝ) ≤ (σ'.S \ σ.S).card + (σ''.S \ σ'.S).card := by
-        have := (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
-        exact_mod_cast this
-      have hmul := mul_le_mul_of_nonneg_right hc hB0
-      rw [add_mul] at hmul
+    · have hsub : σ''.S \ σ.S = (σ'.S \ σ.S) ∪ (σ''.S \ σ'.S) := by
+        ext x
+        simp only [Finset.mem_sdiff, Finset.mem_union]
+        constructor
+        · rintro ⟨h1, h2⟩
+          by_cases h : x ∈ σ'.S
+          · left; exact ⟨h, h2⟩
+          · right; exact ⟨h1, h⟩
+        · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+          · exact ⟨hS'' h1, h2⟩
+          · exact ⟨h1, fun h => h2 (hS' h)⟩
+      have hdisj : Disjoint (σ'.S \ σ.S) (σ''.S \ σ'.S) := by
+        rw [Finset.disjoint_left]
+        intro x hx1 hx2
+        exact (Finset.mem_sdiff.mp hx2).2 (Finset.mem_sdiff.mp hx1).1
+      have hc : ((σ''.S \ σ.S).card : ℝ) = (σ'.S \ σ.S).card + (σ''.S \ σ'.S).card := by
+        rw [hsub, Finset.card_union_of_disjoint hdisj]
+        push_cast
+        ring
+      have hmul : ((σ''.S \ σ.S).card : ℝ) * B =
+          ((σ'.S \ σ.S).card : ℝ) * B + ((σ''.S \ σ'.S).card : ℝ) * B := by
+        rw [hc]; ring
       push_cast
       linarith
     · rw [Finset.sum_range_succ]

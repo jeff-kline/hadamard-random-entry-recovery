@@ -52,7 +52,7 @@ lemma normSq_sign {x : IVec m} (hx : IsSign x) : normSq x = m := by
   simp [this]
 
 lemma sign_mem_box {x : IVec m} (hx : IsSign x) (hm : 1 ≤ m) : x ∈ box m m := by
-  unfold box
+  unfold Level.box
   rw [Fintype.mem_piFinset]
   intro i
   rw [Finset.mem_Icc]
