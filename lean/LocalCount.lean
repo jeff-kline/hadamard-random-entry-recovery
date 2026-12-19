@@ -5,6 +5,7 @@ import LocalCount.Level.Defs
 import LocalCount.Level.Statements
 import LocalCount.Level.Entropy
 import LocalCount.Level.EntropyBounds
+import LocalCount.Level.EntropyChain
 import LocalCount.Adaptive
 import LocalCount.Adaptive.Combinators
 import LocalCount.Adaptive.Averaging

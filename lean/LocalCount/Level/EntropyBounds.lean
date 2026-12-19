@@ -43,8 +43,8 @@ lemma geomZ (θ : ℝ) (hθ1 : θ < 1) (M : ℕ) :
       simp only [Finset.mem_Icc]
       omega
     rw [hset, Finset.sum_insert ha, Finset.sum_insert hb, ih]
-    have e1 : (-((M + 1 : ℕ) : ℤ)).natAbs = M + 1 := by simp
-    have e2 : (((M + 1 : ℕ) : ℤ)).natAbs = M + 1 := by simp
+    have e1 : (-((M + 1 : ℕ) : ℤ)).natAbs = M + 1 := by omega
+    have e2 : (((M + 1 : ℕ) : ℤ)).natAbs = M + 1 := by omega
     rw [e1, e2]
     field_simp
     ring
@@ -68,9 +68,9 @@ lemma sum_box_l1 (N M : ℕ) (θ : ℝ) (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) :
   refine le_trans (le_of_eq h) ?_
   calc ∏ _i : Fin N, ∑ z ∈ Finset.Icc (-(M : ℤ)) M, θ ^ z.natAbs
       ≤ ∏ _i : Fin N, (1 + θ) / (1 - θ) :=
-        Finset.prod_le_prod (fun i _ => Finset.sum_nonneg fun z _ => pow_nonneg hθ0 _)
+        Finset.prod_le_prod₀ (fun i _ => Finset.sum_nonneg fun z _ => pow_nonneg hθ0 _)
           (fun i _ => geomZ_le θ hθ0 hθ1 M)
-    _ = ((1 + θ) / (1 - θ)) ^ N := by simp
+    _ = ((1 + θ) / (1 - θ)) ^ N := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
 
 lemma exists_box {N : ℕ} (A : Finset (Fin N → ℤ)) : ∃ M : ℕ, ∀ x ∈ A, ∀ i, (x i).natAbs ≤ M := by
   refine ⟨A.sup fun x => Finset.univ.sup fun i => (x i).natAbs, fun x hx i => ?_⟩
@@ -142,7 +142,7 @@ theorem ent_int_array_le {N : ℕ} (X : Ω → Fin N → ℤ) (lam : ℝ) (hlam 
   have : P.expect (fun ω => -Real.log (q (X ω))) =
       P.expect (fun ω => N * Real.log D + lam * (l1 (X ω) : ℝ)) := by
     unfold expect
-    exact Finset.sum_congr rfl fun ω _ => by rw [hlogq]
+    exact Finset.sum_congr rfl fun ω _ => by simp only [hlogq]
   rw [this, P.expect_affine]
   ring
 
@@ -261,7 +261,7 @@ theorem ent_subset_le {m : ℕ} (E : Ω → Finset (Fin m)) (s : ℝ) (hs0 : 0 <
         P.expect (fun ω => m * (-Real.log (1 - ρ)) + (Real.log (1 - ρ) - Real.log ρ) *
           ((E ω).card : ℝ)) := by
       unfold expect
-      exact Finset.sum_congr rfl fun ω _ => by rw [hlogq]
+      exact Finset.sum_congr rfl fun ω _ => by simp only [hlogq]
     rw [this, P.expect_affine]
   have hab : 0 ≤ Real.log (1 - ρ) - Real.log ρ := by
     have := Real.log_le_log hρ0 (show ρ ≤ 1 - ρ by linarith)
