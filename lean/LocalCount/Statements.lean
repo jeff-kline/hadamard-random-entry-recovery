@@ -3,6 +3,7 @@ import LocalCount.L1.Pigeonhole
 import LocalCount.L1.Distance
 import LocalCount.L1.AllTargets
 import LocalCount.L1.Recovery
+import LocalCount.L1.Sampling2
 
 /-!
 # Pinned statements, tier L1 (milestone L0: statements only)
@@ -123,7 +124,7 @@ theorem recovery_bernoulli_of_local {C : ℝ} (hC : LocalCountBound C) {n : ℕ}
     (hq1 : q ≤ 1) :
     ∑ M ∈ badSets H, q ^ M.card * (1 - q) ^ (n ^ 2 - M.card) ≤
       (n : ℝ) ^ 2 * Real.exp (-(q * n / 2)) := by
-  sorry
+  exact L1.recovery_bernoulli_aux hC hn (L1.mem_hadamards.mp hH) hq hq1
 
 /-- **Theorem 1.1, model 3 (`⌈q n²⌉` independent uniform draws with replacement)**, conditional
 on Theorem 1.2. There are `(n²)^s` draw sequences. -/
@@ -133,7 +134,7 @@ theorem recovery_replacement_of_local {C : ℝ} (hC : LocalCountBound C) {n : �
     (((univ : Finset (Fin ⌈q * (n : ℝ) ^ 2⌉₊ → Cell n)).filter fun f =>
         ∃ Y ∈ hadamards n, Y ≠ H ∧ AgreeOn (univ.image f) H Y).card : ℝ) ≤
       (n : ℝ) ^ 2 * Real.exp (-(q * n / 2)) * ((n : ℝ) ^ 2) ^ ⌈q * (n : ℝ) ^ 2⌉₊ := by
-  sorry
+  exact L1.recovery_replacement_aux hC hn (L1.mem_hadamards.mp hH) hq _ (Nat.le_ceil _)
 
 /-- **Theorem 1.2 (local count).** Target of tier L4; not formalized. Recorded here so the
 fidelity audit can compare `LocalCountBound` with the paper. -/
