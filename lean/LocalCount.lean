@@ -36,3 +36,6 @@ import LocalCount.Adaptive.Cost
 import LocalCount.Adaptive.Final
 import LocalCount.DecisionTree.Theorem
 import LocalCount.Sparse.Theorem
+import LocalCount.L4Plus.ProjOrth
+import LocalCount.L4Plus.ImageCard
+import LocalCount.L4Plus.DualBound
