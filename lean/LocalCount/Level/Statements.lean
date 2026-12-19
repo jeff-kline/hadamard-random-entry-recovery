@@ -238,7 +238,7 @@ theorem law_exists {m t : ℕ} (P : RowProblem m t) (S : Finset (Fin t))
       have h2 : ∑ J, F J = ∑ J ∈ Finset.univ.filter p, F J :=
         (Finset.sum_filter_of_ne (fun J _ hne => by
           by_contra h; exact hne (hF J h))).symm
-      exact h2.trans h1
+      convert h2.trans h1
     let wμ : Finset (Fin m) → ℝ := fun J => if h : p J then μ' ⟨J, h⟩ else 0
     have hwμ : ∀ j : κ, wμ j.1 = μ' j := by
       intro j
