@@ -28,3 +28,10 @@ import LocalCount
 #print axioms LocalCount.Adaptive.walk_weight_sum_le
 #print axioms LocalCount.Adaptive.identify
 #print axioms LocalCount.Adaptive.identify_concrete
+#print axioms LocalCount.Adaptive.potential_step
+#print axioms LocalCount.Adaptive.trip
+#print axioms LocalCount.Adaptive.connect
+#print axioms LocalCount.Adaptive.trips
+#print axioms LocalCount.Adaptive.loop_exists'
+#print axioms LocalCount.Adaptive.bound_W
+#print axioms LocalCount.Adaptive.extend
