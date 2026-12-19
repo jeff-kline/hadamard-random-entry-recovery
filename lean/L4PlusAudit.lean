@@ -1,4 +1,5 @@
 import LocalCount.L4Plus.Minimizer
+import LocalCount.L4Plus.QuotCount
 
 /-! Standalone report for L4+ package A: theorem types and axioms. -/
 
@@ -32,3 +33,8 @@ open LocalCount.L4Plus
 #print axioms HeightData.U_unique
 #print axioms HeightData.U_one_E
 #print axioms HeightData.U_one_E_zero
+
+#check @LocalCount.L4Plus.lower_quot
+#check @LocalCount.L4Plus.quot_count
+#print axioms LocalCount.L4Plus.lower_quot
+#print axioms LocalCount.L4Plus.quot_count
