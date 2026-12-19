@@ -21,3 +21,5 @@ import LocalCount
 #print axioms LocalCount.recovery_bernoulli_of_local
 #print axioms LocalCount.recovery_replacement_of_local
 #print axioms LocalCount.local_count
+#print axioms LocalCount.Adaptive.adaptive_identification
+#print axioms LocalCount.Adaptive.adaptive_hadamard_of_local
