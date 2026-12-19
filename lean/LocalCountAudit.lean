@@ -100,3 +100,9 @@ import LocalCount
 #print axioms LocalCount.DecisionTree.dt_count
 #print axioms LocalCount.DecisionTree.dt_identification
 #print axioms LocalCount.sparse_range
+#print axioms LocalCount.Level.l1_Zset_le
+#print axioms LocalCount.Level.Experiment.cost7
+#print axioms LocalCount.Level.Experiment.cost7_bound
+#print axioms LocalCount.Level.Experiment.m7_expect_l1_le
+#print axioms LocalCount.Level.Experiment.m7_expect_N_le
+#print axioms LocalCount.Level.Entropy.m7_tower

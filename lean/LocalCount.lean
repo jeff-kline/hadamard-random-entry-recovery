@@ -20,6 +20,8 @@ import LocalCount.Level.CostM3
 import LocalCount.Level.CostM4
 import LocalCount.Level.CostM6
 import LocalCount.Level.CostM8
+import LocalCount.Level.ZNorm
+import LocalCount.Level.CostM7
 import LocalCount.Adaptive
 import LocalCount.Adaptive.Combinators
 import LocalCount.Adaptive.Averaging
