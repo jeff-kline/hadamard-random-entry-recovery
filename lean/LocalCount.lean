@@ -7,6 +7,10 @@ import LocalCount.Level.Entropy
 import LocalCount.Level.EntropyBounds
 import LocalCount.Level.EntropyChain
 import LocalCount.Level.EntropyProduct
+import LocalCount.Level.EntropyUniform
+import LocalCount.Level.ExperimentGreedy
+import LocalCount.Level.Experiment
+import LocalCount.Level.ExperimentZ
 import LocalCount.Adaptive
 import LocalCount.Adaptive.Combinators
 import LocalCount.Adaptive.Averaging
