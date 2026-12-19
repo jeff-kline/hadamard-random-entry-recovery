@@ -28,4 +28,4 @@ Lemma 5.1 is not needed by this proof.
 ## CI
 - Run 50505469154 (dev build; Chernoff, Guess, statement): built, no errors.
 - Run 50509345245 (dev build of all modules): all Sparse modules built, no errors, no sorry.
-- Final strict-step run: see the commit log / below.
+- Run 50510729101 (final, all steps incl. "Sparse range standalone (always strict)"): green; sparse_range depends only on propext, Classical.choice, Quot.sound.
