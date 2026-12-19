@@ -118,7 +118,7 @@ theorem chain_rule {n : ℕ} (Y : Ω → Fin n → β) (d : β) (S : Finset (Fin
       ∑ j : Fin n, (P.ent (pref Y d S (j.val + 1)) - P.ent (pref Y d S j.val)) := by
     apply Finset.sum_subset (Finset.subset_univ S)
     intro j _ hj
-    rw [P.pref_succ_of_not_mem Y d S j hj, sub_self]
+    rw [pref_succ_of_not_mem Y d S j hj, sub_self]
   have htel : ∑ j : Fin n, (P.ent (pref Y d S (j.val + 1)) - P.ent (pref Y d S j.val)) =
       P.ent (pref Y d S n) - P.ent (pref Y d S 0) := by
     rw [Fin.sum_univ_eq_sum_range (fun i => P.ent (pref Y d S (i + 1)) - P.ent (pref Y d S i)) n]
