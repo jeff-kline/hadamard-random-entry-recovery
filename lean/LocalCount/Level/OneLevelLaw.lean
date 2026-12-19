@@ -15,6 +15,8 @@ open Classical
 
 namespace LocalCount.Level
 
+variable (L : LatticeFacts)
+
 /-- A law supported on sets of size at most `B` has mean size at most `B`. -/
 theorem Law.meanCard_le {m : ℕ} (μ : Law m) {B : ℝ} (h : ∀ J, μ.w J ≠ 0 → (J.card : ℝ) ≤ B) :
     μ.meanCard ≤ B := by
