@@ -141,6 +141,18 @@ Let $\mathcal N$ be an infinite set of orders $n$ with $\Hn\ne\emptyset$, and wr
 
 Taking $\mathcal N$ to be the set of all Hadamard orders: Blackthorn's question has a negative answer exactly when $o(N_n)$ uniformly random entries of a uniformly random Hadamard matrix suffice to predict one more random entry with error tending to zero.
 
+The pigeonhole bound is also sharp at the scale of Theorem~\ref{cor:recovery}, in the following sense. Assign random signs to random cells and ask whether some Hadamard matrix agrees with them.
+
+\begin{corollary}[Random signs]\label{cor:signs}
+Let $n\ge2$ be an order with $\Hn\ne\emptyset$, let $q\in[C'/\log n,1]$ with $C'$ from Theorem~\ref{cor:recovery}, and put $m=\lceil qn^2\rceil$ and $\delta_n=n^2e^{-qn/2}$. Assign independent uniformly random signs to a uniformly random set of $m$ cells, and let $p_n$ be the probability that some member of $\Hn$ agrees with them. Then
+\[
+ (1-\delta_n)\,|\Hn|\,2^{-m}\le p_n\le|\Hn|\,2^{-m},
+\]
+and, given that some member of $\Hn$ agrees with the signs, exactly one does with probability at least $1-\delta_n$. In particular, if $\delta_n\le1/2$, then $\log_2|\Hn|=m+\log_2p_n+\theta_n$ with $0\le\theta_n\le2\delta_n$. With $C$ from Theorem~\ref{thm:main} and the value $C'=2C$ given by the proof of Theorem~\ref{cor:recovery}, $p_n\le\exp(-(2\log2-1)CN_n)$.
+\end{corollary}
+
+So the revealed entries of a Hadamard matrix almost surely determine it, random signs on the same cells almost surely admit no Hadamard completion, and when they admit one it is almost surely unique. Corollary~\ref{cor:signs} restates the counting problem at this scale: estimating $p_n$ within a factor $e^{o(N_n)}$ is the same as estimating $|\Hn|$ within that factor. It gives no computational shortcut, since estimating $p_n$ by sampling takes about $1/p_n$ trials.
+
 \begin{remark}[Noise]\label{rem:noise}
 In the setting of Theorem~\ref{cor:recovery}, if each observation is independently flipped with probability $\eta<1/2$ (each draw separately, in the model with replacement), then $H$ uniquely minimizes, over $\Hn$, the number of disagreements with the observations, with probability at least $1-n^2e^{-q(1-2\eta)^2n/8}$, once $q(1-2\eta)^2\ge 8C/\log n$ with $C$ from Theorem~\ref{thm:main}. See Section~\ref{sec:consequences}.
 \end{remark}
@@ -465,6 +477,10 @@ Conversely, suppose $\log|\Hn|=o(N_n)$. Put $\eps_n=\max(\log|\Hn|/N_n,1/\log n)
  &=\mathsf H\bigl(X_{c_1},\ldots,X_{c_b}\bigm| c_1,\ldots,c_b\bigr)\le\mathsf H(X)=\log|\Hn|.
 \end{align*}
 Here conditioning on $c_{j+2},\ldots,c_b$ changes nothing, since given $c_1,\ldots,c_{j+1}$ they are independent of $X$; the equality is the chain rule; and the last inequality uses that $X$ is independent of the ordering. Hence some $b_n<b$ has $e_{b_n}(n)\le\log|\Hn|/(2b\log2)\le\sqrt{\eps_n}/(2\log2)\to0$, and $b_n=o(N_n)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:signs}]
+Fix the set $M$ of cells. The signs are uniform over the $2^m$ patterns on $M$, and some member of $\Hn$ agrees with them exactly when they lie in the set $P_M$ of restrictions to $M$ of members of $\Hn$. Hence the conditional probability is $|P_M|2^{-m}\le|\Hn|2^{-m}$. Let $G_M$ be the set of $H\in\Hn$ that are the only member of $\Hn$ with their restriction to $M$, and let $U_M$ be the number of patterns in $P_M$ with exactly one completion in $\Hn$. Distinct members of $G_M$ have distinct restrictions, each with exactly one completion, so $|P_M|\ge U_M\ge|G_M|$. By Theorem~\ref{cor:recovery}, in the model with a uniformly random set of $\lceil qn^2\rceil$ cells, each $H\in\Hn$ lies outside $G_M$ with probability at most $\delta_n$, so $\E|G_M|\ge(1-\delta_n)|\Hn|$. Averaging over $M$ gives the two bounds on $p_n$. The probability that exactly one member of $\Hn$ agrees with the signs is $\E U_M2^{-m}\ge(1-\delta_n)|\Hn|2^{-m}\ge(1-\delta_n)p_n$; divide by $p_n>0$. For the logarithmic form, $\theta_n=\log_2(|\Hn|2^{-m}/p_n)\in[0,\log_2(1/(1-\delta_n))]$, and $\log_2(1/(1-x))\le2x$ for $0\le x\le1/2$ by convexity. For the last bound, Theorem~\ref{thm:main} with $d=n^2$ and any centre $H\in\Hn$ gives $\log|\Hn|\le CN_n$, while $m\log2\ge2C\log2\,N_n$.
 \end{proof}
 
 \begin{proof}[Proof of Remark~\ref{rem:noise}]
