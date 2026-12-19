@@ -81,6 +81,9 @@ lemma count_agree {n : ℕ} (H Y : SignMatrix n) (s : ℕ) :
     have h1 := Finset.card_filter_add_card_filter_not (s := (univ : Finset (Cell n)))
       (fun p => H p.1 p.2 = Y p.1 p.2)
     have h2 : (univ : Finset (Cell n)).card = n ^ 2 := by simp [sq]
+    have h1' : (univ.filter fun p : Cell n => H p.1 p.2 = Y p.1 p.2).card
+        + (univ.filter fun p : Cell n => H p.1 p.2 ≠ Y p.1 p.2).card = (univ : Finset (Cell n)).card := by
+      first | exact h1 | simpa only [ne_eq] using h1 | convert h1 using 3
     unfold hdist
     omega
   rw [← hA, ← Finset.card_powersetCard]
@@ -190,7 +193,9 @@ theorem recovery_aux {C : ℝ} (hC : LocalCountBound C) {n : ℕ} (hn : 2 ≤ n)
       have e3 : (n : ℝ) ≤ d := by exact_mod_cast hd.1
       have e4 : q * n ≤ q * d := mul_le_mul_of_nonneg_left e3 hq0
       linarith
-    have h3 := mul_le_mul hcnt le_rfl (Real.exp_pos _).le (Real.exp_pos _).le
+    have h3 : ((T.filter fun Y => hdist H Y = d).card : ℝ) * Real.exp (-(q * d))
+        ≤ Real.exp (C * d / Real.log n) * Real.exp (-(q * d)) :=
+      mul_le_mul hcnt le_rfl (Real.exp_pos _).le (Real.exp_pos _).le
     calc ((T.filter fun Y => hdist H Y = d).card : ℝ)
           * (Real.exp (-(q * d)) * (Nat.choose (n ^ 2) s : ℝ))
         = (((T.filter fun Y => hdist H Y = d).card : ℝ) * Real.exp (-(q * d)))
