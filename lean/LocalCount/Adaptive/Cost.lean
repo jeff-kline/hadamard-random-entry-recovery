@@ -119,13 +119,13 @@ theorem layer_goal2 (S : Setting ι) (hS : Aux S) (i : ℕ) (hi : i < S.H)
     · exact ⟨Strategy.done (fun _ => false), SvR.of_empty hV0 _ _ _⟩
     have hVne : σ.V.Nonempty := Finset.nonempty_iff_ne_empty.mpr hV0
     by_cases hjs : j = S.jstar
-    · subst hjs
+    · have hq1 : S.q j = 1 := by rw [hjs]; exact S.q_sat
       obtain ⟨P, hPB, hPc, -⟩ := averaging (σ.A j \ σ.Bl j) (q := S.q j) (S.q_pos _) (S.q_le _)
         (∅ : Finset Unit) (fun _ => (0 : ℝ)) (by intro ω hω; simp at hω)
         (fun _ => (∅ : Finset ι)) (by intro ω hω; simp at hω)
       have hsat : σ.A j \ σ.Bl j ⊆ P := by
-        have hq1 : S.q j = 1 := S.q_sat
-        rw [hq1] at hPc
+        have hq1' : S.q j = 1 := hq1
+        rw [hq1'] at hPc
         have hPc' : P.card = (σ.A j \ σ.Bl j).card := by
           rw [hPc]; simp
         have := Finset.eq_of_subset_of_card_le hPB (le_of_eq hPc'.symm)
@@ -137,9 +137,9 @@ theorem layer_goal2 (S : Setting ι) (hS : Aux S) (i : ℕ) (hi : i < S.H)
           (S.rb (i + 1)) (Mt S - ch S σ - S.q j * ((σ.A j \ σ.Bl j).card : ℝ)
             + (S.rb (i + 1) : ℝ)) := by
         intro a
-        have hI2 := step_sat S hji hI hPB hsat a
+        have hI2 := step_sat S hjs hji hI hPB hsat a
         obtain ⟨T, hT⟩ := K (afterA2 i j σ P a) hI2
-        rw [ch_afterA S le_rfl (hI.1.blA j) P a] at hT
+        rw [ch_afterA S hj (hI.1.blA j) P a] at hT
         exact ⟨T, hT.mono le_rfl (by linarith)⟩
       choose Ts hTs using hall
       refine ⟨Strategy.ask P Ts, ?_⟩
@@ -181,7 +181,7 @@ theorem phase_goal2 (S : Setting ι) (hS : Aux S) :
     intro i hi σ hI
     have hiH : i = S.H := by omega
     subst hiH
-    have hrb : S.rb i = 0 := by simp [Setting.rb]
+    have hrb : S.rb S.H = 0 := by simp [Setting.rb]
     rw [hrb]
     have hsub : ∀ y ∈ σ.V, ∀ y' ∈ σ.V, y = y' := by
       intro y hy y' hy'

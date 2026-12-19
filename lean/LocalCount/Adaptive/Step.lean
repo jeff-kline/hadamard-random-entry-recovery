@@ -93,7 +93,7 @@ lemma afterA2_cntBl {S : Setting ι} {i j : ℕ} {σ : St2 ι} (hI : Inv2 S i j 
   intro m hm
   by_cases hmj : m = j
   · subst hmj
-    rw [afterA2_Bl, if_pos rfl, afterA2_Bk_self, cntf_succ_self hji, Finset.range_succ,
+    rw [afterA2_Bl, if_pos rfl, afterA2_Bk_self, cntf_succ_self hji, Finset.range_add_one,
       Finset.biUnion_insert]
     have h1 : (range (cntf i m m)).biUnion
         (Function.update (σ.Bk m) (cntf i m m) (σ.A m \ σ.Bl m))
@@ -232,7 +232,7 @@ theorem step_b (S : Setting ι) (hS : Aux S) {i j : ℕ} (hji : j ≤ i) (hiH : 
   have hLayJ : Lay S j (cntf i j j + 1) (R0 i j σ) ((afterA2 i j σ P a).Pk j)
       ((afterA2 i j σ P a).Bk j) A' (afterA2 i j σ P a).V := by
     have hRne' : (R0 i j σ).Nonempty := ⟨xn.1, hF3 (hVsub hxnV)⟩
-    have e1 : cntf i j j + 1 - 1 = cntf i j j := Nat.add_sub_cancel
+    have e1 : cntf i j j + 1 - 1 = cntf i j j := by omega
     refine ⟨hF1, hRne', hF2, hVsub.trans hF3, hsumA, s, x, τ, hC, ?_, ?_, hcov, ?_⟩
     · rw [e1]; exact hs
     · rw [e1]; exact hst
@@ -286,17 +286,18 @@ theorem step_b (S : Setting ι) (hS : Aux S) {i j : ℕ} (hji : j ≤ i) (hiH : 
           if_neg (show ¬ (m + 1 = j + 1) by omega), afterA2_A, afterB2_V]
         exact hl
 
-theorem step_sat (S : Setting ι) {i : ℕ} (hjs : S.jstar ≤ i) {σ : St2 ι}
-    (hI : Inv2 S i S.jstar σ) {P : Finset ι} (hPB : P ⊆ σ.A S.jstar \ σ.Bl S.jstar)
-    (hsat : σ.A S.jstar \ σ.Bl S.jstar ⊆ P) (a : P → Bool) :
-    Inv2 S (i + 1) 0 (afterA2 i S.jstar σ P a) := by
+theorem step_sat (S : Setting ι) {i j : ℕ} (hjs : j = S.jstar) (hji : j ≤ i) {σ : St2 ι}
+    (hI : Inv2 S i j σ) {P : Finset ι} (hPB : P ⊆ σ.A j \ σ.Bl j)
+    (hsat : σ.A j \ σ.Bl j ⊆ P) (a : P → Bool) :
+    Inv2 S (i + 1) 0 (afterA2 i j σ P a) := by
+  subst hjs
   obtain ⟨hI1, hBl1, hQ⟩ := afterA_inv hI.1 a hPB (fun _ => hsat)
   have hbase : Inv S (i + 1) 0 (afterA2 i S.jstar σ P a).toSt :=
     inv_next hI1 (sat_diam hI1 rfl (hQ rfl))
   have hext : Ext S i (cntf i (S.jstar + 1)) (afterA2 i S.jstar σ P a) := by
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact afterA2_cntBl hI hjs le_rfl P a
-    · exact afterA2_PkQ hI hjs le_rfl P a
+    · exact afterA2_cntBl hI hji le_rfl P a
+    · exact afterA2_PkQ hI hji le_rfl P a
     · intro m hm h0
       have hmj : m ≠ S.jstar := Nat.ne_of_lt hm
       rw [cntf_succ_ne hmj] at h0
