@@ -14,6 +14,7 @@ import LocalCount.Level.ExperimentZ
 import LocalCount.Level.EntropyFibre
 import LocalCount.Level.Pivot
 import LocalCount.Level.Messages
+import LocalCount.Level.MessageChain
 import LocalCount.Adaptive
 import LocalCount.Adaptive.Combinators
 import LocalCount.Adaptive.Averaging

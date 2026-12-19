@@ -85,3 +85,7 @@ import LocalCount
 #print axioms LocalCount.Level.Experiment.decode_index
 #print axioms LocalCount.Level.Experiment.decode_all
 #print axioms LocalCount.Level.Experiment.decode_determined
+#print axioms LocalCount.Level.Experiment.decode_chain
+#print axioms LocalCount.Level.Experiment.condEnt_Y_le_chain
+#print axioms LocalCount.Level.Experiment.cost1
+#print axioms LocalCount.Level.Experiment.cost2
