@@ -1,6 +1,8 @@
 import LocalCount.L4Plus.ProjOrth
 import LocalCount.L4Plus.ImageCard
 import LocalCount.L4Plus.DualBound
+import LocalCount.L4Plus.DualInputs
+import LocalCount.L4Plus.CheapClasses
 
 -- Axiom report for L4+ packages B and D1 (run with `lake env lean L4PlusBAudit.lean`).
 #print axioms LocalCount.L4Plus.Proj.mem_orth
@@ -16,3 +18,9 @@ import LocalCount.L4Plus.DualBound
 #print axioms LocalCount.L4Plus.Proj.classesMod_eq_card_coproj_sub
 #print axioms LocalCount.L4Plus.Proj.classesMod_orth_eq_card_proj
 #print axioms LocalCount.L4Plus.log_dualBound_le
+
+-- Package D2
+#print axioms LocalCount.L4Plus.D2.lower_dual
+#print axioms LocalCount.L4Plus.D2.proj_mem_dual
+#print axioms LocalCount.L4Plus.D2.cheap_classes_bound
+#print axioms LocalCount.L4Plus.D2.cheap_classes
