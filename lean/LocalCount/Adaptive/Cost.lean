@@ -207,7 +207,7 @@ theorem phase_goal2 (S : Setting ι) (hS : Aux S) :
     refine ⟨T, hT.mono (by omega) ?_⟩
     rw [e]
     push_cast
-    linarith
+    try linarith
 
 /-- **M3b.**  Under `Aux S`, some strategy identifies every codeword of `X` with real cost at most
 `594 λ ℓ` and at most `(H+1)²` rounds. -/
