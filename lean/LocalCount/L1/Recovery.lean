@@ -87,8 +87,8 @@ lemma count_agree {n : ℕ} (H Y : SignMatrix n) (s : ℕ) :
   congr 1
   ext M
   simp only [Finset.mem_filter, Finset.mem_powersetCard, Finset.subset_iff, Finset.mem_univ,
-    true_implies, AgreeOn, forall_const]
-  tauto
+    true_and, and_true, implies_true, AgreeOn]
+  first | tauto | simp [and_comm]
 
 theorem recovery_aux {C : ℝ} (hC : LocalCountBound C) {n : ℕ} (hn : 2 ≤ n) {H : SignMatrix n}
     (hH : IsHadamard H) {q : ℝ} (hq : 2 * C / Real.log n ≤ q) (s : ℕ)
