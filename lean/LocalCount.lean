@@ -22,3 +22,4 @@ import LocalCount.Adaptive.Step
 import LocalCount.Adaptive.Cost
 import LocalCount.Adaptive.Final
 import LocalCount.DecisionTree.Theorem
+import LocalCount.Sparse.Theorem
