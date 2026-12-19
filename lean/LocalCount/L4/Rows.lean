@@ -19,6 +19,8 @@ namespace LocalCount.L4
 
 open LocalCount.Level
 
+variable {m t : ℕ}
+
 lemma XD_aux {C δ T : ℝ} (hC : 0 ≤ C) (hδ : 0 < δ) (hT : (2 * C / δ + 1) ^ 3 ≤ T) :
     C * (T ^ (-((1 : ℝ) / 3)) / δ) ≤ 1 / 2 := by
   have hq1 : 1 ≤ 2 * C / δ + 1 := by
@@ -61,8 +63,8 @@ lemma exists_consts (a₀ C₂ : ℝ) (hC : 0 ≤ C₂) :
     max (2 * max (max a₀ 4) ((2 * C₂ / (1 - (3 / 4 : ℝ) ^ ((1 : ℝ) / 3)) + 1) ^ 3) + 3)
       (1 + c1 * (max (max a₀ 4) ((2 * C₂ / (1 - (3 / 4 : ℝ) ^ ((1 : ℝ) / 3)) + 1) ^ 3) + 6) / 2 +
         2 * C₂ / (1 - (3 / 4 : ℝ) ^ ((1 : ℝ) / 3))), ?_, ?_, ?_, le_max_left _ _, le_max_right _ _⟩
-  · exact le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) (le_max_left _ _)
-  · exact le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) (le_max_left _ _)
+  · exact le_trans (le_max_left _ _) (le_max_left _ _)
+  · exact le_trans (le_max_right _ _) (le_max_left _ _)
   · intro T hT
     exact XD_aux hC hδ (le_trans (le_max_right _ _) hT)
 
