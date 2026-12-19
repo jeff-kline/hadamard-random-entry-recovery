@@ -7,7 +7,7 @@ Route: as in the paper (projector onto the span of the differing rows), phrased 
 expansion `n x = ∑_j ⟨x, h_j⟩ h_j` and Parseval, so no orthogonal-projector API is needed.
 -/
 
-open Finset
+open Finset Matrix
 
 noncomputable section
 open Classical

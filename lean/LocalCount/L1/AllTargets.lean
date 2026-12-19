@@ -74,7 +74,6 @@ lemma exists_pair {n : ℕ} (hn : 2 ≤ n) (M : Finset (Cell n)) (hM : 4 * M.car
   have hcc : (univ.erase j).card = (univ.erase i).card := by omega
   rw [hcc] at hB
   have e := congrArg (fun t => t * (rowCount M i + rowCount M j)) hci
-  simp only at e
   have h5 : n * (2 * (rowCount M i + rowCount M j)) ≤ n * n := by
     nlinarith [e, hA, hB, hM]
   exact ⟨i, j, hji.symm, Nat.le_of_mul_le_mul_left h5 (by omega)⟩
