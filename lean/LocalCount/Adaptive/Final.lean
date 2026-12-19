@@ -70,16 +70,11 @@ lemma exists_dmin (X : Finset (ι → Bool)) (h2 : 2 ≤ X.card) :
     ∃ D : ℕ, (∃ x ∈ X, ∃ y ∈ X, x ≠ y ∧ hammingDist x y = D) ∧
       ∀ x ∈ X, ∀ y ∈ X, x ≠ y → D ≤ hammingDist x y := by
   obtain ⟨x, hx, y, hy, hxy⟩ := Finset.one_lt_card.mp (by omega : 1 < X.card)
-  have hne : (X.offDiag.image (fun p => hammingDist p.1 p.2)).Nonempty :=
-    ⟨hammingDist x y, Finset.mem_image.mpr
-      ⟨(x, y), Finset.mem_offDiag.mpr ⟨hx, hy, hxy⟩, rfl⟩⟩
-  refine ⟨(X.offDiag.image (fun p => hammingDist p.1 p.2)).min' hne, ?_, ?_⟩
-  · obtain ⟨p, hp, hpe⟩ := Finset.mem_image.mp (Finset.min'_mem _ hne)
-    obtain ⟨hp1, hp2, hp3⟩ := Finset.mem_offDiag.mp hp
-    exact ⟨p.1, hp1, p.2, hp2, hp3, hpe⟩
-  · intro a ha b hb hab
-    exact Finset.min'_le _ _
-      (Finset.mem_image.mpr ⟨(a, b), Finset.mem_offDiag.mpr ⟨ha, hb, hab⟩, rfl⟩)
+  have hex : ∃ d : ℕ, ∃ x ∈ X, ∃ y ∈ X, x ≠ y ∧ hammingDist x y = d :=
+    ⟨_, x, hx, y, hy, hxy, rfl⟩
+  refine ⟨Nat.find hex, Nat.find_spec hex, ?_⟩
+  intro a ha b hb hab
+  exact Nat.find_min' hex ⟨a, ha, b, hb, hab, rfl⟩
 
 /-- Nearest neighbour: `λ D ≥ log 2` for a pair of codewords at distance `D`. -/
 lemma lam_dmin (X : Finset (ι → Bool)) (lam : ℝ)
