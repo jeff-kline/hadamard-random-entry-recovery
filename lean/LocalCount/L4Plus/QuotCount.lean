@@ -26,7 +26,7 @@ theorem toVec_sub (y z : IVec m) : toVec (y - z) = toVec y - toVec z := by
 theorem lower_quot (D : HeightData) (hQ : QuotVol D) (R : ℝ) (S : Sub m) :
     Lower (Q (D.U R S) S) (S ⊓ orth (D.U R S)) (Real.log R) := by
   have hUS : D.U R S ≤ S := D.U_le_gen R S
-  have hmin := D.Phi_le_gen R S
+  have hmin : ∀ {V : Sub m}, V ≤ S → D.Phi R S ≤ pot D.ld R V := fun hV => D.Phi_le_gen R S hV
   have hPU : pot D.ld R (D.U R S) = D.Phi R S := rfl
   generalize D.U R S = U at hUS hmin hPU ⊢
   refine ⟨?_, ?_⟩
