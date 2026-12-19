@@ -152,7 +152,7 @@ lemma strip_log {α : Type*} {n t w : ℕ} {B : ℝ} (hB1 : 1 ≤ B) (hB : RowsB
       exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hcast hw0.le)
         (inv_nonneg.2 hlogw.le)
     refine le_trans hmain ?_
-    exact mul_le_mul_of_nonneg_left (add_le_add_right hdiv _) (by linarith)
+    exact mul_le_mul_of_nonneg_left (by linarith) (by linarith)
 
 /-- Strip step: a largest fibre of the strip map. -/
 lemma strip_step {α : Type*} {n t w : ℕ} {B : ℝ} (hB1 : 1 ≤ B) (hB : RowsBound B)
