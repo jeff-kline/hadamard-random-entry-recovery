@@ -11,6 +11,17 @@ hypotheses).
 Parameters of Proposition 3.1, as in the paper: `w = k u`, `a = log(e m / w)`, `R = 2a²`,
 `ε = a⁻⁶`, `c = ⌊e^{a/2}⌋`, `β = a⁻³`, `d₀ = k m^{4/5}`, `P = H_{kc}(𝒞)`; a set `J` is permitted if
 `|J| ≤ 3 c w e^{a/4}`.
+
+Scope notes (from the L0b fidelity audit):
+* `rank_coord_ext` (Lemma 2.9) is proved modulo the field `LatticeFacts.ldet_coord`, which is the main
+  lattice step of the paper's own proof of Lemma 2.9; `LatticeFacts.quot_count` is the paper's own
+  Lemma 2.4 (deduced in the paper from Blackthorn's Proposition 2.3 and Lemma 2.3(c)). Any claim that
+  these lemmas are formalized must say "modulo" these fields until they are derived.
+* The existential constants of `entropy_experiment` and `one_level` may depend on `L`; in the intended
+  instance only through `m0` and `Cnu`.
+* `law_exists` is pure finite game theory and needs no `a ≥ a₀`, `u ≥ m^{9/10}` or `𝒞 ⊆ 𝒦` hypothesis.
+* In `one_level` the law may formally read entries of `aS` outside `S`; this is harmless because `K`
+  reads only rows in `S`, so the statement is equivalent to the paper's.
 -/
 
 open Finset

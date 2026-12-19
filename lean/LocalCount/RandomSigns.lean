@@ -47,7 +47,8 @@ theorem completionProb_le {n s : ℕ} (hs : s ≤ n ^ 2) :
 /-- **Corollary 1.7 (random signs)**, conditional on Theorem 1.2 with constant `C`. Let `n ≥ 2` with
 `𝓗_n ≠ ∅`, `2C / log n ≤ q ≤ 1`, `s = ⌈q n²⌉`, `δ = n² e^{-qn/2}`. Then
 `(1 - δ) |𝓗_n| 2^{-s} ≤ p_n ≤ |𝓗_n| 2^{-s}`, the probability of exactly one completion is at least
-`(1 - δ) p_n`, and `p_n ≤ exp(C n²/log n - s log 2)`. -/
+`(1 - δ) p_n`, `p_n ≤ exp(C n²/log n - s log 2)`, and, if `δ ≤ 1/2`,
+`log₂ |𝓗_n| = s + log₂ p_n + θ` with `0 ≤ θ ≤ 2δ`. -/
 theorem random_signs_of_local {C : ℝ} (hC : LocalCountBound C) {n : ℕ} (hn : 2 ≤ n)
     (hne : (hadamards n).Nonempty) {q : ℝ} (hq : 2 * C / Real.log n ≤ q) (hq1 : q ≤ 1) :
     let s := ⌈q * (n : ℝ) ^ 2⌉₊
@@ -55,7 +56,9 @@ theorem random_signs_of_local {C : ℝ} (hC : LocalCountBound C) {n : ℕ} (hn :
     (1 - δ) * ((hadamards n).card : ℝ) / 2 ^ s ≤ completionProb n s ∧
       completionProb n s ≤ ((hadamards n).card : ℝ) / 2 ^ s ∧
       (1 - δ) * completionProb n s ≤ uniqueCompletionProb n s ∧
-      completionProb n s ≤ Real.exp (C * (n : ℝ) ^ 2 / Real.log n - s * Real.log 2) := by
+      completionProb n s ≤ Real.exp (C * (n : ℝ) ^ 2 / Real.log n - s * Real.log 2) ∧
+      (δ ≤ 1 / 2 → ∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 2 * δ ∧
+        Real.logb 2 ((hadamards n).card : ℝ) = s + Real.logb 2 (completionProb n s) + θ) := by
   sorry
 
 end LocalCount
