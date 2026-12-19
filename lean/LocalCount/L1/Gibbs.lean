@@ -48,7 +48,9 @@ theorem gibbs {α β : Type*} (F : Finset α) (hF : F.Nonempty) (ℓ : α → β
   have hfpos : ∀ x ∈ F, 0 < f x := by
     intro x hx
     rw [hf]
-    exact_mod_cast Finset.card_pos.mpr ⟨x, Finset.mem_filter.mpr ⟨hx, rfl⟩⟩
+    have hpos : 0 < (F.filter fun y => ℓ y = ℓ x).card :=
+      Finset.card_pos.mpr ⟨x, Finset.mem_filter.mpr ⟨hx, rfl⟩⟩
+    exact_mod_cast hpos
   have hg' : ∀ x ∈ F, Real.log (f x) ≤ g x := by
     intro x hx; rw [hf]; exact hg x hx
   have hpt : ∀ x ∈ F, Real.log (m / f x) ≤ Real.log k + m / k * (1 / f x) - 1 := by
@@ -87,12 +89,9 @@ theorem gibbs {α β : Type*} (F : Finset α) (hF : F.Nonempty) (ℓ : α → β
       _ ≤ ∑ x ∈ F, g x + m * Real.log k := by
           have : ∑ x ∈ F, Real.log (f x) ≤ ∑ x ∈ F, g x := Finset.sum_le_sum hg'
           linarith
-  have h2 : 0 ≤ (∑ x ∈ F, g x + m * Real.log k - m * Real.log m) / m :=
-    div_nonneg (by linarith) hmpos.le
-  have e : (∑ x ∈ F, g x + m * Real.log k - m * Real.log m) / m
-      = Real.log k + (∑ x ∈ F, g x) / m - Real.log m := by
-    field_simp
-  rw [e] at h2
+  have h3 : (m * Real.log m) / m ≤ (∑ x ∈ F, g x + m * Real.log k) / m :=
+    div_le_div_of_nonneg_right htot hmpos.le
+  rw [mul_div_cancel_left₀ _ hmpos.ne', add_div, mul_div_cancel_left₀ _ hmpos.ne'] at h3
   linarith
 
 /-- Sums over `F` that agree class by class agree. -/

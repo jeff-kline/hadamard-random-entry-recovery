@@ -1,5 +1,6 @@
 import LocalCount.Defs
 import LocalCount.L1.Prediction
+import LocalCount.L1.Chain
 import LocalCount.L1.CountPredict
 import LocalCount.L1.Pigeonhole
 import LocalCount.L1.Distance

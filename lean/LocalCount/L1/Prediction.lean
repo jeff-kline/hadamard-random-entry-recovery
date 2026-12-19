@@ -186,7 +186,7 @@ lemma mismatch_sum {n : ℕ} (F : Finset (SignMatrix n)) (M : Finset (Cell n)) {
         ((cls F M y).card : ℝ) = (min P Q : ℕ) := by
     rw [Finset.sum_congr rfl (g := fun _ => (min ((((cls F M x).filter fun Y => Y c.1 c.2 = true).card : ℕ) : ℝ)
         ((((cls F M x).filter fun Y => Y c.1 c.2 = false).card : ℕ) : ℝ)) / ((cls F M x).card : ℝ))
-      (fun y hy => by rw [hK y hy])]
+      (fun y hy => by first | (rw [hK y hy]; done) | (rw [hK y hy]; simp [Nat.cast_min]))]
     rw [Finset.sum_const, nsmul_eq_mul, ← hP, ← hQ]
     push_cast
     field_simp
