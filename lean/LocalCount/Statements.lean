@@ -13,11 +13,12 @@ import LocalCount.L1.Sampling2
 # Pinned statements, tier L1 (milestone L0: statements only)
 
 Each statement is paired with the paper item it formalizes. Theorem 1.2 (the local count) is not
-formalized at this tier; it enters as the hypothesis `LocalCountBound C`.
+proved at this tier; it enters as the hypothesis `LocalCountBound C`.
 
 All three sampling models of Theorem 1.1 are stated (`recovery_of_local`,
 `recovery_bernoulli_of_local`, `recovery_replacement_of_local`). Not formalized at this tier:
-Remark 1.8 (noise) and Theorem 1.2 itself (`local_count`, tier L4).
+Remark 1.8 (noise). Theorem 1.2 is the `Prop` `LocalCountStatement`; its conditional formal
+verification is `local_count_of_inputs` in `LocalCount/Final.lean`.
 -/
 
 open Finset Filter Topology
@@ -141,9 +142,8 @@ theorem recovery_replacement_of_local {C : ℝ} (hC : LocalCountBound C) {n : �
       (n : ℝ) ^ 2 * Real.exp (-(q * n / 2)) * ((n : ℝ) ^ 2) ^ ⌈q * (n : ℝ) ^ 2⌉₊ := by
   exact L1.recovery_replacement_aux hC hn (L1.mem_hadamards.mp hH) hq _ (Nat.le_ceil _)
 
-/-- **Theorem 1.2 (local count).** Target of tier L4; not formalized. Recorded here so the
-fidelity audit can compare `LocalCountBound` with the paper. -/
-theorem local_count : ∃ C : ℝ, LocalCountBound C := by
-  sorry
+/-- Theorem 1.2 of the paper, unconditional. The paper proves it; this formalization does not.
+It is recorded for fidelity and future integration. -/
+def LocalCountStatement : Prop := ∃ C : ℝ, LocalCountBound C
 
 end LocalCount
