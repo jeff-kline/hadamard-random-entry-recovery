@@ -144,7 +144,7 @@ lemma rows_large (L : LatticeFacts) {a₀ C₂ : ℝ} (ha0 : 0 < a₀) (hOL : OL
     -- the dense-sum smallness condition
     have ht : (t : ℝ) ≤ m := by exact_mod_cast P.t_le_m
     have h3m : Real.log (3 * m) ≤ 3 * Real.log m := by
-      rw [Real.log_mul (by norm_num) (by linarith)]
+      rw [Real.log_mul (by norm_num) (by linarith : (0 : ℝ) < m).ne']
       have := log_three_le_two
       linarith
     have hlt : Real.log (2 * t + 2) ≤ 3 * Real.log m := by
@@ -170,19 +170,25 @@ lemma rows_large (L : LatticeFacts) {a₀ C₂ : ℝ} (ha0 : 0 < a₀) (hOL : OL
     have hnum : 2 * Real.log m * (Real.log (2 * t + 2) + Cν * (m : ℝ) ^ ((2 : ℝ) / 5) *
         Real.log (3 * m) ^ 4) ≤ (m : ℝ) ^ ((9 : ℝ) / 10) := by
       have hA : 2 * Real.log m * (3 * Real.log m) ≤ (m : ℝ) ^ ((9 : ℝ) / 10) / 2 := by
-        nlinarith
+        have e : 2 * Real.log m * (3 * Real.log m) = 6 * Real.log m ^ 2 := by ring
+        linarith
       have hB : 2 * Real.log m * (81 * Cν * (m : ℝ) ^ ((2 : ℝ) / 5) * Real.log m ^ 4) ≤
           (m : ℝ) ^ ((9 : ℝ) / 10) / 2 := by
         have hh := mul_le_mul_of_nonneg_left hE3 hm25
         rw [hprod] at hh
-        nlinarith [hh]
+        have e : 2 * Real.log m * (81 * Cν * (m : ℝ) ^ ((2 : ℝ) / 5) * Real.log m ^ 4) =
+            ((m : ℝ) ^ ((2 : ℝ) / 5) * (324 * Cν * Real.log m ^ 5)) / 2 := by ring
+        linarith
       have h5 : Real.log (2 * t + 2) + Cν * (m : ℝ) ^ ((2 : ℝ) / 5) * Real.log (3 * m) ^ 4 ≤
           3 * Real.log m + 81 * Cν * (m : ℝ) ^ ((2 : ℝ) / 5) * Real.log m ^ 4 := by linarith
       have h6 := mul_le_mul_of_nonneg_left h5 (by linarith : (0 : ℝ) ≤ 2 * Real.log m)
-      nlinarith [h6, hA, hB]
+      have e2 : 2 * Real.log m * (3 * Real.log m + 81 * Cν * (m : ℝ) ^ ((2 : ℝ) / 5) *
+          Real.log m ^ 4) = 2 * Real.log m * (3 * Real.log m) +
+          2 * Real.log m * (81 * Cν * (m : ℝ) ^ ((2 : ℝ) / 5) * Real.log m ^ 4) := by ring
+      linarith
     have hu0 : (0 : ℝ) < P.u := by exact_mod_cast P.one_le_u
     rw [div_le_div_iff₀ hu0 (by linarith)]
-    nlinarith [hnum, hu9]
+    linarith [hnum, hu9]
 
 lemma bounded_range (P : RowProblem m t) (hum : P.u ≤ m) {M : ℕ} (hmM : m < M)
     (F : Finset (Fin t → IVec m)) (hreal : ∀ A ∈ F, IsRealization P A) :
@@ -207,7 +213,9 @@ lemma bounded_range (P : RowProblem m t) (hum : P.u ≤ m) {M : ℕ} (hmM : m < 
     apply Real.log_nonneg
     rw [le_div_iff₀ hu0]
     have : (1 : ℝ) ≤ Real.exp 1 := Real.one_le_exp (by norm_num)
-    nlinarith
+    have h3 : (1 : ℝ) ≤ 3 * Real.exp 1 := by linarith
+    have := le_mul_of_one_le_left hm0.le h3
+    linarith
   have hprod : (m : ℝ) * ((P.u : ℝ) * Real.log (3 * Real.exp 1 * (m : ℝ) / P.u)) ≤
       (M : ℝ) * ((M : ℝ) * Real.log (3 * Real.exp 1 * M)) := by
     apply mul_le_mul hmM' _ (by positivity) (by linarith)
