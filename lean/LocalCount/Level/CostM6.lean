@@ -82,14 +82,13 @@ theorem card_cosetsK_le (L : LatticeFacts) {Rq : ℝ} (hRq : 1 ≤ Rq) (Uf : Sub
   have h := L.quot_count Rq hRq (Vp τ p ⊓ E K) (FclK τ p K) (Real.sqrt s)
     (by rw [hr]; exact hs1) (by rw [hr]; exact hsm)
     (fun y hy => by
-      rw [hr]
+      rw [hr, hs]
       have : normSq y ≤ (k : ℤ) * u := normSq_le_of_mem_Fcl (Finset.mem_filter.mp hy).1
       exact_mod_cast this)
     (fun y hy y' hy' => by
       have hy1 := Finset.mem_filter.mp hy
       have hy2 := Finset.mem_filter.mp hy'
-      refine ⟨diff_mem_Vp hy1.1 hy2.1, ?_⟩
-      rw [Proofs.mem_E_iff]
+      refine ⟨diff_mem_Vp hy1.1 hy2.1, Proofs.mem_E_iff.mpr ?_⟩
       intro j hj
       simp [toVec, hy1.2 j hj, hy2.2 j hj])
   rw [hr] at h

@@ -136,13 +136,13 @@ theorem log_card_G8_le (L : LatticeFacts) {Rp : ℝ} (hRp : 1 ≤ Rp) (τ : Type
   set X := L.U Rp (Vp τ p ⊓ E D) with hX
   have hnorm : ∀ y ∈ F, (normSq y : ℝ) ≤ s := fun y hy => by
     have : normSq y ≤ (k : ℤ) * u := normSq_le_of_mem_Fcl (Finset.mem_filter.mp hy).1
+    rw [hs]
     exact_mod_cast this
   have hdiff : ∀ y ∈ F, ∀ y' ∈ F, toVec y - toVec y' ∈ Vp τ p ⊓ E D := by
     intro y hy y' hy'
     have hy1 := Finset.mem_filter.mp hy
     have hy2 := Finset.mem_filter.mp hy'
-    refine ⟨diff_mem_Vp hy1.1 hy2.1, ?_⟩
-    rw [Proofs.mem_E_iff]
+    refine ⟨diff_mem_Vp hy1.1 hy2.1, Proofs.mem_E_iff.mpr ?_⟩
     intro j hj
     have e : yout D y j = yout D y' j := by rw [hy1.2, hy2.2]
     simp [yout, hj] at e
