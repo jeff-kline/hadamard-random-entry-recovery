@@ -70,8 +70,7 @@ lemma loop_exists' (Aj : Finset ι) (V : Finset (ι → Bool)) (x : ι → Bool)
           simp only [Finset.mem_inter, Finset.mem_sdiff, Finset.mem_union,
             Finset.notMem_empty, iff_false]
           rintro ⟨hcD, hcAj, hcn⟩
-          exact hcn (Or.inr (Finset.mem_inter.mpr ⟨hcD, Finset.mem_sdiff.mpr
-            ⟨hcAj, fun h => hcn (Or.inl h)⟩⟩))
+          exact hcn (Or.inr ⟨hcD, hcAj, fun h => hcn (Or.inl h)⟩)
         rw [hz0] at this
         simp at this
         linarith
