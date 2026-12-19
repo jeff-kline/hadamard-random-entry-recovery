@@ -234,7 +234,7 @@ theorem law_exists {m t : ℕ} (P : RowProblem m t) (S : Finset (Fin t))
     have hsumP : ∀ F : Finset (Fin m) → ℝ, (∀ J, ¬ p J → F J = 0) →
         ∑ J, F J = ∑ j : κ, F j.1 := by
       intro F hF
-      have h1 := Finset.sum_subtype (Finset.univ.filter p) (fun J => by simp only [Finset.mem_filter, Finset.mem_univ, true_and]) F
+      have h1 := Finset.sum_subtype (p := p) (Finset.univ.filter p) (fun J => by simp only [Finset.mem_filter, Finset.mem_univ, true_and]) F
       have h2 : ∑ J, F J = ∑ J ∈ Finset.univ.filter p, F J :=
         (Finset.sum_filter_of_ne (fun J _ hne => by
           by_contra h; exact hne (hF J h))).symm
@@ -264,7 +264,7 @@ theorem law_exists {m t : ℕ} (P : RowProblem m t) (S : Finset (Fin t))
       have h2 : ∑ J, (if ¬ τ.Good L R β d₀ J then wμ J else 0)
           = ∑ j : κ, (if ¬ τ.Good L R β d₀ j.1 then wμ j.1 else 0) :=
         hsumP _ (fun J hJ => by rw [hwμ0 J hJ]; split_ifs <;> rfl)
-      have h' : β < ∑ j : κ, (if ¬ τ.Good L R β d₀ j.1 then μ' j else 0) := h
+      have h' : β < ∑ j : κ, (if ¬ τ.Good L R β d₀ j.1 then μ' j else 0) := by convert h
       have h3 : ∑ j : κ, (if ¬ τ.Good L R β d₀ j.1 then μ' j else 0)
           = ∑ J, (if ¬ τ.Good L R β d₀ J then wμ J else 0) :=
         (Finset.sum_congr rfl (fun j _ => by rw [hwμ j])).trans h2.symm
