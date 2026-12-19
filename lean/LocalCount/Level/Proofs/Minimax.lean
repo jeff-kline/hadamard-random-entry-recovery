@@ -60,7 +60,7 @@ theorem minimax_aux {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty κ] (B :
   have hsad := Sion.exists_isSaddlePointOn (X := stdSimplex ℝ ι) (Y := stdSimplex ℝ κ) (f := f)
     ⟨Pi.single i0 1, single_mem_stdSimplex ℝ i0⟩ (convex_stdSimplex ℝ ι)
     (isCompact_stdSimplex ℝ ι)
-    (fun μ _ => (hcont1 μ).lowerSemicontinuous.lowerSemicontinuousOn)
+    (fun μ _ => (hcont1 μ).lowerSemicontinuous.lowerSemicontinuousOn _)
     (fun μ _ => by
       have : (fun ν : ι → ℝ => f ν μ) = linF (fun i => ∑ j, μ j * b i j) := by
         funext ν; exact hf1 μ ν
@@ -68,7 +68,7 @@ theorem minimax_aux {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty κ] (B :
       exact ((linF _).convexOn (convex_stdSimplex ℝ ι)).quasiconvexOn)
     (convex_stdSimplex ℝ κ) ⟨Pi.single j0 1, single_mem_stdSimplex ℝ j0⟩
     (isCompact_stdSimplex ℝ κ)
-    (fun ν _ => (hcont2 ν).upperSemicontinuous.upperSemicontinuousOn)
+    (fun ν _ => (hcont2 ν).upperSemicontinuous.upperSemicontinuousOn _)
     (fun ν _ => by
       have : (fun μ : κ → ℝ => f ν μ) = linF (fun j => ∑ i, ν i * b i j) := by
         funext μ; exact hf2 ν μ
