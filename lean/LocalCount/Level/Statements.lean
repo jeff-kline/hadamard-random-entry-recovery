@@ -5,6 +5,7 @@ import LocalCount.Level.Proofs.Rank
 import LocalCount.Level.Proofs.Anchors
 import LocalCount.Level.TypeDist
 import LocalCount.Level.EntropyExperimentProof
+import LocalCount.Level.OneLevelProved
 
 /-!
 # Pinned statements, tiers L2–L3 (milestone L0: statements only)
@@ -297,6 +298,6 @@ theorem one_level :
             (∀ i, i ∉ S' → A i ∈ C i → A i ∈ C' i) ∧
             Hk P S' C' k ≤ (1 + C₂ * a ^ (-(1 : ℝ) / 3)) * Hk P S C (k * c) +
               C₂ * a ^ (-(1 : ℝ) / 3) := by
-  sorry
+  exact one_level_proved L
 
 end LocalCount.Level
