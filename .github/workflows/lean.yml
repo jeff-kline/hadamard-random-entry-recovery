@@ -88,6 +88,30 @@ jobs:
           lake env lean SparseAudit.lean | tee axioms-sparse.txt
           grep -q "sparse_range' depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms-sparse.txt
           echo "Proposition 5.2: placeholder-free closure, standard axioms only."
+      - name: L4+ package A standalone (always strict)
+        working-directory: lean
+        run: |
+          # The L4+ package A theorems must build with no placeholder anywhere in their import
+          # closure, regardless of ALLOW_SORRY, and use only the standard axioms.
+          closure=$(sh scripts/closure.sh LocalCount.L4Plus.Assemble)
+          echo "$closure"
+          bad=0
+          for m in $closure; do
+            f="$(echo "$m" | tr . /).lean"
+            if grep -nE '\bsorry\b|\badmit\b|native_decide|^axiom |\bunsafe\b|implemented_by' "$f"; then bad=1; fi
+          done
+          if [ $bad = 1 ]; then echo "placeholder in the closure of L4+ package A"; exit 1; fi
+          lake build LocalCount.L4Plus.Assemble
+          lake env lean L4PlusAudit.lean | tee axioms-l4plus.txt
+          for d in ldet_bot ldet_nonneg ldet_coord pot_submod exists_largest_minimizer Phi_le U_le pot_U U_largest U_mono U_unique U_one_E U_one_E_zero; do
+            grep -qE "HeightData\.$d' (depends on axioms: \[|does not depend on any axioms)" axioms-l4plus.txt
+          done
+          for d in lower_quot quot_count toLatticeFacts D2_Vol_eq D2_Lower_eq D2_Lam_eq toLatticeFacts_ldet toLatticeFacts_Phi toLatticeFacts_U toLatticeFacts_m0 toLatticeFacts_Cnu toLatticeFacts_Cheap toLatticeFacts_U_one_E toLatticeFacts_U_one_E_zero toLatticeFacts_quot_count_empty toLatticeFacts_quot_count_neg D2.cheap_classes; do
+            grep -qE "L4Plus\.$d' (depends on axioms: \[|does not depend on any axioms)" axioms-l4plus.txt
+          done
+          if grep -E 'sorryAx|ofReduceBool' axioms-l4plus.txt; then echo "non-standard axiom"; exit 1; fi
+          if grep -h "depends on axioms" axioms-l4plus.txt | sed -e 's/.*\[//' -e 's/\].*//' | tr ',' '\n' | sed 's/ //g' | sort -u | grep -vxE 'propext|Classical.choice|Quot.sound'; then echo "non-standard axiom"; exit 1; fi
+          echo "L4+ package A: placeholder-free closure, standard axioms only."
       - name: Print axioms
         working-directory: lean
         run: lake env lean LocalCountAudit.lean | tee axioms.txt

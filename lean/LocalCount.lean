@@ -74,3 +74,13 @@ import LocalCount.L4.Rows
 import LocalCount.L4.Main
 import LocalCount.L4.Final
 import LocalCount.Sparse.Theorem
+import LocalCount.L4Plus.Height
+import LocalCount.L4Plus.Minimizer
+import LocalCount.L4Plus.ProjOrth
+import LocalCount.L4Plus.ImageCard
+import LocalCount.L4Plus.DualBound
+import LocalCount.L4Plus.Inputs
+import LocalCount.L4Plus.QuotCount
+import LocalCount.L4Plus.DualInputs
+import LocalCount.L4Plus.CheapClasses
+import LocalCount.L4Plus.Assemble
