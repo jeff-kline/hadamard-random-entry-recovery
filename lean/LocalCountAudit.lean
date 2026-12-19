@@ -152,3 +152,6 @@ import LocalCount
 #print axioms LocalCount.Level.entropy_experiment_proved
 #print axioms LocalCount.Level.fibres_c
 #print axioms LocalCount.Level.rank_coord_ext_c
+#print axioms LocalCount.L4.sparse_bound_exists
+#print axioms LocalCount.L4.local_count_of_lattice
+#print axioms LocalCount.L4.local_count_via_one_level

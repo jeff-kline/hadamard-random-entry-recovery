@@ -71,4 +71,6 @@ import LocalCount.L4.LowPhase
 import LocalCount.L4.HighPhase
 import LocalCount.L4.RowsCore
 import LocalCount.L4.Rows
+import LocalCount.L4.Main
+import LocalCount.L4.Final
 import LocalCount.Sparse.Theorem
