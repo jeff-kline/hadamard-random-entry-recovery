@@ -36,3 +36,5 @@ import LocalCount.Adaptive.Cost
 import LocalCount.Adaptive.Final
 import LocalCount.DecisionTree.Theorem
 import LocalCount.Sparse.Theorem
+import LocalCount.L4Plus.Height
+import LocalCount.L4Plus.Minimizer
