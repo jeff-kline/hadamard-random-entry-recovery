@@ -2,6 +2,8 @@ import LocalCount.Defs
 import LocalCount.Statements
 import LocalCount.RandomSigns
 import LocalCount.Level.Defs
+import LocalCount.Level.TypeDist
+import LocalCount.Level.StatementsCompat
 import LocalCount.Level.Statements
 import LocalCount.Level.Entropy
 import LocalCount.Level.EntropyBounds
@@ -15,6 +17,16 @@ import LocalCount.Level.EntropyFibre
 import LocalCount.Level.Pivot
 import LocalCount.Level.Messages
 import LocalCount.Level.MessageChain
+import LocalCount.Level.CostCommon
+import LocalCount.Level.CostM3
+import LocalCount.Level.CostM4
+import LocalCount.Level.CostM6
+import LocalCount.Level.CostM8
+import LocalCount.Level.ZNorm
+import LocalCount.Level.CostM7
+import LocalCount.Level.EntropyAlgebra
+import LocalCount.Level.Bundle
+import LocalCount.Level.EntropyExperimentProof
 import LocalCount.Adaptive
 import LocalCount.Adaptive.Combinators
 import LocalCount.Adaptive.Averaging
@@ -59,3 +71,4 @@ import LocalCount.L4.LowPhase
 import LocalCount.L4.HighPhase
 import LocalCount.L4.RowsCore
 import LocalCount.L4.Rows
+import LocalCount.Sparse.Theorem

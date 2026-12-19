@@ -71,6 +71,23 @@ jobs:
             grep -q "$d' depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms-dt.txt
           done
           echo "Lemma 7.4 and Corollary 7.5: placeholder-free closure, standard axioms only."
+      - name: Sparse range standalone (always strict)
+        working-directory: lean
+        run: |
+          # Proposition 5.2 must build with no placeholder anywhere in its import closure,
+          # regardless of ALLOW_SORRY, and use only the standard axioms.
+          closure=$(sh scripts/closure.sh LocalCount.Sparse.Theorem)
+          echo "$closure"
+          bad=0
+          for m in $closure; do
+            f="$(echo "$m" | tr . /).lean"
+            if grep -nE '\bsorry\b|\badmit\b|native_decide|^axiom ' "$f"; then bad=1; fi
+          done
+          if [ $bad = 1 ]; then echo "placeholder in the closure of Proposition 5.2"; exit 1; fi
+          lake build LocalCount.Sparse.Theorem
+          lake env lean SparseAudit.lean | tee axioms-sparse.txt
+          grep -q "sparse_range' depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms-sparse.txt
+          echo "Proposition 5.2: placeholder-free closure, standard axioms only."
       - name: Print axioms
         working-directory: lean
         run: lake env lean LocalCountAudit.lean | tee axioms.txt
