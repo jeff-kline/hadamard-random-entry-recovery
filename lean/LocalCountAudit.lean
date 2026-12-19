@@ -26,3 +26,4 @@ import LocalCount
 #print axioms LocalCount.Adaptive.averaging
 #print axioms LocalCount.Adaptive.walk_log_bound
 #print axioms LocalCount.Adaptive.walk_weight_sum_le
+#print axioms LocalCount.Adaptive.identify

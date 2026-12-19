@@ -7,3 +7,4 @@ import LocalCount.Adaptive
 import LocalCount.Adaptive.Combinators
 import LocalCount.Adaptive.Averaging
 import LocalCount.Adaptive.Walks
+import LocalCount.Adaptive.Strategy
