@@ -10,7 +10,7 @@
    "rev": "f6cd0673a49f02d6e4e9f2c5b05c5e9b1da792b1",
    "name": "mathlib",
    "manifestFile": "lake-manifest.json",
-   "inputRev": null,
+   "inputRev": "f6cd0673a49f02d6e4e9f2c5b05c5e9b1da792b1",
    "inherited": false,
    "configFile": "lakefile.lean"
   },

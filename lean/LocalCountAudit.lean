@@ -8,3 +8,9 @@ import LocalCount
 #print axioms LocalCount.pigeonhole_large_count
 #print axioms LocalCount.prediction_of_local
 #print axioms LocalCount.count_iff_predict
+#print axioms LocalCount.Level.fibres
+#print axioms LocalCount.Level.rank_coord_ext
+#print axioms LocalCount.Level.anchors_fixed_law
+#print axioms LocalCount.Level.entropy_experiment
+#print axioms LocalCount.Level.law_exists
+#print axioms LocalCount.Level.one_level
