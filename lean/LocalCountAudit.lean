@@ -16,3 +16,8 @@ import LocalCount
 #print axioms LocalCount.Level.one_level
 #print axioms LocalCount.completionProb_le
 #print axioms LocalCount.random_signs_of_local
+#print axioms LocalCount.predict_of_count
+#print axioms LocalCount.count_of_predict
+#print axioms LocalCount.recovery_bernoulli_of_local
+#print axioms LocalCount.recovery_replacement_of_local
+#print axioms LocalCount.local_count

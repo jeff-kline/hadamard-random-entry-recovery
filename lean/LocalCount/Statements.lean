@@ -10,8 +10,9 @@ import LocalCount.L1.Recovery
 Each statement is paired with the paper item it formalizes. Theorem 1.2 (the local count) is not
 formalized at this tier; it enters as the hypothesis `LocalCountBound C`.
 
-Not formalized at this tier: the second and third sampling models of Theorem 1.1 (independent
-cells; draws with replacement), Remark 1.7 (noise), and Theorem 1.2 itself.
+All three sampling models of Theorem 1.1 are stated (`recovery_of_local`,
+`recovery_bernoulli_of_local`, `recovery_replacement_of_local`). Not formalized at this tier:
+Remark 1.8 (noise) and Theorem 1.2 itself (`local_count`, tier L4).
 -/
 
 open Finset Filter Topology
@@ -83,14 +84,55 @@ theorem prediction_of_local {C : ℝ} (hC : LocalCountBound C) {n : ℕ} (hn : 2
       C * (n + ((n : ℝ) ^ 2 - b) * predErr F b) / Real.log n := by
   sorry
 
-/-- **Corollary 1.6 (counting is prediction), conditional on Theorem 1.2.** Let `𝒩` be an
-infinite set of orders with `𝓗_n ≠ ∅`. Then `log |𝓗_n| = o(N_n)` along `𝒩` if and only if
-there are `b_n = o(N_n)` with `e_{b_n}(𝓗_n) → 0` along `𝒩`. -/
-theorem count_iff_predict {C : ℝ} (hC : LocalCountBound C) (𝒩 : Set ℕ) (hinf : 𝒩.Infinite)
-    (hex : ∀ n ∈ 𝒩, (hadamards n).Nonempty) :
-    Tendsto (fun n => Real.log (hadamards n).card / Nscale n) (atTop ⊓ 𝓟 𝒩) (𝓝 0) ↔
-      ∃ b : ℕ → ℕ, Tendsto (fun n => (b n : ℝ) / Nscale n) (atTop ⊓ 𝓟 𝒩) (𝓝 0) ∧
-        Tendsto (fun n => predErr (hadamards n) (b n)) (atTop ⊓ 𝓟 𝒩) (𝓝 0) := by
+/-- **Corollary 1.6, direction ⇒ (unconditional).** Let `S` be an infinite set of orders with
+`𝓗_n ≠ ∅`. If `log |𝓗_n| = o(N_n)` along `S`, there are `b_n = o(N_n)` with `e_{b_n}(𝓗_n) → 0`
+along `S`. -/
+theorem predict_of_count (S : Set ℕ) (hinf : S.Infinite)
+    (hex : ∀ n ∈ S, (hadamards n).Nonempty)
+    (hcount : Tendsto (fun n => Real.log (hadamards n).card / Nscale n) (atTop ⊓ 𝓟 S) (𝓝 0)) :
+    ∃ b : ℕ → ℕ, Tendsto (fun n => (b n : ℝ) / Nscale n) (atTop ⊓ 𝓟 S) (𝓝 0) ∧
+      Tendsto (fun n => predErr (hadamards n) (b n)) (atTop ⊓ 𝓟 S) (𝓝 0) := by
+  sorry
+
+/-- **Corollary 1.6, direction ⇐, conditional on Theorem 1.2.** -/
+theorem count_of_predict {C : ℝ} (hC : LocalCountBound C) (S : Set ℕ) (hinf : S.Infinite)
+    (hex : ∀ n ∈ S, (hadamards n).Nonempty) (b : ℕ → ℕ)
+    (hb : Tendsto (fun n => (b n : ℝ) / Nscale n) (atTop ⊓ 𝓟 S) (𝓝 0))
+    (he : Tendsto (fun n => predErr (hadamards n) (b n)) (atTop ⊓ 𝓟 S) (𝓝 0)) :
+    Tendsto (fun n => Real.log (hadamards n).card / Nscale n) (atTop ⊓ 𝓟 S) (𝓝 0) := by
+  sorry
+
+/-- **Corollary 1.6 (counting is prediction), conditional on Theorem 1.2.** Let `S` be an
+infinite set of orders with `𝓗_n ≠ ∅`. Then `log |𝓗_n| = o(N_n)` along `S` if and only if
+there are `b_n = o(N_n)` with `e_{b_n}(𝓗_n) → 0` along `S`. Theorem 1.2 is used only for ⇐. -/
+theorem count_iff_predict {C : ℝ} (hC : LocalCountBound C) (S : Set ℕ) (hinf : S.Infinite)
+    (hex : ∀ n ∈ S, (hadamards n).Nonempty) :
+    Tendsto (fun n => Real.log (hadamards n).card / Nscale n) (atTop ⊓ 𝓟 S) (𝓝 0) ↔
+      ∃ b : ℕ → ℕ, Tendsto (fun n => (b n : ℝ) / Nscale n) (atTop ⊓ 𝓟 S) (𝓝 0) ∧
+        Tendsto (fun n => predErr (hadamards n) (b n)) (atTop ⊓ 𝓟 S) (𝓝 0) :=
+  ⟨predict_of_count S hinf hex, fun ⟨b, hb, he⟩ => count_of_predict hC S hinf hex b hb he⟩
+
+/-- Sets of cells (any size) on which some Hadamard matrix other than `H` agrees with `H`. -/
+def badSets {n : ℕ} (H : SignMatrix n) : Finset (Finset (Cell n)) :=
+  univ.filter fun M => ∃ Y ∈ hadamards n, Y ≠ H ∧ AgreeOn M H Y
+
+/-- **Theorem 1.1, model 2 (each cell independently with probability `q`)**, conditional on
+Theorem 1.2: the probability that the observed set is bad is at most `n² e^{-qn/2}`. -/
+theorem recovery_bernoulli_of_local {C : ℝ} (hC : LocalCountBound C) {n : ℕ} (hn : 2 ≤ n)
+    {H : SignMatrix n} (hH : H ∈ hadamards n) {q : ℝ} (hq : 2 * C / Real.log n ≤ q)
+    (hq1 : q ≤ 1) :
+    ∑ M ∈ badSets H, q ^ M.card * (1 - q) ^ (n ^ 2 - M.card) ≤
+      (n : ℝ) ^ 2 * Real.exp (-(q * n / 2)) := by
+  sorry
+
+/-- **Theorem 1.1, model 3 (`⌈q n²⌉` independent uniform draws with replacement)**, conditional
+on Theorem 1.2. There are `(n²)^s` draw sequences. -/
+theorem recovery_replacement_of_local {C : ℝ} (hC : LocalCountBound C) {n : ℕ} (hn : 2 ≤ n)
+    {H : SignMatrix n} (hH : H ∈ hadamards n) {q : ℝ} (hq : 2 * C / Real.log n ≤ q)
+    (hq1 : q ≤ 1) :
+    (((univ : Finset (Fin ⌈q * (n : ℝ) ^ 2⌉₊ → Cell n)).filter fun f =>
+        ∃ Y ∈ hadamards n, Y ≠ H ∧ AgreeOn (univ.image f) H Y).card : ℝ) ≤
+      (n : ℝ) ^ 2 * Real.exp (-(q * n / 2)) * ((n : ℝ) ^ 2) ^ ⌈q * (n : ℝ) ^ 2⌉₊ := by
   sorry
 
 /-- **Theorem 1.2 (local count).** Target of tier L4; not formalized. Recorded here so the
