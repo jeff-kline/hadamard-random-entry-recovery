@@ -171,7 +171,8 @@ theorem condEnt_le_sum_prefix (t : Ω → γ) (M : ℕ → Ω → δ) (r : ℕ) 
     simp only [jnt, Prod.mk.injEq]
     exact ⟨hy, hp.1⟩
   have h2 := P.ent_pre_le t M r
-  unfold condEnt
+  have h3 : P.condEnt Y t = P.ent (jnt Y t) - P.ent t := rfl
+  rw [h3]
   linarith
 
 /-- **Decoding with fibre counts.** If `Y` is determined by `(t, M_0, …, M_{r-1})` and

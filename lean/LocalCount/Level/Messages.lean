@@ -66,7 +66,9 @@ lemma prob_T0 (ν : TypeDist Zs k u) (ω : Ω0 ν) : (P0 ν).prob T0 (T0 ω) = �
       (P0 ν).expect (fun ω' => if T0 ω' = T0 ω then (1 : ℝ) else 0) := by
     unfold FinProb.prob FinProb.expect
     refine Finset.sum_congr rfl fun ω' _ => ?_
-    split_ifs <;> simp
+    by_cases hc : T0 ω' = T0 ω
+    · simp [hc]
+    · simp [hc]
   rw [e, h, Finset.sum_eq_single (T0 ω)]
   · simp
   · intro τ _ hne
@@ -159,7 +161,7 @@ def msgAll (ω : Fin c → Ω0 ν) :=
 lemma exists_of_Zfin_ne (ω : Fin c → Ω0 ν) (j : Fin m) (h : Zfin ω j ≠ 0) :
     ∃ i, Y0 (ω i) j ≠ 0 := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   apply h
   rw [Zfin_eq, Finset.sum_apply]
   exact Finset.sum_eq_zero fun i _ => by simp [hcon i]
