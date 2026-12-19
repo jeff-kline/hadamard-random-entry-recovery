@@ -95,7 +95,7 @@ def pj (ν : TypeDist Zs k u) (j : Fin m) : ℝ :=
 lemma pj_nonneg (ν : TypeDist Zs k u) (j : Fin m) : 0 ≤ pj ν j := by
   unfold pj FinProb.expect
   exact Finset.sum_nonneg fun ω _ =>
-    mul_nonneg ((P0 ν).nonneg ω) (by split_ifs <;> norm_num)
+    mul_nonneg ((P0 ν).nonneg ω) (ite_nonneg zero_le_one le_rfl)
 
 /-- `∑_j p_j ≤ w = k u`. -/
 lemma sum_pj_le (ν : TypeDist Zs k u) : ∑ j, pj ν j ≤ (k : ℝ) * u := by
@@ -261,7 +261,7 @@ theorem expect_bad_le (ν : TypeDist Zs k u) {c : ℕ} (D : Finset (Fin m))
       intro J'
       unfold FinProb.expect
       exact Finset.sum_nonneg fun ω _ =>
-        mul_nonneg (((P0 ν).pi c).nonneg ω) (by split_ifs <;> norm_num)
+        mul_nonneg (((P0 ν).pi c).nonneg ω) (ite_nonneg zero_le_one le_rfl)
     have hterm : ∀ J' : Finset (Fin m),
         (P0 ν).expect (fun a => if G (T0 a) J' then (0 : ℝ) else 1) *
           ((P0 ν).pi c).expect (fun ω => if Jset ν D i ω = J' then (1 : ℝ) else 0) ≤
