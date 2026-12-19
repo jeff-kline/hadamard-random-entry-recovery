@@ -32,6 +32,12 @@ jobs:
           lake-package-directory: lean
           build: false
           use-github-cache: false
+      - name: Sparse dev build (temporary)
+        working-directory: lean
+        run: |
+          lake build LocalCount.Sparse.Chernoff LocalCount.Sparse.Guess LocalCount.Sparse.Theorem 2>&1 | tee sparse-dev.log
+          test ${PIPESTATUS[0]} -eq 0
+        shell: bash
       - name: Build LocalCount
         working-directory: lean
         run: lake build LocalCount
