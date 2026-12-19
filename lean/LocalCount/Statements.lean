@@ -2,6 +2,7 @@ import LocalCount.Defs
 import LocalCount.L1.Pigeonhole
 import LocalCount.L1.Distance
 import LocalCount.L1.AllTargets
+import LocalCount.L1.Recovery
 
 /-!
 # Pinned statements, tier L1 (milestone L0: statements only)
@@ -34,7 +35,7 @@ theorem recovery_of_local {C : ℝ} (hC : LocalCountBound C) {n : ℕ} (hn : 2 �
     (hq1 : q ≤ 1) :
     ((badMasks H ⌈q * (n : ℝ) ^ 2⌉₊).card : ℝ) ≤
       (n : ℝ) ^ 2 * Real.exp (-(q * n / 2)) * (Nat.choose (n ^ 2) ⌈q * (n : ℝ) ^ 2⌉₊ : ℝ) := by
-  sorry
+  exact L1.recovery_aux hC hn (L1.mem_hadamards.mp hH) hq _ (Nat.le_ceil _)
 
 /-- **Proposition 1.3 (all targets at once).** Let `n ≥ 2` be an order for which Hadamard matrices
 exist. For every set `M` of at most `n²/4` cells there are distinct `Y, Y' ∈ 𝓗_n` that agree on
