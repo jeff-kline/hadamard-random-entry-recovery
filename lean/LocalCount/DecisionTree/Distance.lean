@@ -94,7 +94,7 @@ theorem ham_eq_wt (f g : (Fin m → Bool) → Bool) :
   rw [Finset.card_filter]
   apply Finset.sum_congr rfl
   intro x _
-  cases hf : f x <;> cases hg : g x <;> simp
+  cases hf : f x <;> cases hg : g x <;> simp [hf, hg]
 
 theorem xor_eq_false_iff (a b : Bool) : Bool.xor a b = false ↔ a = b := by
   cases a <;> cases b <;> simp
@@ -118,9 +118,9 @@ inductive E (m : ℕ) : ℕ → ((Fin m → Bool) → Bool) → Prop
 theorem E_mono {s : ℕ} {h : (Fin m → Bool) → Bool} (hE : E m s h) :
     ∀ t, s ≤ t → E m t h := by
   induction hE with
-  | zero s => intro t _; exact E.zero t
-  | ind s L hL => intro t hst; exact E.ind t L (le_trans hL hst)
-  | add s a b' _ _ iha ihb => intro t hst; exact E.add t a b' (iha t hst) (ihb t hst)
+  | zero => intro t _; exact E.zero t
+  | ind L hL => intro t hst; exact E.ind t L (le_trans hL hst)
+  | add a b' _ _ iha ihb => intro t hst; exact E.add t a b' (iha t hst) (ihb t hst)
 
 theorem ic_upd (L : List (Fin m × Bool)) (i : Fin m) (b : Bool)
     (hc : ∀ p ∈ L, p.1 = i → p.2 = b) (x : Fin m → Bool) :
@@ -167,8 +167,8 @@ theorem filter_len_lt (L : List (Fin m × Bool)) (i : Fin m) (b : Bool)
 theorem E_asg (i : Fin m) (b : Bool) {t : ℕ} {h : (Fin m → Bool) → Bool} (hE : E m t h) :
     E m t (fun x => h (Function.update x i b)) := by
   induction hE with
-  | zero t => exact E.zero t
-  | ind t L hL =>
+  | zero => exact E.zero t
+  | ind L hL =>
     by_cases hc : ∀ p ∈ L, p.1 = i → p.2 = b
     · have e : (fun x => ic L (Function.update x i b)) = ic (L.filter fun p => decide (p.1 ≠ i)) :=
         funext (ic_upd L i b hc)
@@ -178,16 +178,16 @@ theorem E_asg (i : Fin m) (b : Bool) {t : ℕ} {h : (Fin m → Bool) → Bool} (
         funext (ic_upd_false L i b hc)
       rw [e]
       exact E.zero t
-  | add t a b' _ _ iha ihb => exact E.add t _ _ iha ihb
+  | add a b' _ _ iha ihb => exact E.add t _ _ iha ihb
 
 theorem E_der (i : Fin m) {t : ℕ} {h : (Fin m → Bool) → Bool} (hE : E m t h) :
     ∀ s, t = s + 1 →
       E m s (fun x => Bool.xor (h (Function.update x i false)) (h (Function.update x i true))) := by
   induction hE with
-  | zero t =>
+  | zero =>
     intro s _
     exact E.zero s
-  | ind t L hL =>
+  | ind L hL =>
     intro s ht
     subst ht
     by_cases h0 : ∀ p ∈ L, p.1 = i → p.2 = false
@@ -221,7 +221,7 @@ theorem E_der (i : Fin m) {t : ℕ} {h : (Fin m → Bool) → Bool} (hE : E m t 
           simp
         rw [e]
         exact E.zero s
-  | add t a b' _ _ iha ihb =>
+  | add a b' _ _ iha ihb =>
     intro s ht
     have e : (fun x => Bool.xor
         (Bool.xor (a (Function.update x i false)) (b' (Function.update x i false)))
@@ -240,8 +240,8 @@ theorem E_der (i : Fin m) {t : ℕ} {h : (Fin m → Bool) → Bool} (hE : E m t 
 theorem E_zero_deg {t : ℕ} {h : (Fin m → Bool) → Bool} (hE : E m t h) :
     t = 0 → h = (fun _ => false) ∨ h = (fun _ => true) := by
   induction hE with
-  | zero t => intro _; left; rfl
-  | ind t L hL =>
+  | zero => intro _; left; rfl
+  | ind L hL =>
     intro ht
     subst ht
     right
@@ -249,7 +249,7 @@ theorem E_zero_deg {t : ℕ} {h : (Fin m → Bool) → Bool} (hE : E m t h) :
     subst this
     funext x
     simp [ic]
-  | add t a b' _ _ iha ihb =>
+  | add a b' _ _ iha ihb =>
     intro ht
     rcases iha ht with rfl | rfl <;> rcases ihb ht with rfl | rfl <;>
       first
@@ -280,7 +280,16 @@ theorem E_tree : ∀ (T : DTree m) (L : List (Fin m × Bool)),
         ic (L ++ [(i, b)]) x = (ic L x && decide (x i = b)) := by
       intro b x
       unfold ic
-      simp [List.forall_mem_append]
+      rw [← Bool.decide_and, decide_eq_decide]
+      constructor
+      · intro h
+        exact ⟨fun p hp => h p (List.mem_append.2 (Or.inl hp)), h (i, b) (by simp)⟩
+      · rintro ⟨h1, h2⟩ p hp
+        rcases List.mem_append.1 hp with hp | hp
+        · exact h1 p hp
+        · have : p = (i, b) := by simpa using hp
+          subst this
+          exact h2
     have heq : (fun x => ic L x && (DTree.node i lo hi).eval x) =
         fun x => Bool.xor (ic (L ++ [(i, true)]) x && hi.eval x)
           (ic (L ++ [(i, false)]) x && lo.eval x) := by
