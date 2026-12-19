@@ -29,3 +29,4 @@ import LocalCount.Adaptive.State2
 import LocalCount.Adaptive.Step
 import LocalCount.Adaptive.Cost
 import LocalCount.Adaptive.Final
+import LocalCount.DecisionTree.Theorem

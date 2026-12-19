@@ -52,6 +52,25 @@ jobs:
           lake env lean AdaptiveAudit.lean | tee axioms-adaptive.txt
           grep -q "adaptive_identification' depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms-adaptive.txt
           echo "Theorem 1.9: placeholder-free closure, standard axioms only."
+      - name: Decision trees standalone (always strict)
+        working-directory: lean
+        run: |
+          # Lemma 7.4 and Corollary 7.5 must build with no placeholder anywhere in their import
+          # closure, regardless of ALLOW_SORRY, and use only the standard axioms.
+          closure=$(sh scripts/closure.sh LocalCount.DecisionTree.Theorem)
+          echo "$closure"
+          bad=0
+          for m in $closure; do
+            f="$(echo "$m" | tr . /).lean"
+            if grep -nE '\bsorry\b|\badmit\b|native_decide|^axiom ' "$f"; then bad=1; fi
+          done
+          if [ $bad = 1 ]; then echo "placeholder in the closure of the decision-tree results"; exit 1; fi
+          lake build LocalCount.DecisionTree.Theorem
+          lake env lean DecisionTreeAudit.lean | tee axioms-dt.txt
+          for d in dt_dist dt_count dt_identification; do
+            grep -q "$d' depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms-dt.txt
+          done
+          echo "Lemma 7.4 and Corollary 7.5: placeholder-free closure, standard axioms only."
       - name: Print axioms
         working-directory: lean
         run: lake env lean LocalCountAudit.lean | tee axioms.txt
