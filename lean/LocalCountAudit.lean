@@ -72,3 +72,16 @@ import LocalCount
 #print axioms LocalCount.Level.Experiment.expect_bad_le
 #print axioms LocalCount.Level.Experiment.normSq_Zfin_le
 #print axioms LocalCount.Level.Experiment.Zfin_mem
+#print axioms LocalCount.Level.Entropy.FinProb.condEnt_cond_le
+#print axioms LocalCount.Level.Entropy.FinProb.condEnt_le_log_fibre
+#print axioms LocalCount.Level.Entropy.FinProb.ent_pre_le
+#print axioms LocalCount.Level.Entropy.FinProb.condEnt_le_sum_prefix
+#print axioms LocalCount.Level.Entropy.FinProb.condEnt_le_sum_log
+#print axioms LocalCount.Level.Pivot.card_pivots_le
+#print axioms LocalCount.Level.Pivot.eval_zero_of_mem_pspan
+#print axioms LocalCount.Level.Pivot.decode_vec
+#print axioms LocalCount.Level.Experiment.prob_T0
+#print axioms LocalCount.Level.Experiment.Kset_eq
+#print axioms LocalCount.Level.Experiment.decode_index
+#print axioms LocalCount.Level.Experiment.decode_all
+#print axioms LocalCount.Level.Experiment.decode_determined
