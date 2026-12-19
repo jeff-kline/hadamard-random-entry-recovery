@@ -136,7 +136,7 @@ theorem sdiff_bound :
   have hfin : a ^ 6 * (3 * Real.exp 1 * (m : ℝ) * Real.exp (-(a / 4))) *
         (50 * a * (Real.log (m : ℝ))⁻¹) ≤
       150 * Real.exp 1 * 48 ^ 12 * (m : ℝ) * (a ^ 4)⁻¹ / Real.log (m : ℝ) := by
-    rw [div_eq_mul_inv]
+    rw [div_eq_mul_inv (150 * Real.exp 1 * 48 ^ 12 * (m : ℝ) * (a ^ 4)⁻¹) (Real.log (m : ℝ))]
     have hc : a ^ 6 * (3 * Real.exp 1 * (m : ℝ) * Real.exp (-(a / 4))) *
         (50 * a * (Real.log (m : ℝ))⁻¹) =
         (150 * Real.exp 1 * (m : ℝ) * (Real.log (m : ℝ))⁻¹) *

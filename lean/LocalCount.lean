@@ -30,6 +30,12 @@ import LocalCount.Level.LawCompat
 import LocalCount.Level.OneLevelLaw
 import LocalCount.Level.OneLevelRound
 import LocalCount.Level.OneLevelAnchors
+import LocalCount.Level.OneLevelDim
+import LocalCount.Level.OneLevelRefine
+import LocalCount.Level.OneLevelRep
+import LocalCount.Level.OneLevelCostArith
+import LocalCount.Level.OneLevelHk
+import LocalCount.Level.OneLevelProved
 import LocalCount.Level.EntropyExperimentProof
 import LocalCount.Adaptive
 import LocalCount.Adaptive.Combinators

@@ -126,3 +126,10 @@ import LocalCount
 #print axioms LocalCount.Level.anchor_mem_outLists
 #print axioms LocalCount.Level.law_exists_c
 #print axioms LocalCount.Level.sdiff_bound
+#print axioms LocalCount.Level.refine_one
+#print axioms LocalCount.Level.refine_loop
+#print axioms LocalCount.Level.good_dim
+#print axioms LocalCount.Level.markov_card
+#print axioms LocalCount.Level.cost_arith
+#print axioms LocalCount.Level.hk_core
+#print axioms LocalCount.Level.one_level_proved
