@@ -124,6 +124,10 @@ theorem sum_bound (hm : 1 ≤ m) (t : ℕ) (L p : ℝ) (hp0 : 0 < p) (hp1 : p �
         refine (geom_sum_Ico_le_of_lt_one (by norm_num) (by norm_num)).trans ?_
         norm_num
 
+/-- Query every point in one round. -/
+def fullStrategy (m : ℕ) : Adaptive.Strategy (Fin m → Bool) :=
+  .ask Finset.univ (fun a => .done (fun i => a ⟨i, Finset.mem_univ i⟩))
+
 /-- **Corollary 7.5** (proof). -/
 theorem dt_identification_aux :
     ∃ K : ℝ, 1 ≤ K ∧ ∀ m t : ℕ, 1 ≤ m → 1 ≤ t →
@@ -162,18 +166,14 @@ theorem dt_identification_aux :
       _ = (K * p) * 2 ^ m := by ring
   by_cases hcase : 1 ≤ K * p
   · -- query everything in one round
-    refine ⟨.ask Finset.univ (fun a => .done (fun i => a ⟨i, Finset.mem_univ i⟩)), ?_⟩
+    refine ⟨fullStrategy m, ?_⟩
     intro f hf
-    have hc : (Adaptive.Strategy.ask Finset.univ
-        (fun a : (Finset.univ : Finset (Fin m → Bool)) → Bool =>
-          Adaptive.Strategy.done (fun i => a ⟨i, Finset.mem_univ i⟩))).cost f = 2 ^ m := by
-      simp [Adaptive.Strategy.cost, card_cube]
-    have hr : (Adaptive.Strategy.ask Finset.univ
-        (fun a : (Finset.univ : Finset (Fin m → Bool)) → Bool =>
-          Adaptive.Strategy.done (fun i => a ⟨i, Finset.mem_univ i⟩))).rounds f = 1 := by
-      simp [Adaptive.Strategy.rounds]
+    have hc : (fullStrategy m).cost f = 2 ^ m := by
+      simp [fullStrategy, Adaptive.Strategy.cost, card_cube]
+    have hr : (fullStrategy m).rounds f = 1 := by
+      simp [fullStrategy, Adaptive.Strategy.rounds]
     refine ⟨?_, ?_, ?_⟩
-    · first | rfl | simp [Adaptive.Strategy.result]
+    · first | rfl | simp [fullStrategy, Adaptive.Strategy.result]
     · rw [hc]
       push_cast
       refine le_min le_rfl ?_
