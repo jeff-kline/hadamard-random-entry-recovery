@@ -1,4 +1,4 @@
-import LocalCount.Adaptive
+import LocalCount.Adaptive.Defs
 
 /-!
 # Strategy combinators (milestone M1)
