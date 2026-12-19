@@ -118,3 +118,9 @@ import LocalCount
 #print axioms LocalCount.L4.rows_small_u
 #print axioms LocalCount.L4.rows_init_bound
 #print axioms LocalCount.L4.OLBody_max
+#print axioms LocalCount.L4.low_phase
+#print axioms LocalCount.L4.high_phase
+#print axioms LocalCount.L4.rows_core
+#print axioms LocalCount.L4.rows_large
+#print axioms LocalCount.L4.bounded_range
+#print axioms LocalCount.L4.rows_of_lattice
