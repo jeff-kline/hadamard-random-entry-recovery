@@ -1,6 +1,7 @@
 import LocalCount.Defs
 import LocalCount.L1.Prediction
 import LocalCount.L1.Chain
+import LocalCount.L1.PredictCount
 import LocalCount.L1.CountPredict
 import LocalCount.L1.Pigeonhole
 import LocalCount.L1.Distance
@@ -96,7 +97,7 @@ theorem predict_of_count (S : Set ℕ) (hinf : S.Infinite)
     (hcount : Tendsto (fun n => Real.log (hadamards n).card / Nscale n) (atTop ⊓ 𝓟 S) (𝓝 0)) :
     ∃ b : ℕ → ℕ, Tendsto (fun n => (b n : ℝ) / Nscale n) (atTop ⊓ 𝓟 S) (𝓝 0) ∧
       Tendsto (fun n => predErr (hadamards n) (b n)) (atTop ⊓ 𝓟 S) (𝓝 0) := by
-  sorry
+  exact L1.predict_of_count_aux S hex hcount
 
 /-- **Corollary 1.6, direction ⇐, conditional on Theorem 1.2.** -/
 theorem count_of_predict {C : ℝ} (hC : LocalCountBound C) (S : Set ℕ) (hinf : S.Infinite)

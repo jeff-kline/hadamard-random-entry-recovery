@@ -12,7 +12,7 @@ open Classical
 namespace LocalCount
 namespace L1
 
-lemma sum_inv_fiber {α β : Type*} (F : Finset α) (ℓ : α → β) :
+lemma sum_inv_fiber {α β : Type*} [DecidableEq β] (F : Finset α) (ℓ : α → β) :
     ∑ x ∈ F, (1 : ℝ) / ((F.filter fun y => ℓ y = ℓ x).card : ℝ) = ((F.image ℓ).card : ℝ) := by
   have hmaps : ∀ x ∈ F, ℓ x ∈ F.image ℓ := fun x hx => Finset.mem_image_of_mem ℓ hx
   rw [← Finset.sum_fiberwise_of_maps_to hmaps]
@@ -34,7 +34,7 @@ lemma sum_inv_fiber {α β : Type*} (F : Finset α) (ℓ : α → β) :
 
 /-- **Gibbs-type bound.** If the class of `x` (members with the same label) has `log` size at
 most `g x` for every `x ∈ F`, then `log |F| ≤ log k + (1/|F|) ∑ g`, `k` the number of labels. -/
-theorem gibbs {α β : Type*} (F : Finset α) (hF : F.Nonempty) (ℓ : α → β) (g : α → ℝ)
+theorem gibbs {α β : Type*} [DecidableEq β] (F : Finset α) (hF : F.Nonempty) (ℓ : α → β) (g : α → ℝ)
     (hg : ∀ x ∈ F, Real.log ((F.filter fun y => ℓ y = ℓ x).card : ℝ) ≤ g x) :
     Real.log (F.card : ℝ) ≤ Real.log ((F.image ℓ).card : ℝ) + (∑ x ∈ F, g x) / (F.card : ℝ) := by
   obtain ⟨m, hm⟩ : ∃ m : ℝ, m = (F.card : ℝ) := ⟨_, rfl⟩
@@ -95,7 +95,7 @@ theorem gibbs {α β : Type*} (F : Finset α) (hF : F.Nonempty) (ℓ : α → β
   linarith
 
 /-- Sums over `F` that agree class by class agree. -/
-lemma sum_by_class {α β : Type*} (F : Finset α) (c : α → β) (u v : α → ℝ)
+lemma sum_by_class {α β : Type*} [DecidableEq β] (F : Finset α) (c : α → β) (u v : α → ℝ)
     (h : ∀ x ∈ F, ∑ y ∈ F.filter (fun y => c y = c x), u y =
       ∑ y ∈ F.filter (fun y => c y = c x), v y) :
     ∑ x ∈ F, u x = ∑ x ∈ F, v x := by

@@ -18,7 +18,7 @@ open Classical
 namespace LocalCount
 namespace L1
 
-lemma sum_le_by_class {α β : Type*} (F : Finset α) (c : α → β) (u v : α → ℝ)
+lemma sum_le_by_class {α β : Type*} [DecidableEq β] (F : Finset α) (c : α → β) (u v : α → ℝ)
     (h : ∀ x ∈ F, ∑ y ∈ F.filter (fun y => c y = c x), v y ≤
       ∑ y ∈ F.filter (fun y => c y = c x), u y) :
     ∑ x ∈ F, v x ≤ ∑ x ∈ F, u x := by
