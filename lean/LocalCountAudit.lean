@@ -106,3 +106,15 @@ import LocalCount
 #print axioms LocalCount.Level.Experiment.m7_expect_l1_le
 #print axioms LocalCount.Level.Experiment.m7_expect_N_le
 #print axioms LocalCount.Level.Entropy.m7_tower
+#print axioms LocalCount.Level.Alg.final_alg
+#print axioms LocalCount.Level.Alg.T2
+#print axioms LocalCount.Level.Alg.T3
+#print axioms LocalCount.Level.Alg.T4
+#print axioms LocalCount.Level.Alg.T5
+#print axioms LocalCount.Level.Alg.T6
+#print axioms LocalCount.Level.Alg.T7
+#print axioms LocalCount.Level.Alg.T8
+#print axioms LocalCount.Level.Alg.hLw_alg
+#print axioms LocalCount.Level.Experiment.condEnt_Y_eq
+#print axioms LocalCount.Level.Experiment.bundle_bound
+#print axioms LocalCount.Level.entropy_experiment_proved
