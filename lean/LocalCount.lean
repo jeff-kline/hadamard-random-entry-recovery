@@ -3,6 +3,7 @@ import LocalCount.Statements
 import LocalCount.RandomSigns
 import LocalCount.Level.Defs
 import LocalCount.Level.Statements
+import LocalCount.Level.Entropy
 import LocalCount.Adaptive
 import LocalCount.Adaptive.Combinators
 import LocalCount.Adaptive.Averaging
