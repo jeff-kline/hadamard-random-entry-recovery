@@ -97,3 +97,11 @@ import LocalCount
 #print axioms LocalCount.L4.strip_step
 #print axioms LocalCount.L4.rec_bound
 #print axioms LocalCount.L4.dense_of_rows
+#print axioms LocalCount.L4.oneLevel_holds
+#print axioms LocalCount.L4.retain_step
+#print axioms LocalCount.L4.level_step
+#print axioms LocalCount.L4.exists_sched
+#print axioms LocalCount.L4.sum_rpow_neg_le
+#print axioms LocalCount.L4.chain_final
+#print axioms LocalCount.L4.tele_sum_le
+#print axioms LocalCount.L4.a_step
