@@ -1,4 +1,5 @@
 import LocalCount.Defs
+import LocalCount.Sparse.Final
 
 /-!
 # Proposition 5.2 (sparse range), pinned statement
@@ -18,6 +19,6 @@ theorem sparse_range :
     ∃ C : ℝ, ∀ n : ℕ, 1 ≤ n → ∀ H : SignMatrix n, ∀ d : ℕ, n ≤ d → d ≤ n ^ 2 →
       Real.log (max 1 (localCount H d : ℝ)) ≤
         C * d * Real.sqrt ((d : ℝ) / n ^ 2) * Real.log (Real.exp 1 / ((d : ℝ) / n ^ 2)) ^ 2 := by
-  sorry
+  exact Sparse.sparse_range_proof
 
 end LocalCount

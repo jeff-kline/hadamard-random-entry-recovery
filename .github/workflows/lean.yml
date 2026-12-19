@@ -35,7 +35,7 @@ jobs:
       - name: Sparse dev build (temporary)
         working-directory: lean
         run: |
-          lake build LocalCount.Sparse.Chernoff LocalCount.Sparse.Guess LocalCount.Sparse.Theorem 2>&1 | tee sparse-dev.log
+          lake build LocalCount.Sparse.Chernoff LocalCount.Sparse.Guess LocalCount.Sparse.Binom LocalCount.Sparse.Arith LocalCount.Sparse.Pass LocalCount.Sparse.Code LocalCount.Sparse.Main LocalCount.Sparse.Final LocalCount.Sparse.Theorem 2>&1 | tee sparse-dev.log
           test ${PIPESTATUS[0]} -eq 0
         shell: bash
       - name: Build LocalCount
