@@ -158,7 +158,7 @@ lemma lab_spec {z : IVec m} {i : Fin t} (h : lab P S' C' z = some i) :
     rw [← this]
     exact hz.choose_spec
   · rw [dif_neg hz] at h
-    exact Option.noConfusion h
+    exact absurd h (by simp)
 
 lemma lab_none {z : IVec m} (hz : z ∈ Zset P S' C') (h : lab P S' C' z = none) : z = 0 := by
   unfold Zset at hz
@@ -174,7 +174,7 @@ lemma lab_none {z : IVec m} (hz : z ∈ Zset P S' C') (h : lab P S' C' z = none)
     have hex : ∃ i, i ∉ S' ∧ ∃ x ∈ C' i, chg x (P.h i) = z := ⟨i, hi.2, x, hx, hxz⟩
     unfold lab at h
     rw [dif_pos hex] at h
-    exact Option.noConfusion h
+    exact absurd h (by simp)
 
 /-! ### Probability facts -/
 
