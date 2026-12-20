@@ -221,20 +221,20 @@ theorem IsLatBasis.gd_eq_same {ι : Type*} [Fintype ι] [DecidableEq ι] {V : Su
       rw [← key j]
       simp [ite_smul]
     exact congrFun h2 l
-  have hmat : (P : Matrix ι ι ℤ) * (Q : Matrix ι ι ℤ) = 1 := by
+  have hmat : (Matrix.of P : Matrix ι ι ℤ) * (Matrix.of Q : Matrix ι ι ℤ) = 1 := by
     ext j l
-    simp only [Matrix.mul_apply, Matrix.one_apply]
+    simp only [Matrix.mul_apply, Matrix.one_apply, Matrix.of_apply]
     exact hPQ j l
-  have hdet1 : (P : Matrix ι ι ℤ).det * (Q : Matrix ι ι ℤ).det = 1 := by
+  have hdet1 : (Matrix.of P : Matrix ι ι ℤ).det * (Matrix.of Q : Matrix ι ι ℤ).det = 1 := by
     rw [← Matrix.det_mul, hmat, Matrix.det_one]
-  have hsq : (P : Matrix ι ι ℤ).det ^ 2 = 1 := by
+  have hsq : (Matrix.of P : Matrix ι ι ℤ).det ^ 2 = 1 := by
     rcases Int.eq_one_or_neg_one_of_mul_eq_one hdet1 with h1 | h1 <;> rw [h1] <;> norm_num
-  have hw : ∀ j, c' j = ∑ i, (Matrix.of fun j i => (((P : Matrix ι ι ℤ) j i : ℤ) : ℚ)) j i • c i := by
+  have hw : ∀ j, c' j = ∑ i, (Matrix.of fun j i => (((Matrix.of P : Matrix ι ι ℤ) j i : ℤ) : ℚ)) j i • c i := by
     intro j
     rw [hP j]
     simp only [Matrix.of_apply]
-  have h3 := gd_transform c c' (Matrix.of fun j i => (((P : Matrix ι ι ℤ) j i : ℤ) : ℚ)) hw
-  rw [h3, det_intCast, ← Int.cast_pow, hsq]
+  have h3 := gd_transform c c' (Matrix.of fun j i => (((Matrix.of P : Matrix ι ι ℤ) j i : ℤ) : ℚ)) hw
+  rw [h3, det_intCast (Matrix.of P), ← Int.cast_pow, hsq]
   simp
 
 theorem IsLatBasis.gd_eq {ι ι' : Type*} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
@@ -253,7 +253,7 @@ theorem IsLatBasis.gd_eq {ι ι' : Type*} [Fintype ι] [DecidableEq ι] [Fintype
 /-! ### Existence -/
 
 theorem basis_map_family {M0 M1 : Type*} [AddCommGroup M0] [Module ℤ M0] [AddCommGroup M1]
-    [Module ℤ M1] {N : Submodule ℤ M0} {ι : Type*} [Fintype ι] (B : Basis ι ℤ N)
+    [Module ℤ M1] {N : Submodule ℤ M0} {ι : Type*} [Fintype ι] (B : Module.Basis ι ℤ N)
     (φ : M0 →ₗ[ℤ] M1) (hφ : Function.Injective φ) :
     LinearIndependent ℤ (fun i => φ (B i : M0)) ∧
       Submodule.span ℤ (Set.range fun i => φ (B i : M0)) = N.map φ := by
@@ -277,7 +277,7 @@ theorem basis_map_family {M0 M1 : Type*} [AddCommGroup M0] [Module ℤ M0] [AddC
       rw [map_smul]
       exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
 
-theorem basis_family {N : Submodule ℤ (Vec m)} {ι : Type*} [Fintype ι] (B : Basis ι ℤ N) :
+theorem basis_family {N : Submodule ℤ (Vec m)} {ι : Type*} [Fintype ι] (B : Module.Basis ι ℤ N) :
     LinearIndependent ℤ (fun i => (B i : Vec m)) ∧
       Submodule.span ℤ (Set.range fun i => (B i : Vec m)) = N := by
   have h := basis_map_family B LinearMap.id Function.injective_id
@@ -388,7 +388,7 @@ theorem exists_extend {T V : Sub m} (hTV : T ≤ V) {r : ℕ} {t : Fin r → Vec
     · right
       exact Subtype.ext h
   haveI : Module.Free ℤ (QZ T V) := inferInstance
-  let B : Basis (Fin (Module.finrank ℤ (QZ T V))) ℤ (QZ T V) := Module.finBasis ℤ (QZ T V)
+  let B : Module.Basis (Fin (Module.finrank ℤ (QZ T V))) ℤ (QZ T V) := Module.finBasis ℤ (QZ T V)
   obtain ⟨hfi, hfs⟩ := basis_family B
   have hmemQ : ∀ j, (B j : Vec m) ∈ QZ T V := fun j => (B j).2
   choose e heV heB using fun j => Submodule.mem_map.1 (hmemQ j)
