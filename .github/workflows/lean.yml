@@ -231,7 +231,9 @@ jobs:
         run: |
           bash scripts/build.sh LocalCount.Integration.CheckpointA
           lake env lean LocalCount/Integration/CheckpointA.lean | tee axioms-a.txt
-          if grep -E 'sorryAx|ofReduceBool' axioms-a.txt; then echo "non-standard axiom"; exit 1; fi
+          bash scripts/check-axioms.sh axioms-a.txt LocalCount.Integration.local_count_of_ball_catalogue \
+            LocalCount.Integration.quot_vol_gram LocalCount.Integration.dual_vol_gram \
+            LocalCount.Integration.Hq_submod LocalCount.Integration.Hq_E
       - name: Vendored Blackthorn closure (v1.1 port)
         if: ${{ always() && !cancelled() }}
         working-directory: lean
@@ -239,7 +241,11 @@ jobs:
         run: |
           bash scripts/build.sh LocalCount.Integration.VendorCheck
           lake env lean LocalCount/Integration/VendorCheck.lean | tee axioms-vendor.txt
-          if grep -E 'sorryAx|ofReduceBool' axioms-vendor.txt; then echo "non-standard axiom in the vendored closure"; exit 1; fi
+          bash scripts/check-axioms.sh axioms-vendor.txt HadamardCount.LatticePoints.log_card_ball_le \
+            HadamardCount.LatticePoints.weaklyStableGram_iff_covolumeLowerBound \
+            HadamardCount.SingleScale.small_sublattice_vectors_ncard_le_of_short_vectors \
+            HadamardCount.Multiscale.exists_catalogue_span_vectors \
+            Submission.Uncrossing.det_eq_sqrt_gram_any_basis Submission.Uncrossing.det_pos
       - name: Save compiled modules (vendored)
         if: ${{ always() && !cancelled() }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
