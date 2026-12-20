@@ -44,3 +44,8 @@ roots = ["LocalCount.Integration.VendorCheck"]
 [[lean_lib]]
 name = "IntegrationB"
 roots = ["LocalCount.Integration.CheckpointB"]
+
+# v1.1: unconditional Theorem 1.1 and Corollaries 1.5, 1.6, 1.7, 1.10 (not imported by `LocalCount`).
+[[lean_lib]]
+name = "Unconditional"
+roots = ["LocalCount.Integration.Unconditional"]
