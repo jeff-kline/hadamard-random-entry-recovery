@@ -4,7 +4,7 @@ Jeffery Kline
 
 *Private pre-release draft. Items marked [[TBD]] are settled at release.*
 
-**Status: [[TBD: status line, mirroring the predecessor: "version X admitted DATE", tag link, version DOI, all-versions DOI, archive verified]].** The proofs passed process-separated AI reviews; admission is a release decision, not peer review, and independent expert review is [[TBD: pending / done]]. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md) · [[TBD: Hexagon link, if deposited]]
+**Status: [[TBD: status line, mirroring the predecessor: "version X admitted DATE", tag link, version DOI, all-versions DOI, archive verified]].** The proofs passed process-separated AI reviews; admission is a release decision, not peer review, and no independent human expert has reviewed the proofs. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md) · [[TBD: Hexagon link, if deposited]]
 
 A Hadamard matrix is determined by a vanishing fraction of its entries. Write $N=n^2/\log n$. For each fixed Hadamard matrix of order $n$, a uniformly random set of $O(N)$ entries determines it among all Hadamard matrices of order $n$ with probability tending to one. This matches the scale of Blackthorn's upper bound $\exp(O(N))$ on their number. By the pigeonhole principle, recovering a positive fraction of the Hadamard matrices of every large order from $o(N)$ random entries would improve that bound.
 
@@ -36,13 +36,13 @@ The sampling hypothesis of Theorem 1.9 is that, for every codeword of a binary c
 
 The following are not new. The lattice inputs are Blackthorn's, and rest on Letwin, Reis and Rothvoss, on Stuhler, on Regev and Stephens-Davidowitz, and on Banaszczyk. Entropy inequalities for sums are classical in additive combinatorics. The paper says explicitly which step of Blackthorn's Theorem 3.1 it applies to arbitrary rational subspaces (Lemma 2.7, checked by reconstruction); that use is not covered by Blackthorn's Lean files.
 
-These statements are bounded by the sources we searched. [[TBD: link the prior-work record, if it is released.]]
+These statements are bounded by the sources we searched ([prior-art searches](audit/prior-art/), [rescan before release](audit/reports/p1-rescan-2026-12-20.md)).
 
 ## Earlier work
 
-Blackthorn proved the upper bound $\exp(O(n^2/\log n))$ on the number of Hadamard matrices of order $n$; his preprint is not refereed; its hosting record describes the text as primarily AI-generated and states that none of it "has been checked and understood by any human". The paper relies on Blackthorn's lattice results and determinant-potential method. Blackthorn reports a Lean formalization of every numbered result of Sections 2 to 5 of his preprint except Remarks 2.5, 3.2 and 4.5, which we have not replayed. Our Lean formalization does not use it: it takes the lattice facts it needs as hypotheses, and the two formalizations are not yet connected. Bshouty's survey of exact learning from membership queries gives the earlier deterministic decision-tree bound $O(t4^t\log m)$, and credits a general bound to Hegedűs and Moshkov. [[TBD: the paper's bibliography has no separate entry for Hegedűs or Moshkov; it cites them only through Bshouty (Lemma 3). Decide whether to add entries.]] [[TBD: cite also Ferber–Jain–Zhao, Stepaniants, Ó Catháin–Wanless, Bshouty–Haddad-Zaknoon and the author's earlier paper, as the paper does; links below to be re-checked at freeze.]]
+Blackthorn proved the upper bound $\exp(O(n^2/\log n))$ on the number of Hadamard matrices of order $n$; his preprint is not refereed; its hosting record describes the text as primarily AI-generated and states that none of it "has been checked and understood by any human". The paper relies on Blackthorn's lattice results and determinant-potential method. Blackthorn reports a Lean formalization of every numbered result of Sections 2 to 5 of his preprint except Remarks 2.5, 3.2 and 4.5, which we have not replayed. Our Lean formalization does not use it: it takes the lattice facts it needs as hypotheses, and the two formalizations are not yet connected. Bshouty's survey of exact learning from membership queries gives the earlier deterministic decision-tree bound $O(t4^t\log m)$, and credits a general bound to Hegedűs and Moshkov.
 
-[Blackthorn, preprint (December 2026)](https://hexagonmath.org/pdf/2612.00850v1) · [Blackthorn, Lean 4 proofs, version 1.1.0](https://doi.org/10.5281/zenodo.24952985) · [Bshouty (2017)](https://arxiv.org/abs/1706.03935) · [Bshouty and Haddad-Zaknoon (2019)](https://arxiv.org/abs/1901.07750) · [Ferber, Jain and Zhao (2022)](https://doi.org/10.1017/S0963548321000377) · [Letwin, Reis and Rothvoss (2026)](https://arxiv.org/abs/2610.29238v2) · [Regev and Stephens-Davidowitz (2024)](https://doi.org/10.4007/annals.2024.199.1.1) · [Ó Catháin and Wanless (2015)](https://arxiv.org/abs/1502.02353) · [Kline (2019)](https://doi.org/10.1016/j.tcs.2019.01.025)
+[Blackthorn, preprint (December 2026)](https://hexagonmath.org/pdf/2612.00850v1) · [Blackthorn, Lean 4 proofs, version 1.1.0](https://doi.org/10.5281/zenodo.24952985) · [Bshouty (2017)](https://arxiv.org/abs/1706.03935) · [Bshouty and Haddad-Zaknoon (2019)](https://arxiv.org/abs/1901.07750) · [Ferber, Jain and Zhao (2022)](https://doi.org/10.1017/S0963548321000377) · [Letwin, Reis and Rothvoss (2026)](https://arxiv.org/abs/2610.29238v2) · [Regev and Stephens-Davidowitz (2024)](https://doi.org/10.4007/annals.2024.199.1.1) · [Ó Catháin and Wanless (2015)](https://arxiv.org/abs/1502.02353) · [Kline (2019)](https://doi.org/10.1016/j.tcs.2019.01.025) · [Bshouty and Costa (2017)](https://arxiv.org/abs/1706.06934) · [Stepaniants (2026)](https://clopen.solutions/submissions/openproblemsinnla-fr-12-solution/v1/)
 
 ## Paper and verification
 
@@ -53,7 +53,7 @@ Blackthorn proved the upper bound $\exp(O(n^2/\log n))$ on the number of Hadamar
 
 | Claim | Status |
 |---|---|
-| Theorems 1.1 and 1.2, and the results that depend on them | proved on paper; checked by process-separated AI reviews and by an examination from a second model family; independent human expert review [[TBD]] |
+| Theorems 1.1 and 1.2, and the results that depend on them | proved on paper; checked by process-separated AI reviews and by an examination from a second model family; no independent human expert review |
 | Theorem 1.9, Lemma 7.4, Corollary 7.5, Propositions 1.3 and 5.2 | proved on paper; formalized in Lean 4 in full |
 | Theorem 1.2 | proved on paper without conditions; formalized in Lean 4 conditional on five lattice facts that Lean takes as hypotheses |
 
@@ -75,7 +75,7 @@ To build locally (needs `elan`; downloads the Mathlib cache): `cd lean && lake e
 
 No result depends on a numerical computation.
 
-Jeffery Kline directed the work and used AI in deriving, checking and writing it. No independent human expert has examined the proofs. [[TBD: the author to confirm this sentence and the paper's Role of AI paragraph.]]
+Jeffery Kline directed the work and used AI in deriving, checking and writing it. No independent human expert has examined the proofs.
 
 ## Citation
 
