@@ -306,3 +306,6 @@ Validated and applied:
 
 ## 2026-12-20 (Chicago) Admitted v1.1.0
 - Tag v1.1.0 -> 79c7edf; GitHub release published 13:11 UTC. Zenodo record 25452098 (version DOI 10.5281/zenodo.25452098; concept 10.5281/zenodo.25435807); its file downloaded from Zenodo is byte-identical to the GitHub zipball (2698078 bytes, MD5 31910bea31d700fd288b78eb54317156); manifest verifies and the PDF rebuilds byte for byte from it. CI run 50603066710 at the tag green. DOI added to the living copy (paper header, README, CITATION.cff, CORRECTIONS.md).
+
+## 2026-12-20 (Chicago) Site entry for v1.1.0
+- jeff-kline.github.io b80a887: DOI switched to 10.5281/zenodo.25452098; Rev. 20 Dec marker linking CORRECTIONS.md; last two blurb sentences replaced by "Each of these results is formally verified in Lean 4." (author-approved; every result named in the blurb is formalized).
