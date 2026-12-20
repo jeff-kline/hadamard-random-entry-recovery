@@ -1,0 +1,20 @@
+name = "local_count"
+version = "0.0.1"
+defaultTargets = ["LocalCount"]
+# Silence the advisory that Mathlib is designed for the module system (Lake LeanConfig option,
+# present at v4.37.0-rc2); every other warning is kept.
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Pinned to the Mathlib revision used by PFR (teorth/pfr f494b11), so PFR's entropy
+# library can be added later without moving the pin.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f6cd0673a49f02d6e4e9f2c5b05c5e9b1da792b1"
+
+[[lean_lib]]
+name = "LocalCount"

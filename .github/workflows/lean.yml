@@ -1,0 +1,206 @@
+# Lean build for the formalization in lean/.
+# Runs on pushes to main or lean that touch lean/ (and on manual dispatch); a newer push cancels a
+# superseded run. Compiled modules (lean/.lake/build) are cached across runs and saved after each build
+# stage, so a run that dies part-way keeps its progress. Dispatch with clean=true for an uncached
+# verification build (used for the release record). 30-minute job timeout (owner ceiling); 20 per build stage.
+name: lean
+on:
+  push:
+    branches: [main, lean]
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+    inputs:
+      clean:
+        description: 'Ignore the build cache (uncached verification build)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: lean
+          build: false
+          use-github-cache: false
+      - name: Restore compiled modules
+        if: ${{ !inputs.clean }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: lean/.lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-
+      - name: Start resource monitor
+        run: |
+          (while true; do echo "[monitor $(date -u +%H:%M:%S)] $(free -m | awk '/Mem:/{print "mem used "$3" / "$2" MiB"}') | $(df -h / | awk 'NR==2{print "disk used "$3" / "$2}')"; sleep 120; done) > "$RUNNER_TEMP/monitor.log" 2>&1 &
+      - name: Build stage 1 (Section 2-3 chain)
+        working-directory: lean
+        timeout-minutes: 20
+        run: lake build LocalCount.Level.Statements
+      - name: Save compiled modules (stage 1)
+        if: ${{ always() && !cancelled() }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: lean/.lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-s1
+      - name: Build stage 2 (Theorem 1.2 chain)
+        working-directory: lean
+        timeout-minutes: 20
+        run: lake build LocalCount.Final
+      - name: Save compiled modules (stage 2)
+        if: ${{ always() && !cancelled() }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: lean/.lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-s2
+      - name: Build LocalCount
+        working-directory: lean
+        timeout-minutes: 20
+        run: lake build LocalCount
+      - name: Save compiled modules (full)
+        if: ${{ always() && !cancelled() }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: lean/.lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-full
+      - name: Resource monitor log
+        if: ${{ always() }}
+        run: cat "$RUNNER_TEMP/monitor.log" || true
+      - name: Theorem 1.9 standalone (always strict)
+        working-directory: lean
+        run: |
+          # Theorem 1.9 must build with no placeholder anywhere in its import closure,
+          # regardless of ALLOW_SORRY, and use only the standard axioms.
+          closure=$(sh scripts/closure.sh LocalCount.Adaptive.Theorem)
+          echo "$closure"
+          bad=0
+          for m in $closure; do
+            f="$(echo "$m" | tr . /).lean"
+            if grep -nE '\bsorry\b|\badmit\b|native_decide|^axiom ' "$f"; then bad=1; fi
+          done
+          if [ $bad = 1 ]; then echo "placeholder in the closure of Theorem 1.9"; exit 1; fi
+          lake build LocalCount.Adaptive.Theorem
+          lake env lean AdaptiveAudit.lean | tee axioms-adaptive.txt
+          grep -q "adaptive_identification' depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms-adaptive.txt
+          echo "Theorem 1.9: placeholder-free closure, standard axioms only."
+      - name: Decision trees standalone (always strict)
+        working-directory: lean
+        run: |
+          # Lemma 7.4 and Corollary 7.5 must build with no placeholder anywhere in their import
+          # closure, regardless of ALLOW_SORRY, and use only the standard axioms.
+          closure=$(sh scripts/closure.sh LocalCount.DecisionTree.Theorem)
+          echo "$closure"
+          bad=0
+          for m in $closure; do
+            f="$(echo "$m" | tr . /).lean"
+            if grep -nE '\bsorry\b|\badmit\b|native_decide|^axiom ' "$f"; then bad=1; fi
+          done
+          if [ $bad = 1 ]; then echo "placeholder in the closure of the decision-tree results"; exit 1; fi
+          lake build LocalCount.DecisionTree.Theorem
+          lake env lean DecisionTreeAudit.lean | tee axioms-dt.txt
+          for d in dt_dist dt_count dt_identification; do
+            grep -q "$d' depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms-dt.txt
+          done
+          echo "Lemma 7.4 and Corollary 7.5: placeholder-free closure, standard axioms only."
+      - name: Sparse range standalone (always strict)
+        working-directory: lean
+        run: |
+          # Proposition 5.2 must build with no placeholder anywhere in its import closure,
+          # regardless of ALLOW_SORRY, and use only the standard axioms.
+          closure=$(sh scripts/closure.sh LocalCount.Sparse.Theorem)
+          echo "$closure"
+          bad=0
+          for m in $closure; do
+            f="$(echo "$m" | tr . /).lean"
+            if grep -nE '\bsorry\b|\badmit\b|native_decide|^axiom ' "$f"; then bad=1; fi
+          done
+          if [ $bad = 1 ]; then echo "placeholder in the closure of Proposition 5.2"; exit 1; fi
+          lake build LocalCount.Sparse.Theorem
+          lake env lean SparseAudit.lean | tee axioms-sparse.txt
+          grep -q "sparse_range' depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms-sparse.txt
+          echo "Proposition 5.2: placeholder-free closure, standard axioms only."
+      - name: L4+ package A standalone (always strict)
+        working-directory: lean
+        run: |
+          # The L4+ package A theorems must build with no placeholder anywhere in their import
+          # closure, regardless of ALLOW_SORRY, and use only the standard axioms.
+          closure=$(sh scripts/closure.sh LocalCount.L4Plus.Assemble)
+          echo "$closure"
+          bad=0
+          for m in $closure; do
+            f="$(echo "$m" | tr . /).lean"
+            if grep -nE '\bsorry\b|\badmit\b|native_decide|^axiom |\bunsafe\b|implemented_by' "$f"; then bad=1; fi
+          done
+          if [ $bad = 1 ]; then echo "placeholder in the closure of L4+ package A"; exit 1; fi
+          lake build LocalCount.L4Plus.Assemble
+          lake env lean L4PlusAudit.lean | tee axioms-l4plus.txt
+          for d in ldet_bot ldet_nonneg ldet_coord pot_submod exists_largest_minimizer Phi_le U_le pot_U U_largest U_mono U_unique U_one_E U_one_E_zero; do
+            grep -qE "HeightData\.$d' (depends on axioms: \[|does not depend on any axioms)" axioms-l4plus.txt
+          done
+          for d in lower_quot quot_count toLatticeFacts D2_Vol_eq D2_Lower_eq D2_Lam_eq toLatticeFacts_ldet toLatticeFacts_Phi toLatticeFacts_U toLatticeFacts_m0 toLatticeFacts_Cnu toLatticeFacts_Cheap toLatticeFacts_U_one_E toLatticeFacts_U_one_E_zero toLatticeFacts_quot_count_empty toLatticeFacts_quot_count_neg D2.cheap_classes; do
+            grep -qE "L4Plus\.$d' (depends on axioms: \[|does not depend on any axioms)" axioms-l4plus.txt
+          done
+          if grep -E 'sorryAx|ofReduceBool' axioms-l4plus.txt; then echo "non-standard axiom"; exit 1; fi
+          if grep -h "depends on axioms" axioms-l4plus.txt | sed -e 's/.*\[//' -e 's/\].*//' | tr ',' '\n' | sed 's/ //g' | sort -u | grep -vxE 'propext|Classical.choice|Quot.sound'; then echo "non-standard axiom"; exit 1; fi
+          echo "L4+ package A: placeholder-free closure, standard axioms only."
+      - name: "Theorem 1.2 (conditional): placeholder-free closure, standard axioms only"
+        working-directory: lean
+        run: |
+          # local_count_of_inputs must build with no placeholder anywhere in its import closure
+          # and use only the standard axioms.
+          closure=$(sh scripts/closure.sh LocalCount.Final)
+          echo "$closure"
+          bad=0
+          for m in $closure; do
+            f="$(echo "$m" | tr . /).lean"
+            if grep -nE '\bsorry\b|\badmit\b|native_decide|^axiom |\bunsafe\b|implemented_by' "$f"; then bad=1; fi
+          done
+          if [ $bad = 1 ]; then echo "placeholder in the closure of Theorem 1.2 (conditional)"; exit 1; fi
+          lake build LocalCount.Final
+          lake env lean FinalAudit.lean | tee axioms-final.txt
+          grep -q "local_count_of_inputs' depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms-final.txt
+          if grep -E 'sorryAx|ofReduceBool' axioms-final.txt; then echo "non-standard axiom"; exit 1; fi
+          echo "Theorem 1.2 (conditional): placeholder-free closure, standard axioms only."
+      - name: Print axioms
+        working-directory: lean
+        run: lake env lean LocalCountAudit.lean | tee axioms.txt
+      - name: Check for placeholders and extra axioms
+        working-directory: lean
+        run: |
+          # Strict unless a development file lean/ALLOW_SORRY exists.
+          strict=1; if [ -f ALLOW_SORRY ]; then strict=0; fi
+          if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b|native_decide|^axiom ' LocalCount.lean LocalCount; then
+            echo "placeholders found"; if [ $strict = 1 ]; then exit 1; fi
+          fi
+          # Lean wraps a long axiom list over several lines; join each entry onto one line first.
+          awk '{ buf = (buf == "") ? $0 : buf " " $0; if (buf ~ /depends on axioms: \[/ && buf !~ /\]/) next; print buf; buf = "" }' axioms.txt > axioms-joined.txt
+          if awk '/does not depend on any axioms/ {next}
+                  /depends on axioms: \[/ { s=$0; sub(/.*depends on axioms: \[/, "", s); sub(/\].*/, "", s);
+                    n=split(s, a, /, */); for (i=1;i<=n;i++) if (a[i]!="propext" && a[i]!="Classical.choice" && a[i]!="Quot.sound") bad=1; next }
+                  NF {bad=1}
+                  END {exit bad?0:1}' axioms-joined.txt; then
+            echo "non-standard axiom output (sorryAx expected while ALLOW_SORRY is present)"; if [ $strict = 1 ]; then exit 1; fi
+          fi
+          if [ $strict = 1 ]; then echo "No placeholders found; every audited declaration uses only the standard axioms."; else echo "ALLOW_SORRY present: development run, not a release check."; fi
+      - name: No sorryAx anywhere in the axiom audit
+        working-directory: lean
+        run: |
+          if grep -E 'sorryAx' axioms.txt; then echo "sorryAx in the audit"; exit 1; fi
+          echo "audit lines: $(wc -l < axioms.txt); sorryAx count: 0"
