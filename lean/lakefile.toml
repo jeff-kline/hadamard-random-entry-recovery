@@ -1,6 +1,9 @@
 name = "local_count"
 version = "0.0.1"
 defaultTargets = ["LocalCount"]
+# Silence the advisory that Mathlib is designed for the module system (Lake LeanConfig option,
+# present at v4.37.0-rc2); every other warning is kept.
+allowNonModules = true
 
 [leanOptions]
 autoImplicit = false

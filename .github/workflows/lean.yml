@@ -1,6 +1,8 @@
 # Lean build for the formalization in lean/.
 # Runs on pushes to main or lean that touch lean/ (and on manual dispatch); a newer push cancels a
-# superseded run; no GitHub cache of .lake; 150-minute timeout.
+# superseded run. Compiled modules (lean/.lake/build) are cached across runs and saved after each build
+# stage, so a run that dies part-way keeps its progress. Dispatch with clean=true for an uncached
+# verification build (used for the release record). 150-minute job timeout.
 name: lean
 on:
   push:
@@ -9,6 +11,11 @@ on:
       - 'lean/**'
       - '.github/workflows/lean.yml'
   workflow_dispatch:
+    inputs:
+      clean:
+        description: 'Ignore the build cache (uncached verification build)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -32,9 +39,50 @@ jobs:
           lake-package-directory: lean
           build: false
           use-github-cache: false
+      - name: Restore compiled modules
+        if: ${{ !inputs.clean }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: lean/.lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-
+      - name: Start resource monitor
+        run: |
+          (while true; do echo "[monitor $(date -u +%H:%M:%S)] $(free -m | awk '/Mem:/{print "mem used "$3" / "$2" MiB"}') | $(df -h / | awk 'NR==2{print "disk used "$3" / "$2}')"; sleep 120; done) > "$RUNNER_TEMP/monitor.log" 2>&1 &
+      - name: Build stage 1 (Section 2-3 chain)
+        working-directory: lean
+        timeout-minutes: 100
+        run: lake build LocalCount.Level.Statements
+      - name: Save compiled modules (stage 1)
+        if: ${{ always() && !cancelled() }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: lean/.lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-s1
+      - name: Build stage 2 (Theorem 1.2 chain)
+        working-directory: lean
+        timeout-minutes: 100
+        run: lake build LocalCount.Final
+      - name: Save compiled modules (stage 2)
+        if: ${{ always() && !cancelled() }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: lean/.lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-s2
       - name: Build LocalCount
         working-directory: lean
+        timeout-minutes: 100
         run: lake build LocalCount
+      - name: Save compiled modules (full)
+        if: ${{ always() && !cancelled() }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: lean/.lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-full
+      - name: Resource monitor log
+        if: ${{ always() }}
+        run: cat "$RUNNER_TEMP/monitor.log" || true
       - name: Theorem 1.9 standalone (always strict)
         working-directory: lean
         run: |
