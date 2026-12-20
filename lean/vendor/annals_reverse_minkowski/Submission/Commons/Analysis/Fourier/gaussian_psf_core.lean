@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: rewrite toLin' M to M.mulVecLin before applying the Haar-measure change of variables
 -- Modified for the Hadamard counting supplement to use notation for Euclidean space.
 -- Modified for the Hadamard counting supplement. Use `EuclideanSpace.real_norm_sq_eq`
 -- in `iso_ft_sqNormId`.
@@ -585,7 +586,7 @@ lemma integral_comp_toLin'_det {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hf : AEStronglyMeasurable f (Measure.map (Matrix.toLin' M) MeasureTheory.volume)) :
     (∫ x : ι → ℝ, f (Matrix.toLin' M x)) = ((|M.det| : ℝ)⁻¹ : ℂ) • (∫ y : ι → ℝ, f y) := by
   rw [← MeasureTheory.integral_map]
-  · rw [Real.map_matrix_volume_pi_eq_smul_volume_pi (M := M) hM]
+  · rw [Matrix.toLin'_apply', Real.map_matrix_volume_pi_eq_smul_volume_pi (M := M) hM]
     rw [integral_smul_measure]
     rw [ENNReal.toReal_ofReal]
     · simp
