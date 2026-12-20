@@ -14,6 +14,8 @@ The recovery results follow from a local counting theorem: for $n\ge2$, every Ha
 
 Prediction, a much weaker task than recovery, is equivalent to counting. Along any infinite set of orders $n$ at which Hadamard matrices exist, there are $\exp(o(N))$ of them exactly when $o(N)$ random entries of a Hadamard matrix of order $n$, chosen uniformly at random, suffice to predict a random unseen entry with error probability tending to zero.
 
+The adaptive identification theorem and its decision-tree application are formally verified in Lean 4. The local counting theorem and its consequences are formally verified conditional on five explicitly stated lattice facts from the literature.
+
 ## What is new
 
 [[TBD: the author to approve this section; it restates the paper's own claims and must be re-checked against the final paper and the prior-art rescan.]]
