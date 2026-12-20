@@ -39,7 +39,12 @@ theorem isLatBasis_E (J : Finset (Fin m)) :
         (fun i : Fin m => toVecLin m (Pi.single i (1 : ℤ) : IVec m)) := by
       have := (Pi.basisFun ℤ (Fin m)).linearIndependent.map' (toVecLin m)
         (LinearMap.ker_eq_bot.2 toVecLin_injective)
-      simpa [Pi.basisFun_apply] using this
+      have h2 : (fun i : Fin m => toVecLin m (Pi.single i (1 : ℤ) : IVec m)) =
+          ⇑(toVecLin m) ∘ ⇑(Pi.basisFun ℤ (Fin m)) := by
+        funext i
+        simp [Pi.basisFun_apply]
+      rw [h2]
+      exact this
     exact h1.comp (fun i : J => (i : Fin m)) Subtype.val_injective
   · apply le_antisymm
     · refine Submodule.span_le.2 ?_
@@ -113,7 +118,7 @@ theorem Hq_le_gd_of_mem {ι : Type*} [Fintype ι] [DecidableEq ι] (V : Sub m) (
     exact Finset.sum_congr rfl fun j _ => zsmul_vec _ _
   choose P hP using hcoef
   have hw : ∀ i, (fun i => c (eq.symm i)) i = ∑ j,
-      (Matrix.of fun i j => ((((P : Matrix (Fin (dim V)) (Fin (dim V)) ℤ) i j : ℤ)) : ℚ)) i j •
+      (Matrix.of fun i j => ((((Matrix.of P : Matrix (Fin (dim V)) (Fin (dim V)) ℤ) i j : ℤ)) : ℚ)) i j •
         g j := by
     intro i
     simp only [Matrix.of_apply]
@@ -121,15 +126,15 @@ theorem Hq_le_gd_of_mem {ι : Type*} [Fintype ι] [DecidableEq ι] (V : Sub m) (
   have h1 := gd_transform g (fun i => c (eq.symm i)) _ hw
   have h2 : gd (fun i => c (eq.symm i)) = gd c := gd_equiv eq.symm c
   have hpos : 0 < gd c := gd_pos hli
-  rw [h2, det_intCast, ← Int.cast_pow, hg.gd_eq_Hq] at h1
-  have hd0 : (P : Matrix (Fin (dim V)) (Fin (dim V)) ℤ).det ≠ 0 := by
+  rw [h2, det_intCast (Matrix.of P), ← Int.cast_pow, hg.gd_eq_Hq] at h1
+  have hd0 : (Matrix.of P : Matrix (Fin (dim V)) (Fin (dim V)) ℤ).det ≠ 0 := by
     intro h0
     rw [h0] at h1
     simp at h1
     linarith
-  have hd1 : (1 : ℚ) ≤ (((P : Matrix (Fin (dim V)) (Fin (dim V)) ℤ).det ^ 2 : ℤ) : ℚ) := by
-    have h3 : (1 : ℤ) ≤ (P : Matrix (Fin (dim V)) (Fin (dim V)) ℤ).det ^ 2 := by
-      have : 0 < (P : Matrix (Fin (dim V)) (Fin (dim V)) ℤ).det ^ 2 := by positivity
+  have hd1 : (1 : ℚ) ≤ (((Matrix.of P : Matrix (Fin (dim V)) (Fin (dim V)) ℤ).det ^ 2 : ℤ) : ℚ) := by
+    have h3 : (1 : ℤ) ≤ (Matrix.of P : Matrix (Fin (dim V)) (Fin (dim V)) ℤ).det ^ 2 := by
+      have : 0 < (Matrix.of P : Matrix (Fin (dim V)) (Fin (dim V)) ℤ).det ^ 2 := by positivity
       linarith
     exact_mod_cast h3
   rw [h1]
