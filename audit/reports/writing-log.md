@@ -286,3 +286,6 @@ Validated and applied:
 
 ## 2026-12-20 Release-candidate marks
 - Paper: running head "Version 1.0.0" (was "Draft, not for release"); title-page date "December 19, 2026", "Version 1.0.0" (DOI added to the living copy after archiving). README: release-candidate status line as in the previous release; draft banner and all TBDs removed; citation without DOI until archiving. 22 pp, 0 overfull, 0 undefined.
+
+## 2026-12-19 (Chicago) P1 accepted; uncached run; manifest
+- Author accepted P1 as PARTIAL. Uncached Lean run 50567591990 on main 96b956a: success, ~6 min build; axiom report identical to evidence/lean-axioms.txt line for line; recorded in VERIFICATION.md. MANIFEST.sha256 generated over all tracked files (git ls-files) except itself.
