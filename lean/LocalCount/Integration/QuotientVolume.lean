@@ -32,7 +32,7 @@ theorem exists_quot_data {T V : Sub m} (hTV : T ≤ V) :
     refine Submodule.mem_inf.2 ⟨?_, coprojU_mem_orth T _⟩
     rw [coprojU_apply]
     exact V.sub_mem (hVe.mem_V (Sum.inr j)) (hTV (projU_mem T _))
-  have hliq : LinearIndependent ℚ (fun j => coprojU T (e j)) := hfi.rat_of_int
+  have hliq : LinearIndependent ℚ (fun j => coprojU T (e j)) := LinearIndependent.rat_of_int hfi
   have hspq : Submodule.span ℚ (Set.range fun j => coprojU T (e j)) = V ⊓ orth T := by
     apply le_antisymm
     · exact Submodule.span_le.2 (by rintro _ ⟨j, rfl⟩; exact hfX j)
@@ -92,6 +92,6 @@ theorem quot_vol_gram : LocalCount.L4Plus.QuotVol gramHeight := by
     show (((gd (fun j => coprojU T (e j)) : ℚ)) : ℝ) =
       Real.exp (2 * (Real.log (Hnat V) / 2 - Real.log (Hnat T) / 2))
     rw [exp_ld_sub _ _ (Hnat_pos V) (Hnat_pos T), hq']
-    norm_cast
+    simp [Rat.cast_div]
 
 end LocalCount.Integration

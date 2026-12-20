@@ -179,6 +179,6 @@ theorem dual_vol_gram : LocalCount.L4Plus.D2.DualVolIdentity gramHeight := by
     show (((gd fs : ℚ)) : ℝ) =
       Real.exp (2 * (Real.log (Hnat T) / 2 - Real.log (Hnat V) / 2))
     rw [exp_ld_sub _ _ (Hnat_pos T) (Hnat_pos V), h6]
-    norm_cast
+    simp [Rat.cast_div]
 
 end LocalCount.Integration
