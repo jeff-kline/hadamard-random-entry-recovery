@@ -15,6 +15,7 @@ Corollary 1.7 and Corollary 1.10.
 open Finset Filter Topology
 
 noncomputable section
+open Classical
 
 namespace LocalCount.Unconditional
 
