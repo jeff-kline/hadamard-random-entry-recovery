@@ -1,0 +1,21 @@
+# Lake configuration for the vendored copy of Blackthorn's HadamardCount library (written for this
+# repository; the upstream lakefile pins Lean v4.36.0 and treats warnings as errors). Mathlib is
+# resolved by the root project at its own pin. See lean/vendor/VENDOR.md.
+name = "hadamard-count-formal"
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f6cd0673a49f02d6e4e9f2c5b05c5e9b1da792b1"
+
+[[require]]
+name = "annals_reverse_minkowski"
+path = "../annals_reverse_minkowski"
+
+[[lean_lib]]
+name = "HadamardCount"
+globs = ["HadamardCount.+"]

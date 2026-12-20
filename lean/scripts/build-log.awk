@@ -23,7 +23,7 @@ detail && !/error:|fatal:|panic:|PANIC|uncaught exception|sorryAx/ {
   if (/^(The goal is a proposition|The difference between `have`|But this is not relevant for proofs)/) next
 }
 { detail = 0 }
-/^warning: LocalCount\/.*\.lean:[0-9]+:[0-9]+: / {
+/^warning: (LocalCount|HadamardCount|Submission)\/.*\.lean:[0-9]+:[0-9]+: / {
   if (/has been deprecated/) deprecated++
   else if (/Unused tactic linter:|this tactic is never executed|automatically included section variable/ ||
            /is not explicitly referenced|This simp argument is unused|Try this: |where .* would suffice/ ||
@@ -32,7 +32,7 @@ detail && !/error:|fatal:|panic:|PANIC|uncaught exception|sorryAx/ {
   detail = 1
   next
 }
-/^⚠ \[[0-9]+\/[0-9]+\] (Built|Replayed) LocalCount[. ]/ { next }
+/^⚠ \[[0-9]+\/[0-9]+\] (Built|Replayed) (LocalCount|HadamardCount|Submission)[. ]/ { next }
 { print }
 END {
   if (deprecated + lint + advisory)

@@ -16,6 +16,16 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "f6cd0673a49f02d6e4e9f2c5b05c5e9b1da792b1"
 
+# Vendored copy of Blackthorn's Lean files (Apache-2.0), patched for this Mathlib pin; see
+# vendor/VENDOR.md. Both packages are required directly so that their manifest entries are fixed here.
+[[require]]
+name = "hadamard-count-formal"
+path = "vendor/hadamard-counting"
+
+[[require]]
+name = "annals_reverse_minkowski"
+path = "vendor/annals_reverse_minkowski"
+
 [[lean_lib]]
 name = "LocalCount"
 
@@ -23,3 +33,8 @@ name = "LocalCount"
 [[lean_lib]]
 name = "IntegrationA"
 roots = ["LocalCount.Integration.CheckpointA"]
+
+# v1.1 port check: the vendored closure, built as its own target (not part of LocalCount).
+[[lean_lib]]
+name = "VendorCheck"
+roots = ["LocalCount.Integration.VendorCheck"]
