@@ -1,5 +1,6 @@
-# Private working material (audits, frozen third-party texts, research notes) stays out of git.
-audit/
+# Private working material (frozen inputs, third-party texts, plans, notes) stays out of git; the
+# published audit record is audit/.
+audit-work/
 build/
 *.aux
 *.log
