@@ -18,3 +18,8 @@ rev = "f6cd0673a49f02d6e4e9f2c5b05c5e9b1da792b1"
 
 [[lean_lib]]
 name = "LocalCount"
+
+# Track A of the v1.1 formalization: the rational lattice inputs (not imported by `LocalCount`).
+[[lean_lib]]
+name = "IntegrationA"
+roots = ["LocalCount.Integration.CheckpointA"]

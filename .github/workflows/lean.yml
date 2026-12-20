@@ -212,6 +212,14 @@ jobs:
         run: |
           if grep -E 'sorryAx' axioms.txt; then echo "sorryAx in the audit"; exit 1; fi
           echo "audit lines: $(wc -l < axioms.txt); sorryAx count: 0"
+      - name: Track A (rational lattice inputs)
+        if: ${{ always() && !cancelled() }}
+        working-directory: lean
+        timeout-minutes: 15
+        run: |
+          bash scripts/build.sh LocalCount.Integration.CheckpointA
+          lake env lean LocalCount/Integration/CheckpointA.lean | tee axioms-a.txt
+          if grep -E 'sorryAx|ofReduceBool' axioms-a.txt; then echo "non-standard axiom"; exit 1; fi
       - name: Save bounded Lean build diagnostics
         if: ${{ always() && !cancelled() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
