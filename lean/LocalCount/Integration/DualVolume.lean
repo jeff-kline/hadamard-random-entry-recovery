@@ -114,6 +114,7 @@ theorem dual_vol_gram : LocalCount.L4Plus.D2.DualVolIdentity gramHeight := by
       Submodule.span ℚ (Set.range fs) := by
     refine Submodule.span_le.2 ?_
     rintro _ ⟨j, rfl⟩
+    show coprojU T (e j) ∈ Submodule.span ℚ (Set.range fs)
     rw [hf_rep j]
     exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
   have hfs_span : Submodule.span ℚ (Set.range fs) = V ⊓ orth T := by
