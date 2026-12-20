@@ -283,3 +283,6 @@ Validated and applied:
 
 ## 2026-12-20 r7 scope corrected (outside reading)
 - ADMISSION.md and audit/README.md had called r7 a blind examination of the whole paper; its Stage 1 packet (statement.md) assumes Theorem 1.2 and targets adaptive identification, decision trees, comparisons and disclosures. Corrected; r2 described as covering the core mathematics (its ledger lists Lemmas 3.2, 3.3, Prop 3.1, lattice extensions, Thm 4.1, Thm 1.2).
+
+## 2026-12-20 Release-candidate marks
+- Paper: running head "Version 1.0.0" (was "Draft, not for release"); title-page date "December 19, 2026", "Version 1.0.0" (DOI added to the living copy after archiving). README: release-candidate status line as in the previous release; draft banner and all TBDs removed; citation without DOI until archiving. 22 pp, 0 overfull, 0 undefined.

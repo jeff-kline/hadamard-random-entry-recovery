@@ -2,9 +2,7 @@
 
 Jeffery Kline
 
-*Private pre-release draft. Items marked [[TBD]] are settled at release.*
-
-**Status: [[TBD: status line, mirroring the predecessor: "version X admitted DATE", tag link, version DOI, all-versions DOI, archive verified]].** The proofs passed process-separated AI reviews; admission is a release decision, not peer review, and no independent human expert has reviewed the proofs. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md) · [[TBD: Hexagon link, if deposited]]
+**Status.** Release candidate for version 1.0.0, 19 December 2026, not yet admitted. It has no tag, archive or DOI. Process-separated AI reviews checked the proofs; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md)
 
 A Hadamard matrix is determined by a vanishing fraction of its entries. Write $N=n^2/\log n$. For each fixed Hadamard matrix of order $n$, a uniformly random set of $O(N)$ entries determines it among all Hadamard matrices of order $n$ with probability tending to one. This matches the scale of Blackthorn's upper bound $\exp(O(N))$ on their number. By the pigeonhole principle, recovering a positive fraction of the Hadamard matrices of every large order from $o(N)$ random entries would improve that bound.
 
@@ -79,6 +77,6 @@ Jeffery Kline directed the work and used AI in deriving, checking and writing it
 
 ## Citation
 
-Jeffery Kline, *A Hadamard matrix is determined by a vanishing fraction of its entries*, version [[TBD]], [doi:[[TBD]]](https://doi.org/[[TBD]]). All versions: [doi:[[TBD]]](https://doi.org/[[TBD]]). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
+Jeffery Kline, *A Hadamard matrix is determined by a vanishing fraction of its entries*, version 1.0.0. The version DOI will be added here after archiving. See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 The paper and code are available under GPL-3.0-only. The paper itself (`paper/main.tex` and `paper/main.pdf`) is also available under CC BY 4.0. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)
