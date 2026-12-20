@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: parallelepiped now takes the scalar field explicitly
 -- Modified for the Hadamard counting supplement. See PROVENANCE.md for the edits.
 -- Modified for the Hadamard counting supplement. Use the shared Gaussian mass from the challenge statement.
 -- Modified for the Hadamard counting supplement to resolve Lean build warnings.
@@ -305,24 +306,24 @@ theorem covolume_eq_determinant {ℒ : Submodule ℤ E} [DiscreteTopology ℒ] (
     dsimp [β]
     exact covolume_eq_measure_fd (ℒ := ℒ) hℒ b₀
   -- fd β =ᵐ parallelepiped β
-  have hfd_ae : ZSpan.fundamentalDomain β =ᵐ[(volume : Measure E)] (parallelepiped β : Set E) := by
+  have hfd_ae : ZSpan.fundamentalDomain β =ᵐ[(volume : Measure E)] (parallelepiped ℝ β : Set E) := by
     simpa using (ZSpan.fundamentalDomain_ae_parallelepiped (b := β) (μ := (volume : Measure E)))
-  have hB : volume.real (ZSpan.fundamentalDomain β) = volume.real (parallelepiped β : Set E) :=
+  have hB : volume.real (ZSpan.fundamentalDomain β) = volume.real (parallelepiped ℝ β : Set E) :=
     MeasureTheory.measureReal_congr hfd_ae
   -- parallelepiped β = parallelepiped v
   have hreidx : (fun j : Fin n => (β.reindex ρ) j) = v := by
     funext j
     dsimp [v]
     simp
-  have hp_eq : (parallelepiped β : Set E) = (parallelepiped v : Set E) := by
-    rw [show (parallelepiped β : Set E) = parallelepiped (fun j : Fin n => β (ρ.symm j)) by
+  have hp_eq : (parallelepiped ℝ β : Set E) = (parallelepiped ℝ v : Set E) := by
+    rw [show (parallelepiped ℝ β : Set E) = parallelepiped ℝ (fun j : Fin n => β (ρ.symm j)) by
       exact (parallelepiped_comp_equiv β ρ.symm).symm]
   -- volume (parallelepiped v) = ofReal |c.det v|, via addHaar
-  have hvolEN : volume (parallelepiped v : Set E) = ENNReal.ofReal |c.toBasis.det v| := by
+  have hvolEN : volume (parallelepiped ℝ v : Set E) = ENNReal.ofReal |c.toBasis.det v| := by
     have hadd := MeasureTheory.Measure.addHaar_parallelepiped (b := c.toBasis) (v := v)
     rw [OrthonormalBasis.addHaar_eq_volume c] at hadd
     exact hadd
-  have hvolR : volume.real (parallelepiped v : Set E) = |c.toBasis.det v| := by
+  have hvolR : volume.real (parallelepiped ℝ v : Set E) = |c.toBasis.det v| := by
     rw [MeasureTheory.Measure.real, hvolEN]
     exact ENNReal.toReal_ofReal (abs_nonneg _)
   -- c.toMatrix v = Be
@@ -339,8 +340,8 @@ theorem covolume_eq_determinant {ℒ : Submodule ℤ E} [DiscreteTopology ℒ] (
     rw [htmv]
   calc
     ZLattice.covolume ℒ = volume.real (ZSpan.fundamentalDomain β) := hA
-    _ = volume.real (parallelepiped β : Set E) := hB
-    _ = volume.real (parallelepiped v : Set E) := by rw [hp_eq]
+    _ = volume.real (parallelepiped ℝ β : Set E) := hB
+    _ = volume.real (parallelepiped ℝ v : Set E) := by rw [hp_eq]
     _ = |c.toBasis.det v| := hvolR
     _ = |Be.det| := hdetM
     _ = ReverseMinkowski.determinant ℒ := abs_det_reindexed_eq_det hℒ

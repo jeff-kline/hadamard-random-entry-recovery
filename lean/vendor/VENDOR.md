@@ -39,3 +39,5 @@ Compare with `UPSTREAM.sha256` to see which files differ.
 | `annals_reverse_minkowski/Submission/Commons/Analysis/LogClaim/exp_neg_two_log_sq_add_lt_one.lean` | Real.exp_natCast_mul replaces exp_nat_mul (argument order swapped) |
 | `annals_reverse_minkowski/Submission/Commons/Analysis/Asymptotics/integrable_pow_mul_exp_neg_sq.lean` | Real.exp_natCast_mul replaces exp_nat_mul (argument order swapped) |
 | `annals_reverse_minkowski/Submission/Commons/Analysis/IntegerGaussianSum/zsum_exp_neg_mul_sq_le.lean` | Real.exp_natCast_mul replaces exp_nat_mul (argument order swapped) |
+| `annals_reverse_minkowski/Submission/Commons/Analysis/Fourier/gaussian_psf_core.lean` | rewrite toLin' M to M.mulVecLin before applying the Haar-measure change of variables |
+| `annals_reverse_minkowski/Submission/Poisson.lean` | parallelepiped now takes the scalar field explicitly |
