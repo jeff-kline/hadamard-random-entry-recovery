@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status.** Release candidate for version 1.1.0, 20 December 2026, not yet admitted; it has no tag or DOI yet. Version 1.0.0 was admitted on 19 December 2026: tag [`v1.0.0`](https://github.com/jeff-kline/hadamard-random-entry-recovery/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25435808](https://doi.org/10.5281/zenodo.25435808), all versions [10.5281/zenodo.25435807](https://doi.org/10.5281/zenodo.25435807). The proofs passed process-separated AI reviews; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md)
+**Status: version 1.1.0 admitted 2026-12-20.** Tag [`v1.1.0`](https://github.com/jeff-kline/hadamard-random-entry-recovery/releases/tag/v1.1.0), version DOI [10.5281/zenodo.25452098](https://doi.org/10.5281/zenodo.25452098), all versions [10.5281/zenodo.25435807](https://doi.org/10.5281/zenodo.25435807). The archive has been verified. Version 1.0.0 (admitted 2026-12-19): [10.5281/zenodo.25435808](https://doi.org/10.5281/zenodo.25435808). The proofs passed process-separated AI reviews; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md)
 
 **New in version 1.1.** Theorem 1.2 and its main consequences are now formally verified in Lean 4 with no assumed lattice facts: version 1.1 proves the five lattice facts that version 1.0 took as hypotheses. No mathematical statement changed.
 
@@ -84,6 +84,6 @@ Jeffery Kline directed the work and used AI in deriving, checking and writing it
 
 ## Citation
 
-Jeffery Kline, *A Hadamard matrix is determined by a vanishing fraction of its entries*, version 1.1.0. The version DOI will be added here after archiving. Version 1.0.0: [doi:10.5281/zenodo.25435808](https://doi.org/10.5281/zenodo.25435808). All versions: [doi:10.5281/zenodo.25435807](https://doi.org/10.5281/zenodo.25435807). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
+Jeffery Kline, *A Hadamard matrix is determined by a vanishing fraction of its entries*, version 1.1.0, [doi:10.5281/zenodo.25452098](https://doi.org/10.5281/zenodo.25452098). Version 1.0.0: [doi:10.5281/zenodo.25435808](https://doi.org/10.5281/zenodo.25435808). All versions: [doi:10.5281/zenodo.25435807](https://doi.org/10.5281/zenodo.25435807). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 The paper and code are available under GPL-3.0-only, except the Lean files under `lean/vendor/`, which come from Benedek Blackthorn's Lean supplement (including the reverse Minkowski formalization it bundles) and remain under Apache-2.0, with the copyright and attribution notices in the `LICENSE` and `NOTICE` files of its subdirectories. The paper itself (`paper/main.tex` and `paper/main.pdf`) is also available under CC BY 4.0. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)

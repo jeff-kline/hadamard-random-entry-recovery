@@ -9,8 +9,11 @@ authors:
     given-names: Jeffery
 license: GPL-3.0-only
 date-released: 2026-12-20
-doi: "10.5281/zenodo.25435807"
+doi: "10.5281/zenodo.25452098"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25452098"
+    description: "Version 1.1.0"
   - type: doi
     value: "10.5281/zenodo.25435808"
     description: "Version 1.0.0"
