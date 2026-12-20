@@ -1,6 +1,28 @@
 # Release record
 
-**Current verdict: ADMITTED.** Version 1.0.0, 19 December 2026 (Chicago). Jeffery Kline. Admission is a release decision, not peer review or a certificate of correctness. No independent human expert has examined the proofs, and none is planned for this version.
+**Current verdict: CANDIDATE for version 1.1.0** (20 December 2026, Chicago). Version 1.0.0 remains ADMITTED (19 December 2026); its record follows below. Jeffery Kline. Admission is a release decision, not peer review or a certificate of correctness. No independent human expert has examined the proofs, and none is planned for this version.
+
+## Version 1.1.0 (candidate)
+
+Version 1.1 changes the formalization only. Lean now proves the five lattice facts that version 1.0 took as hypotheses, and with them Theorem 1.2 (`LocalCount.local_count`), Theorem 1.1 in all three observation models and Corollaries 1.5, 1.6, 1.7 and 1.10 ([`Unconditional.lean`](lean/LocalCount/Integration/Unconditional.lean)). The three properties of the Gram determinant and the two volume identities are proved directly; the lattice-point bound and the catalogue bound are derived from results of Blackthorn's Lean formalization, a copy of the part used being included under `lean/vendor/` (363 Lean files from commit 6b090d5 of the upstream repository, Apache-2.0, 19 of them adapted to this project's Mathlib; see [`lean/vendor/VENDOR.md`](lean/vendor/VENDOR.md)). The toolchain is unchanged (Lean v4.37.0-rc2, Mathlib f6cd0673). No mathematical statement changed and no `.lean` file of version 1.0 changed. The paper's abstract sentence on formal verification, its *Earlier work* and *Formal verification* passages, the README and VERIFICATION.md were revised to match; the author approved the revised abstract on 20 December 2026 and asked for the README status table in its present form.
+
+| Gate | Result | Evidence |
+| --- | --- | --- |
+| P1 · Prior work and attribution | Carried over from 1.0.0 (PARTIAL, accepted by the author) | Version 1.1 adds no mathematical claim. Its only new attribution is the included copy of Blackthorn's Lean files and the reverse Minkowski formalization bundled with them, credited in the README, the paper and `lean/vendor/VENDOR.md`, with their licence and notice files kept. |
+| A1 · Claims and verification | PASS | See below. |
+| R1 · Reproduction and archive | PENDING | Lean CI: run 50592991836 at commit a30b152 (manual dispatch without cached modules, 16 minutes) and run 50600278568 at commit 66bbb5b, the first on `main` after the merge (no cache found), both green; every checked declaration depends only on `propext`, `Classical.choice` and `Quot.sound`, and the axiom report of Theorem 1.2 and its seven formalized consequences equals [`evidence/lean-axioms-v1.1.txt`](evidence/lean-axioms-v1.1.txt). Tag, GitHub release, Zenodo archive and their verification are pending. [Verification](VERIFICATION.md) |
+
+**A1 (version 1.1).** All reviews were made by AI models in separate processes; they are published in [`audit/lean/`](audit/lean/).
+- **Statement fidelity of the first three lattice facts** ([review](audit/lean/fidelity-v1.1-trackA.md)): FAITHFUL-WITH-NOTES, no must-fix item; the Lean height is the Gram determinant of an integer basis of $V\cap\mathbb Z^m$, independent of the basis, and the volume identities say what the paper says.
+- **Integration audit** of the complete formalization at commit 899ce81 ([report](audit/lean/integration-v1.1.md)): SOUND-WITH-NOTES. No version 1.0 statement changed; each unconditional result applies the unchanged conditional theorem; no axiom, `sorry` or kernel bypass in the project or the vendored files; the vendored files match upstream except the 19 adapted ones, whose changes are imports, proof steps and renamed constants. Its three must-fix items concerned documentation (the commit to cite, reproduction instructions, wording of the paper and README) and were addressed.
+- **Cold check of every sentence added or changed for version 1.1** ([report](audit/lean/late-statements-v1.1.md)): 45 changed sentences and the uncommitted release edits; no false claim about what Lean proves; 4 must-fix items (licence attribution, partial copy, a summary sentence, "main consequences"), all applied, with dispositions recorded in the report.
+- **CI checks.** The workflow requires, for each named declaration, exactly the axioms `propext`, `Classical.choice` and `Quot.sound`, and compares the report with the evidence file.
+
+**Obstacle and reach.** Unchanged from version 1.0.0.
+
+## Version 1.0.0 (admitted 19 December 2026)
+
+**Verdict: ADMITTED.** Version 1.0.0, 19 December 2026 (Chicago). Jeffery Kline. Admission is a release decision, not peer review or a certificate of correctness. No independent human expert has examined the proofs, and none is planned for this version.
 
 Dates are in Chicago time; file names and the writing log use UTC. This is the record for version 1.0.0 of *A Hadamard matrix is determined by a vanishing fraction of its entries*. The author changed the title on 18 December 2026 to match the abstract. The author approved the abstract, which is also the README introduction, and froze it on 19 December 2026; one word ("main") was added the same day to correct an overstatement found by a later check. The author approved the README section *What is new* on 19 December 2026. Jeffery Kline's [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) governs the release decision. The full record of changes is the [writing log](audit/reports/writing-log.md).
 

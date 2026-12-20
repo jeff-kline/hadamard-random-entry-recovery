@@ -295,3 +295,11 @@ Validated and applied:
 
 ## 2026-12-19 (Chicago) Site entry
 - Site entry live (jeff-kline.github.io 344bf45; blurb in the author's wording, decision-tree sentence scoped to Bshouty's deterministic query bound; links to Blackthorn's preprint and Bshouty Thm 8).
+
+## 2026-12-20 (Chicago) Version 1.1 formalization
+- Lean proves the five lattice facts (facts 1-3 directly; facts 4-5 from an included, adapted copy of part of Blackthorn's Lean supplement, 363 Lean files, 19 adapted). `LocalCount.local_count` proves Theorem 1.2; `Unconditional.lean` proves Theorem 1.1 (three models) and Corollaries 1.5, 1.6, 1.7, 1.10. Ledger: lean/rounds/v1.1-integration.md. Uncached run 50592991836 (a30b152) and main run 50600278568 (66bbb5b) green; axiom report equals evidence/lean-axioms-v1.1.txt.
+- Reviews: Track A statement fidelity (FAITHFUL-WITH-NOTES); integration audit at 899ce81 (SOUND-WITH-NOTES; documentation must-fix items addressed); cold check of the v1.1 sentences (4 must-fix, applied). Published in audit/lean/.
+
+## 2026-12-20 (Chicago) Version 1.1 wording
+- Author approved the v1.1 wording of the paper, README and VERIFICATION, and the licence note for lean/vendor/. Abstract's verification sentence revised twice with the author's approval, finally: "The local counting theorem, the adaptive identification theorem and their main consequences are formally verified in Lean 4, incorporating lattice results from Blackthorn's formalization." Paper header: version 1.1.0, 20 December 2026 (DOI line to be restored after archiving).
+- README status table split into paper and Lean columns at the author's request; "Not formalized" bullet added (last sentence of Proposition 1.4, Remark 1.8, comments in Remarks 2.8, 4.2, 7.3). Comma splice in Earlier work fixed (external review). "New in version 1.1" note added below the status line (author-approved; "main consequences", "no assumed lattice facts" after the cold check).
