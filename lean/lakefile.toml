@@ -38,3 +38,9 @@ roots = ["LocalCount.Integration.CheckpointA"]
 [[lean_lib]]
 name = "VendorCheck"
 roots = ["LocalCount.Integration.VendorCheck"]
+
+# Track B of the v1.1 formalization: the ball and catalogue estimates and the unconditional Theorem 1.2
+# (not imported by `LocalCount`).
+[[lean_lib]]
+name = "IntegrationB"
+roots = ["LocalCount.Integration.CheckpointB"]

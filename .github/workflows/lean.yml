@@ -255,6 +255,15 @@ jobs:
             lean/vendor/hadamard-counting/.lake/build
             lean/vendor/annals_reverse_minkowski/.lake/build
           key: lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-vendor
+      - name: Track B (ball and catalogue estimates)
+        if: ${{ always() && !cancelled() }}
+        working-directory: lean
+        timeout-minutes: 15
+        run: |
+          bash scripts/build.sh LocalCount.Integration.CheckpointB
+          lake env lean LocalCount/Integration/CheckpointB.lean | tee axioms-b.txt
+          bash scripts/check-axioms.sh axioms-b.txt LocalCount.Integration.ball_estimate \
+            LocalCount.Integration.catalogue_estimate LocalCount.local_count
       - name: Save bounded Lean build diagnostics
         if: ${{ always() && !cancelled() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
