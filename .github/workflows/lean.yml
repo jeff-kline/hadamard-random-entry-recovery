@@ -189,11 +189,13 @@ jobs:
           if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b|native_decide|^axiom ' LocalCount.lean LocalCount; then
             echo "placeholders found"; if [ $strict = 1 ]; then exit 1; fi
           fi
+          # Lean wraps a long axiom list over several lines; join each entry onto one line first.
+          awk '{ buf = (buf == "") ? $0 : buf " " $0; if (buf ~ /depends on axioms: \[/ && buf !~ /\]/) next; print buf; buf = "" }' axioms.txt > axioms-joined.txt
           if awk '/does not depend on any axioms/ {next}
                   /depends on axioms: \[/ { s=$0; sub(/.*depends on axioms: \[/, "", s); sub(/\].*/, "", s);
                     n=split(s, a, /, */); for (i=1;i<=n;i++) if (a[i]!="propext" && a[i]!="Classical.choice" && a[i]!="Quot.sound") bad=1; next }
                   NF {bad=1}
-                  END {exit bad?0:1}' axioms.txt; then
+                  END {exit bad?0:1}' axioms-joined.txt; then
             echo "non-standard axiom output (sorryAx expected while ALLOW_SORRY is present)"; if [ $strict = 1 ]; then exit 1; fi
           fi
           if [ $strict = 1 ]; then echo "No placeholders found; every audited declaration uses only the standard axioms."; else echo "ALLOW_SORRY present: development run, not a release check."; fi
