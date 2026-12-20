@@ -252,8 +252,7 @@ theorem IsLatBasis.gd_eq {ι ι' : Type*} [Fintype ι] [DecidableEq ι] [Fintype
 
 /-! ### Existence -/
 
-theorem basis_map_family {M0 M1 : Type*} [AddCommGroup M0] [Module ℤ M0] [AddCommGroup M1]
-    [Module ℤ M1] {N : Submodule ℤ M0} {ι : Type*} [Fintype ι] (B : Module.Basis ι ℤ N)
+theorem basis_map_family {M0 M1 : Type*} [AddCommGroup M0] [AddCommGroup M1] {N : Submodule ℤ M0} {ι : Type*} [Fintype ι] (B : Module.Basis ι ℤ N)
     (φ : M0 →ₗ[ℤ] M1) (hφ : Function.Injective φ) :
     LinearIndependent ℤ (fun i => φ (B i : M0)) ∧
       Submodule.span ℤ (Set.range fun i => φ (B i : M0)) = N.map φ := by
@@ -270,8 +269,9 @@ theorem basis_map_family {M0 M1 : Type*} [AddCommGroup M0] [Module ℤ M0] [AddC
     · rintro y ⟨x, hx, rfl⟩
       have h := B.sum_repr ⟨x, hx⟩
       have h2 : x = ∑ i, (B.repr ⟨x, hx⟩ i) • (B i : M0) := by
-        have := congrArg (fun z : N => (z : M0)) h
-        simpa [Submodule.coe_sum] using this.symm
+        have h5 := congrArg (fun z : N => (z : M0)) h
+        simp only [Submodule.coe_sum, Submodule.coe_smul] at h5
+        exact h5.symm
       rw [h2, map_sum]
       refine Submodule.sum_mem _ fun i _ => ?_
       rw [map_smul]
@@ -439,8 +439,9 @@ theorem exists_extend {T V : Sub m} (hTV : T ≤ V) {r : ℕ} {t : Fin r → Vec
       have hyT : x - ∑ j, g j • e j ∈ T := by
         rw [← coprojU_eq_zero_iff]
         have : coprojU T (∑ j, g j • e j) = ∑ j, g j • coprojU T (e j) := by
-          have := map_sum (coprojZ T) (fun j => g j • e j) Finset.univ
-          simpa [map_smul, coprojZ_apply] using this
+          show coprojZ T (∑ j, g j • e j) = ∑ j, g j • coprojU T (e j)
+          rw [map_sum]
+          exact Finset.sum_congr rfl fun j _ => map_zsmul (coprojZ T) (g j) (e j)
         rw [map_sub, this, hg, sub_self]
       have hyZ : x - ∑ j, g j • e j ∈ LamZ T := mem_LamZ.2 ⟨hyT, (mem_LamZ.1 hy).2⟩
       rw [← ht.2] at hyZ
