@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: import Mathlib.Analysis.Convex.Gauge (no longer transitive)
 -- Modified for the Hadamard counting supplement to use direct proof imports.
 -- Modified for the Hadamard counting supplement to resolve Lean build warnings.
 -- Redundant public imports removed for the Hadamard counting supplement.
@@ -12,6 +13,7 @@ public import Submission.Commons.Analysis.Convex.convexOn_logLaplace
 public import Mathlib.MeasureTheory.Measure.Tilted
 public import Mathlib.Analysis.Convex.Integral
 public import Mathlib.Analysis.Convex.Continuous
+import Mathlib.Analysis.Convex.Gauge
 
 @[expose] public section
 

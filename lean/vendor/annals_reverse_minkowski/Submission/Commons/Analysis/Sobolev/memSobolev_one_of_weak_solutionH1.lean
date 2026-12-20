@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: SchwartzMap.memLp now takes the hypothesis p ≠ 0
 -- Modified for the Hadamard counting supplement to resolve Lean build warnings.
 /- Modified for the Hadamard counting supplement. Public imports through
    removed empty modules were expanded here. See the package's PROVENANCE.md. -/
@@ -197,7 +198,7 @@ theorem memSobolev_one_of_weak_solutionH1 {E : Type*} [NormedAddCommGroup E]
       have hAi : Integrable (fun x : E => ((ψ x : ℝ) : ℂ)
           * (((Laplacian.laplacian a) x : ℝ) : ℂ)) (volume : Measure E) := by
         have h2 := MemLp.integrable_mul hψ
-          (SchwartzMap.memLp (cplxMap (Laplacian.laplacian a)) 2 volume)
+          (SchwartzMap.memLp (cplxMap (Laplacian.laplacian a)) 2 two_ne_zero volume)
         refine h2.congr ?_
         filter_upwards with x
         simp [cplxMap_apply]
@@ -324,7 +325,7 @@ theorem memSobolev_one_of_weak_solutionH1 {E : Type*} [NormedAddCommGroup E]
               rw [cplxMap_apply, SchwartzMap.lineDerivOp_apply,
                 (a.differentiableAt).lineDeriv_eq_fderiv]
             rw [heq]
-            exact SchwartzMap.memLp _ 2 volume
+            exact SchwartzMap.memLp _ 2 two_ne_zero volume
           exact MemLp.integrable_mul hmi (hFmem i)
         rw [Finset.sum_congr rfl (fun i _ => hstep i), Finset.sum_neg_distrib]
         congr 1

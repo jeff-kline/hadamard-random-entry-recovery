@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: StrongDual.smulRightL replaces ContinuousLinearMap.smulRightL (explicit arguments changed)
 /- Modified for the Hadamard counting supplement. This file omits declarations
    outside the proof and verification closure. See the package's PROVENANCE.md.
    Public imports through removed empty modules were expanded here. -/
@@ -136,10 +137,10 @@ lemma frob_rankOne (e : OrthonormalBasis ι ℝ V) (A : V →L[ℝ] V) (u : V) :
 lemma continuous_rankOne [CompleteSpace V] :
     Continuous fun u : V => (rankOne u : V →L[ℝ] V) := by
   have h1 : Continuous fun u : V =>
-      (ContinuousLinearMap.smulRightL ℝ V V (InnerProductSpace.toDual ℝ V u)) :=
-    (ContinuousLinearMap.smulRightL ℝ V V).continuous.comp (InnerProductSpace.toDual ℝ V).continuous
+      (StrongDual.smulRightL ℝ V V (InnerProductSpace.toDual ℝ V u)) :=
+    (StrongDual.smulRightL ℝ V V).continuous.comp (InnerProductSpace.toDual ℝ V).continuous
   have h2 : Continuous fun u : V =>
-      ContinuousLinearMap.smulRightL ℝ V V (InnerProductSpace.toDual ℝ V u) u :=
+      StrongDual.smulRightL ℝ V V (InnerProductSpace.toDual ℝ V u) u :=
     h1.clm_apply continuous_id
   simpa [rankOne, ContinuousLinearMap.smulRightL_apply_apply] using h2
 

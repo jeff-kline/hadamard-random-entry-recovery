@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: StrongDual.smulRightL replaces ContinuousLinearMap.smulRightL (explicit arguments changed)
 -- Modified for the Hadamard counting supplement. See PROVENANCE.md for the edits.
 -- Modified for the Hadamard counting supplement to resolve Lean build warnings.
 /- Modified for the Hadamard counting supplement. Public imports through
@@ -86,7 +87,7 @@ lemma mollS_eq_conv (ρ u : E → ℝ) :
 
 lemma mollV_eq_conv (ρ : E → ℝ) (u : E → E) :
     mollV ρ u = MeasureTheory.convolution ρ u
-        ((ContinuousLinearMap.smulRightL ℝ ℝ E (1 : ℝ →L[ℝ] ℝ)).flip) volume := by
+        ((StrongDual.smulRightL ℝ ℝ E (1 : ℝ →L[ℝ] ℝ)).flip) volume := by
   funext x
   rw [mollV, MeasureTheory.convolution_def]
   simp only [ContinuousLinearMap.flip_apply, ContinuousLinearMap.smulRightL_apply_apply,
@@ -103,7 +104,7 @@ lemma mollV_smooth (ρ : E → ℝ) (u : E → E) (hρ : ContDiff ℝ (⊤ : ℕ
     ContDiff ℝ (⊤ : ℕ∞) (mollV ρ u) := by
   rw [mollV_eq_conv]
   exact hcρ.contDiff_convolution_left
-    ((ContinuousLinearMap.smulRightL ℝ ℝ E (1 : ℝ →L[ℝ] ℝ)).flip) hρ hu
+    ((StrongDual.smulRightL ℝ ℝ E (1 : ℝ →L[ℝ] ℝ)).flip) hρ hu
 
 lemma mollS_eq_rho (ρ u : E → ℝ) :
     mollS ρ u = fun y => ∫ t, u t * ρ (y - t) ∂(volume : Measure E) := by

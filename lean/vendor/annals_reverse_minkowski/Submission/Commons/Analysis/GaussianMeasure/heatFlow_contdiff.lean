@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: StrongDual.smulRightL replaces ContinuousLinearMap.smulRightL (explicit arguments changed)
 -- Modified for the Hadamard counting supplement to resolve Lean build warnings.
 /- Modified for the Hadamard counting supplement. This file omits declarations
    outside the proof and verification closure. See the package's PROVENANCE.md. -/
@@ -193,8 +194,8 @@ lemma hasFDerivAt_K (u x y : ℝ) :
     (f₂ := fun (u' : ℝ) (x' : ℝ) => (1 : ℝ →L[ℝ] ℝ).smulRight (K_x u' x' y))
     (by filter_upwards with v; exact (hasDerivAt_K_u v.1 v.2 y).hasFDerivAt)
     (by filter_upwards with v; exact (hasDerivAt_K_x v.1 v.2 y).hasFDerivAt)
-    (((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_K_u y)).continuousAt)
-    (((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_K_x y)).continuousAt)
+    (((StrongDual.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_K_u y)).continuousAt)
+    (((StrongDual.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_K_x y)).continuousAt)
   have key : ((1 : ℝ →L[ℝ] ℝ).smulRight (K_u u x y)).coprod ((1 : ℝ →L[ℝ] ℝ).smulRight (K_x u x y)) = D1 u x y := by
     apply ContinuousLinearMap.ext
     intro v
@@ -238,8 +239,8 @@ lemma hasFDerivAt_D1 (u x y : ℝ) :
     (f₂ := fun (u' : ℝ) (x' : ℝ) => (1 : ℝ →L[ℝ] ℝ).smulRight (M2 u' x' y))
     (by filter_upwards with v; exact (hasDerivAt_D1_u v.1 v.2 y).hasFDerivAt)
     (by filter_upwards with v; exact (hasDerivAt_D1_x v.1 v.2 y).hasFDerivAt)
-    (((ContinuousLinearMap.smulRightL ℝ ℝ (ℝ × ℝ →L[ℝ] ℝ) (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_M1 y)).continuousAt)
-    (((ContinuousLinearMap.smulRightL ℝ ℝ (ℝ × ℝ →L[ℝ] ℝ) (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_M2 y)).continuousAt)
+    (((StrongDual.smulRightL ℝ ℝ (ℝ × ℝ →L[ℝ] ℝ) (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_M1 y)).continuousAt)
+    (((StrongDual.smulRightL ℝ ℝ (ℝ × ℝ →L[ℝ] ℝ) (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_M2 y)).continuousAt)
   exact h.hasFDerivAt
 
 /-! ### integrability and continuity in `y` -/
@@ -277,8 +278,8 @@ lemma continuous_D1_y (u x : ℝ) : Continuous (fun y => D1 u x y) := by
 lemma continuous_D2_y (u x : ℝ) : Continuous (fun y => D2 u x y) := by
   simp only [D2]
   refine Continuous.continuousLinearMapCoprod ?_ ?_
-  · exact (ContinuousLinearMap.smulRightL ℝ ℝ (ℝ × ℝ →L[ℝ] ℝ) (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_M1_y u x)
-  · exact (ContinuousLinearMap.smulRightL ℝ ℝ (ℝ × ℝ →L[ℝ] ℝ) (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_M2_y u x)
+  · exact (StrongDual.smulRightL ℝ ℝ (ℝ × ℝ →L[ℝ] ℝ) (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_M1_y u x)
+  · exact (StrongDual.smulRightL ℝ ℝ (ℝ × ℝ →L[ℝ] ℝ) (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_M2_y u x)
 
 /-! ### norm bounds on the derivative maps -/
 
@@ -372,8 +373,8 @@ lemma norm_D2_le (u x y : ℝ) :
 lemma continuous_D2 (y : ℝ) : Continuous (fun p : ℝ × ℝ => D2 p.1 p.2 y) := by
   simp only [D2]
   exact Continuous.continuousLinearMapCoprod
-    ((ContinuousLinearMap.smulRightL ℝ ℝ (ℝ × ℝ →L[ℝ] ℝ) (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_M1 y))
-    ((ContinuousLinearMap.smulRightL ℝ ℝ (ℝ × ℝ →L[ℝ] ℝ) (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_M2 y))
+    ((StrongDual.smulRightL ℝ ℝ (ℝ × ℝ →L[ℝ] ℝ) (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_M1 y))
+    ((StrongDual.smulRightL ℝ ℝ (ℝ × ℝ →L[ℝ] ℝ) (1 : ℝ →L[ℝ] ℝ)).continuous.comp (continuous_M2 y))
 
 /-! ### differentiation under the integral sign -/
 

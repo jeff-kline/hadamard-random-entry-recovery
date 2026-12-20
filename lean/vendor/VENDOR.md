@@ -41,3 +41,9 @@ Compare with `UPSTREAM.sha256` to see which files differ.
 | `annals_reverse_minkowski/Submission/Commons/Analysis/IntegerGaussianSum/zsum_exp_neg_mul_sq_le.lean` | Real.exp_natCast_mul replaces exp_nat_mul (argument order swapped) |
 | `annals_reverse_minkowski/Submission/Commons/Analysis/Fourier/gaussian_psf_core.lean` | rewrite toLin' M to M.mulVecLin before applying the Haar-measure change of variables |
 | `annals_reverse_minkowski/Submission/Poisson.lean` | parallelepiped now takes the scalar field explicitly |
+| `annals_reverse_minkowski/Submission/Commons/Analysis/GaussianMeasure/heatFlow_contdiff.lean` | StrongDual.smulRightL replaces ContinuousLinearMap.smulRightL (explicit arguments changed) |
+| `annals_reverse_minkowski/Submission/Commons/Analysis/GaussianMeasure/weighted_energy_identity_moll_measurable.lean` | StrongDual.smulRightL replaces ContinuousLinearMap.smulRightL (explicit arguments changed) |
+| `annals_reverse_minkowski/Submission/Commons/Geometry/Convex/John/john_ellipsoid.lean` | StrongDual.smulRightL replaces ContinuousLinearMap.smulRightL (explicit arguments changed) |
+| `annals_reverse_minkowski/Submission/Commons/Analysis/Sobolev/memSobolev_one_of_weak_solutionH1.lean` | SchwartzMap.memLp now takes the hypothesis p ≠ 0 |
+| `annals_reverse_minkowski/Submission/Commons/Analysis/GaussianMeasure/mehler_gauge_le.lean` | import Mathlib.Analysis.Convex.Gauge (no longer transitive) |
+| `annals_reverse_minkowski/Submission/Commons/GeometryOfNumbers/EllNorm/continuousOn_integral_gauge_sq_gaussian.lean` | import Mathlib.Analysis.Convex.Gauge (no longer transitive) |

@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: import Mathlib.Analysis.Convex.Gauge (no longer transitive)
 -- Redundant public imports removed for the Hadamard counting supplement.
 -- Modified for the Hadamard counting supplement. The continuity theorem omits compactness of
 -- `K` and uses convexity and zero in the interior.
@@ -7,6 +8,7 @@ module
 -- Modified for Lean 4.36.0 and its Mathlib release by Benedek Blackthorn.
 
 public import Submission.Commons.GeometryOfNumbers.minkowski_polar_lower
+import Mathlib.Analysis.Convex.Gauge
 
 @[expose] public section
 
