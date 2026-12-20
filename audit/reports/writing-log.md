@@ -289,3 +289,6 @@ Validated and applied:
 
 ## 2026-12-19 (Chicago) P1 accepted; uncached run; manifest
 - Author accepted P1 as PARTIAL. Uncached Lean run 50567591990 on main 96b956a: success, ~6 min build; axiom report identical to evidence/lean-axioms.txt line for line; recorded in VERIFICATION.md. MANIFEST.sha256 generated over all tracked files (git ls-files) except itself.
+
+## 2026-12-19 (Chicago) Admitted v1.0.0
+- Repo made public (author). Tag v1.0.0 -> 572cb74; GitHub release published 02:11 UTC 20 Dec. Zenodo record 25435808 (version DOI 10.5281/zenodo.25435808; concept 10.5281/zenodo.25435807); DataCite metadata checked; Zenodo API (via fetch agent) reports file jeff-kline/hadamard-random-entry-recovery-v1.0.0.zip, 1188814 bytes, md5 349fb8d5c7f95d99bdcb474670b153b9 = GitHub zipball (downloaded twice, identical). Direct Zenodo download blocked (403, network flagged). Zipball: manifest 236/236 OK, PDF rebuild byte-identical. README status, CITATION (date-released, DOIs), CORRECTIONS versions, paper title-page DOI (living copy), ADMISSION ADMITTED, manifest regenerated.

@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status.** Release candidate for version 1.0.0, 19 December 2026, not yet admitted. It has no tag, archive or DOI. Process-separated AI reviews checked the proofs; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md)
+**Status: version 1.0.0 admitted 2026-12-19.** Tag [`v1.0.0`](https://github.com/jeff-kline/hadamard-random-entry-recovery/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25435808](https://doi.org/10.5281/zenodo.25435808), all versions [10.5281/zenodo.25435807](https://doi.org/10.5281/zenodo.25435807). The archive has been verified. The proofs passed process-separated AI reviews; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md)
 
 A Hadamard matrix is determined by a vanishing fraction of its entries. Write $N=n^2/\log n$. For each fixed Hadamard matrix of order $n$, a uniformly random set of $O(N)$ entries determines it among all Hadamard matrices of order $n$ with probability tending to one. This matches the scale of Blackthorn's upper bound $\exp(O(N))$ on their number. By the pigeonhole principle, recovering a positive fraction of the Hadamard matrices of every large order from $o(N)$ random entries would improve that bound.
 
@@ -77,6 +77,6 @@ Jeffery Kline directed the work and used AI in deriving, checking and writing it
 
 ## Citation
 
-Jeffery Kline, *A Hadamard matrix is determined by a vanishing fraction of its entries*, version 1.0.0. The version DOI will be added here after archiving. See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
+Jeffery Kline, *A Hadamard matrix is determined by a vanishing fraction of its entries*, version 1.0.0, [doi:10.5281/zenodo.25435808](https://doi.org/10.5281/zenodo.25435808). All versions: [doi:10.5281/zenodo.25435807](https://doi.org/10.5281/zenodo.25435807). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 The paper and code are available under GPL-3.0-only. The paper itself (`paper/main.tex` and `paper/main.pdf`) is also available under CC BY 4.0. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)
