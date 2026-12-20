@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: qualified AddCircle.fourier and AddCircle.fourier_coe_apply
 -- Modified from the upstream source for Lean 4.36 module compatibility.
 
 module
@@ -17,18 +18,18 @@ namespace Commons.Analysis.Fourier
 theorem mFourierLift_eq_exp (n : ℕ) (m : Fin n → ℤ) (x : Fin n → ℝ) :
     (UnitAddTorus.mFourier (-m) (fun i : Fin n => (x i : UnitAddCircle))) =
       cexp (-(2 * π * I : ℂ) * (∑ i : Fin n, x i * (m i : ℝ) : ℂ)) := by
-  change (∏ i : Fin n, fourier ((-m) i) ((x i : UnitAddCircle))) =
+  change (∏ i : Fin n, AddCircle.fourier ((-m) i) ((x i : UnitAddCircle))) =
       cexp (-(2 * π * I : ℂ) * (∑ i : Fin n, x i * (m i : ℝ) : ℂ))
   simp only [Pi.neg_apply]
-  have hf : ∀ i : Fin n, fourier (-(m i)) ((x i : UnitAddCircle)) =
+  have hf : ∀ i : Fin n, AddCircle.fourier (-(m i)) ((x i : UnitAddCircle)) =
       cexp (-(2 * π * I : ℂ) * (x i : ℂ) * (m i : ℂ)) := by
     intro i
-    rw [fourier_coe_apply (T := 1)]
+    rw [AddCircle.fourier_coe_apply (T := 1)]
     congr 1
     norm_num
     ring_nf
   calc
-    (∏ i : Fin n, fourier (-(m i)) ((x i : UnitAddCircle)))
+    (∏ i : Fin n, AddCircle.fourier (-(m i)) ((x i : UnitAddCircle)))
         = ∏ i : Fin n, cexp (-(2 * π * I : ℂ) * (x i : ℂ) * (m i : ℂ)) := by
             apply Finset.prod_congr rfl
             intro i hi

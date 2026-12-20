@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: added eq_comm to a simp set after simp-normal-form change
 -- Modified for the Hadamard counting supplement to use notation for Euclidean space.
 -- Modified from the upstream source for Lean 4.36 module compatibility.
 
@@ -129,7 +130,7 @@ lemma det_lt_L₂_le_L₁_of_abs_det_one {N r : ℕ} {L₁ L₂ : Submodule ℤ 
               apply congrArg (fun z : ℤ => z • f i)
               rw [hCA]
               rw [f.repr_self]
-              simp [Matrix.one_apply, Finsupp.single_apply]
+              simp [Matrix.one_apply, Finsupp.single_apply, eq_comm]
         _ = f k := by
               rw [f.sum_repr (f k)]
     calc

@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: Real.exp_natCast_mul replaces exp_nat_mul (argument order swapped)
 -- Modified from the upstream source for Lean 4.36 module compatibility.
 
 module
@@ -29,7 +30,7 @@ private lemma one_add_pow_le_exp_mul_exp_sq (δ : ℝ) (hδ : 0 < δ) (N : ℕ) 
     rw [heq]
     nlinarith [sq_nonneg ((N : ℝ) - 2 * δ * t)]
   calc (1 + t) ^ N ≤ (Real.exp t) ^ N := h1
-    _ = Real.exp ((N : ℝ) * t) := (Real.exp_nat_mul t N).symm
+    _ = Real.exp ((N : ℝ) * t) := (Real.exp_natCast_mul N t).symm
     _ ≤ Real.exp ((N : ℝ) ^ 2 / (4 * δ) + δ * t ^ 2) := Real.exp_le_exp.mpr h3
     _ = Real.exp ((N : ℝ) ^ 2 / (4 * δ)) * Real.exp (δ * t ^ 2) := Real.exp_add _ _
 

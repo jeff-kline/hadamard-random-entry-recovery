@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: Real.exp_natCast_mul replaces exp_nat_mul (argument order swapped)
 -- Modified from the upstream source for Lean 4.36 module compatibility.
 
 module
@@ -40,7 +41,7 @@ private lemma exp_neg_two_mul_le_sub_one {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y ≤ 
   have h2' : (1 + y) ^ 2 ≤ Real.exp (2 * y) := by
     calc
       (1 + y) ^ 2 ≤ (Real.exp y) ^ 2 := h2
-      _ = Real.exp (2 * y) := (Real.exp_nat_mul y 2).symm
+      _ = Real.exp (2 * y) := (Real.exp_natCast_mul 2 y).symm
   have hy2 : y ^ 2 ≤ y / 2 := by
     have hprod : y * (y - 1 / 2) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hy0 (sub_nonpos.mpr hy1)
     nlinarith
@@ -261,7 +262,7 @@ private lemma lt_one_of_two_le (x : ℝ) (hx : 2 ≤ x) :
       have hE : Real.exp (-2 * Real.log x) = 1 / x ^ 2 := by
         have harg : -2 * Real.log x = (((2 : ℕ) : ℝ) * (-Real.log x)) := by ring
         rw [harg]
-        rw [Real.exp_nat_mul (-Real.log x) 2]
+        rw [Real.exp_natCast_mul 2 (-Real.log x)]
         rw [Real.exp_neg, Real.exp_log hx0]
         field_simp [hxne]
       have hA3 : Real.exp (-2 * (Real.log x) ^ 2) < 1 / x ^ 2 := by

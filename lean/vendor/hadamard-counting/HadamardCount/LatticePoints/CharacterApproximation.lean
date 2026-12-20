@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: fourier lemmas now live in namespace AddCircle; qualified names
 /-
 Copyright (c) 2026 Benedek Blackthorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -160,32 +161,32 @@ local instance : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
 private abbrev circleHaar : Measure UnitCircle := AddCircle.haarAddCircle
 
 private def circleArgument (r : ℝ) : C(UnitCircle, ℂ) :=
-  (r : ℂ) • fourier 1
+  (r : ℂ) • AddCircle.fourier 1
 
 private def hermiteCircleSum (v x r : ℝ) : C(UnitCircle, ℂ) :=
   ⟨fun t => hermiteExp v x (circleArgument r t), by unfold hermiteExp; fun_prop⟩
 
 private theorem norm_circleArgument (r : ℝ) (hr : 0 ≤ r) (t : UnitCircle) :
     ‖circleArgument r t‖ = r := by
-  change ‖(r : ℂ) * fourier 1 t‖ = r
+  change ‖(r : ℂ) * AddCircle.fourier 1 t‖ = r
   rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hr]
-  rw [fourier_apply, Circle.norm_coe, mul_one]
+  rw [AddCircle.fourier_apply, Circle.norm_coe, mul_one]
 
 private theorem fourier_nat_pow (t : UnitCircle) (j : ℕ) :
-    (fourier 1 t) ^ j = fourier (j : ℤ) t := by
+    (AddCircle.fourier 1 t) ^ j = AddCircle.fourier (j : ℤ) t := by
   induction j with
   | zero => simp
-  | succ j ih => rw [pow_succ, ih, Nat.cast_succ, fourier_add]
+  | succ j ih => rw [pow_succ, ih, Nat.cast_succ, AddCircle.fourier_add]
 
 /-- On the circle of radius `r`, the power series of `exp(ixz + vz²/2)` is the Fourier
 series of `hermiteCircleSum v x r`, and it converges to that function uniformly. -/
 private theorem hasSum_hermiteCircleSum (v x r : ℝ) :
     HasSum (fun j : ℕ => ((hermiteCoefficient v j).eval (x : ℂ) * (r : ℂ) ^ j) •
-        (fourier (j : ℤ) : C(UnitCircle, ℂ))) (hermiteCircleSum v x r) := by
+        (AddCircle.fourier (j : ℤ) : C(UnitCircle, ℂ))) (hermiteCircleSum v x r) := by
   let d (j : ℕ) := (hermiteCoefficient v j).eval (x : ℂ) * (r : ℂ) ^ j
-  let u (j : ℕ) := d j • (fourier (j : ℤ) : C(UnitCircle, ℂ))
+  let u (j : ℕ) := d j • (AddCircle.fourier (j : ℤ) : C(UnitCircle, ℂ))
   have hnorm : Summable (fun j => ‖u j‖) := by
-    simpa only [u, norm_smul, fourier_norm, mul_one] using (hasSum_hermiteExp v x (r : ℂ)).2
+    simpa only [u, norm_smul, AddCircle.fourier_norm, mul_one] using (hasSum_hermiteExp v x (r : ℂ)).2
   have hu := hnorm.of_norm.hasSum
   have hsum : ∑' j, u j = hermiteCircleSum v x r := by
     apply ContinuousMap.ext
@@ -194,8 +195,8 @@ private theorem hasSum_hermiteCircleSum (v x r : ℝ) :
     have he : ∀ j, (ContinuousMap.evalCLM ℂ t) (u j) =
         (hermiteCoefficient v j).eval (x : ℂ) * (circleArgument r t) ^ j := by
       intro j
-      change d j * fourier (j : ℤ) t =
-        (hermiteCoefficient v j).eval (x : ℂ) * ((r : ℂ) * fourier 1 t) ^ j
+      change d j * AddCircle.fourier (j : ℤ) t =
+        (hermiteCoefficient v j).eval (x : ℂ) * ((r : ℂ) * AddCircle.fourier 1 t) ^ j
       rw [mul_pow, fourier_nat_pow, ← mul_assoc]
     simp_rw [he] at h
     exact h.unique (hasSum_hermiteExp v x (circleArgument r t)).1
@@ -210,14 +211,14 @@ private theorem hermiteCoefficient_square_sum (v x r : ℝ) (hr : 0 ≤ r) (m : 
     (∑ j ∈ Finset.range m, r ^ (2 * j) * ‖(hermiteCoefficient v j).eval (x : ℂ)‖ ^ 2) ≤
       ∫ t : UnitCircle, ‖hermiteCircleSum v x r t‖ ^ 2 ∂circleHaar := by
   let d (j : ℕ) := (hermiteCoefficient v j).eval (x : ℂ) * (r : ℂ) ^ j
-  let u (j : ℕ) := @fourierLp 1 _ 2 _ (j : ℤ)
+  let u (j : ℕ) := @AddCircle.fourierLp 1 _ 2 _ (j : ℤ)
   let f := circleLp (hermiteCircleSum v x r)
   have horth : Orthonormal ℂ u :=
-    (@orthonormal_fourier 1 _).comp (fun j : ℕ => (j : ℤ)) (by
+    (@AddCircle.orthonormal_fourier 1 _).comp (fun j : ℕ => (j : ℤ)) (by
       intro i j hij
       exact Int.ofNat.inj hij)
   have hsum : HasSum (fun j : ℕ => d j • u j) f := by
-    simpa only [map_smul, f, circleLp, u, d, fourierLp, circleHaar] using
+    simpa only [map_smul, f, circleLp, u, d, AddCircle.fourierLp, circleHaar] using
       (ContinuousMap.toLp (E := ℂ) 2 circleHaar ℂ).hasSum (hasSum_hermiteCircleSum v x r)
   have hc (j : ℕ) : ⟪u j, f⟫_ℂ = d j := by
     have h := (innerSL ℂ (u j)).hasSum hsum

@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: parallelepiped now takes the scalar field explicitly
 /-
 Copyright (c) 2026 Benedek Blackthorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -63,7 +64,7 @@ theorem LogConcaveDensity.integral_one {b : Basis (Fin n) ℝ E} (P : LogConcave
 
 private lemma fundamentalDomain_measure_ne_top (b : Basis (Fin n) ℝ E) :
     (volume (ZSpan.fundamentalDomain b) : ℝ≥0∞) ≠ ⊤ := by
-  have hpar : (volume (_root_.parallelepiped b) : ℝ≥0∞) < ⊤ := by
+  have hpar : (volume (_root_.parallelepiped ℝ b) : ℝ≥0∞) < ⊤ := by
     rw [← Basis.coe_parallelepiped b]
     exact b.parallelepiped.isCompact.measure_lt_top
   exact ((measure_mono (ZSpan.fundamentalDomain_subset_parallelepiped b)).trans_lt hpar).ne

@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: parallelepiped now takes the scalar field explicitly
 /-
 Copyright (c) 2026 Benedek Blackthorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -81,7 +82,7 @@ theorem exists_uniform_density_in_covering_ball (b:Basis (Fin n) ℝ E) (R:ℝ)
   have h0 : ν F≠0 := ZSpan.measure_fundamentalDomain_ne_zero b
   have hnot : ν F≠⊤ := ne_of_lt
     ((measure_mono (ZSpan.fundamentalDomain_subset_parallelepiped b)).trans_lt
-    (show b.addHaar (_root_.parallelepiped b)<⊤ by rw [b.addHaar_self]; exact ENNReal.one_lt_top))
+    (show b.addHaar (_root_.parallelepiped ℝ b)<⊤ by rw [b.addHaar_self]; exact ENNReal.one_lt_top))
   refine ⟨(ν F)⁻¹ • ν.withDensity w,⟨?_⟩,?_,?_⟩
   · rw [smul_apply,hmass']; exact ENNReal.inv_mul_cancel h0 hnot
   · rw [Measure.map_smul _ hπ.aemeasurable]

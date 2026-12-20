@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: Matrix.finrank_span_range_col replaces rank_eq_finrank_span_cols (direction reversed)
 -- Modified from the upstream source for Lean 4.36 module compatibility.
 
 module
@@ -26,7 +27,7 @@ theorem exists_submatrix_det_ne_zero_of_cols_linearIndependent
     simpa [B] using hw
   -- rank of `B` is `r`
   have hBrank : B.rank = r := by
-    rw [B.rank_eq_finrank_span_cols]
+    rw [← B.finrank_span_range_col]
     rw [finrank_span_eq_card hBcol]
     simp
   -- row space has dimension at least `r`

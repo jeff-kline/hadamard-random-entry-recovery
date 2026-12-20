@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: Real.exp_natCast_mul replaces exp_nat_mul (argument order swapped)
 -- Modified from the upstream source for Lean 4.36 module compatibility.
 
 module
@@ -32,7 +33,7 @@ private lemma exp_neg_mul_nat_eq_pow (c : ℝ) (n : ℕ) :
     Real.exp (-c * ((n : ℕ) : ℝ)) = Real.exp (-c) ^ n := by
   calc
     Real.exp (-c * ((n : ℕ) : ℝ)) = Real.exp ((n : ℝ) * -c) := by congr 1; ring
-    _ = Real.exp (-c) ^ n := by rw [Real.exp_nat_mul (-c) n]
+    _ = Real.exp (-c) ^ n := by rw [Real.exp_natCast_mul n (-c)]
 
 /-- For `c > 0`, the geometric series `∑ n, exp (-c * n)` over `ℕ` converges to `(1 - exp(-c))⁻¹`. -/
 private lemma hasSum_exp_neg_mul_nat (c : ℝ) (hc : 0 < c) :

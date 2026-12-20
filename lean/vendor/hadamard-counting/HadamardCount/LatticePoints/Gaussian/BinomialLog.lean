@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: import Mathlib.Data.Nat.Choose.Bounds for Nat.choose_le_pow_div
 /-
 Copyright (c) 2026 Benedek Blackthorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -6,6 +7,7 @@ Authors: Benedek Blackthorn
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 # A logarithmic bound for binomial coefficients

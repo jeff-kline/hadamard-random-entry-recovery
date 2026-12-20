@@ -29,4 +29,13 @@ Compare with `UPSTREAM.sha256` to see which files differ.
 
 | File | Change |
 | --- | --- |
-| (none yet) | |
+| `hadamard-counting/HadamardCount/LatticePoints/Gaussian/BinomialLog.lean` | import Mathlib.Data.Nat.Choose.Bounds for Nat.choose_le_pow_div |
+| `hadamard-counting/HadamardCount/LatticePoints/CharacterApproximation.lean` | fourier lemmas now live in namespace AddCircle; qualified names |
+| `annals_reverse_minkowski/Submission/Commons/Analysis/Fourier/mFourierLift_eq_exp.lean` | qualified AddCircle.fourier and AddCircle.fourier_coe_apply |
+| `hadamard-counting/HadamardCount/LatticePoints/Density/Existence.lean` | parallelepiped now takes the scalar field explicitly |
+| `hadamard-counting/HadamardCount/LatticePoints/Gaussian/BoundedDensity.lean` | parallelepiped now takes the scalar field explicitly |
+| `annals_reverse_minkowski/Submission/Commons/LinearAlgebra/Matrix/exists_submatrix_det_ne_zero_of_cols_linearIndependent.lean` | Matrix.finrank_span_range_col replaces rank_eq_finrank_span_cols (direction reversed) |
+| `annals_reverse_minkowski/Submission/Commons/Lattice/Determinant/det_lt_of_lt_same_rank.lean` | added eq_comm to a simp set after simp-normal-form change |
+| `annals_reverse_minkowski/Submission/Commons/Analysis/LogClaim/exp_neg_two_log_sq_add_lt_one.lean` | Real.exp_natCast_mul replaces exp_nat_mul (argument order swapped) |
+| `annals_reverse_minkowski/Submission/Commons/Analysis/Asymptotics/integrable_pow_mul_exp_neg_sq.lean` | Real.exp_natCast_mul replaces exp_nat_mul (argument order swapped) |
+| `annals_reverse_minkowski/Submission/Commons/Analysis/IntegerGaussianSum/zsum_exp_neg_mul_sq_le.lean` | Real.exp_natCast_mul replaces exp_nat_mul (argument order swapped) |
