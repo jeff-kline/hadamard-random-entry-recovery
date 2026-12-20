@@ -3,6 +3,24 @@
  "packagesDir": ".lake/packages",
  "packages": [
   {
+   "type": "path",
+   "scope": "",
+   "name": "«hadamard-count-formal»",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "vendor/hadamard-counting",
+   "configFile": "lakefile.toml"
+  },
+  {
+   "type": "path",
+   "scope": "",
+   "name": "annals_reverse_minkowski",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "vendor/annals_reverse_minkowski",
+   "configFile": "lakefile.toml"
+  },
+  {
    "url": "https://github.com/leanprover-community/mathlib4.git",
    "type": "git",
    "subDir": null,

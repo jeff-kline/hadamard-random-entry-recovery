@@ -51,7 +51,10 @@ jobs:
         if: ${{ !inputs.clean }}
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: lean/.lake/build
+          path: |
+            lean/.lake/build
+            lean/vendor/hadamard-counting/.lake/build
+            lean/vendor/annals_reverse_minkowski/.lake/build
           key: lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-
@@ -66,7 +69,10 @@ jobs:
         if: ${{ always() && !cancelled() }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: lean/.lake/build
+          path: |
+            lean/.lake/build
+            lean/vendor/hadamard-counting/.lake/build
+            lean/vendor/annals_reverse_minkowski/.lake/build
           key: lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-s1
       - name: Build stage 2 (Theorem 1.2 chain)
         working-directory: lean
@@ -76,7 +82,10 @@ jobs:
         if: ${{ always() && !cancelled() }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: lean/.lake/build
+          path: |
+            lean/.lake/build
+            lean/vendor/hadamard-counting/.lake/build
+            lean/vendor/annals_reverse_minkowski/.lake/build
           key: lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-s2
       - name: Build LocalCount
         working-directory: lean
@@ -86,7 +95,10 @@ jobs:
         if: ${{ always() && !cancelled() }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: lean/.lake/build
+          path: |
+            lean/.lake/build
+            lean/vendor/hadamard-counting/.lake/build
+            lean/vendor/annals_reverse_minkowski/.lake/build
           key: lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-full
       - name: Resource monitor log
         if: ${{ always() }}
@@ -212,6 +224,23 @@ jobs:
         run: |
           if grep -E 'sorryAx' axioms.txt; then echo "sorryAx in the audit"; exit 1; fi
           echo "audit lines: $(wc -l < axioms.txt); sorryAx count: 0"
+      - name: Vendored Blackthorn closure (v1.1 port)
+        if: ${{ always() && !cancelled() }}
+        working-directory: lean
+        timeout-minutes: 20
+        run: |
+          bash scripts/build.sh LocalCount.Integration.VendorCheck
+          lake env lean LocalCount/Integration/VendorCheck.lean | tee axioms-vendor.txt
+          if grep -E 'sorryAx|ofReduceBool' axioms-vendor.txt; then echo "non-standard axiom in the vendored closure"; exit 1; fi
+      - name: Save compiled modules (vendored)
+        if: ${{ always() && !cancelled() }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            lean/.lake/build
+            lean/vendor/hadamard-counting/.lake/build
+            lean/vendor/annals_reverse_minkowski/.lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-vendor
       - name: Save bounded Lean build diagnostics
         if: ${{ always() && !cancelled() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
