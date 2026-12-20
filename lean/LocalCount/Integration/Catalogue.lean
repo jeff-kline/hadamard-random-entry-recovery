@@ -134,6 +134,7 @@ theorem catalogue_estimate_aux : D2.CatalogueEstimate := by
       exact mul_le_mul_of_nonneg_left h1 (sq_nonneg R)
     unfold HadamardCount.SingleScale.shortSublatticeVectors
     exact ⟨hcastA z hzG, hnorm, _, hMA, hfM, hrk, hdet⟩
+  have hinj : Function.Injective (castE (m := m) R) := castE_injective hR0.ne'
   obtain ⟨hfin, hcard⟩ := HadamardCount.SingleScale.small_sublattice_vectors_ncard_le_of_short_vectors
     (R_row := R * Real.sqrt (m : ℝ)) A hrank hstab hshort
   have hPle : P.card ≤ (HadamardCount.SingleScale.shortSublatticeVectors A k w
