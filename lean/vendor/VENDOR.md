@@ -45,5 +45,6 @@ Compare with `UPSTREAM.sha256` to see which files differ.
 | `annals_reverse_minkowski/Submission/Commons/Analysis/GaussianMeasure/weighted_energy_identity_moll_measurable.lean` | StrongDual.smulRightL replaces ContinuousLinearMap.smulRightL (explicit arguments changed) |
 | `annals_reverse_minkowski/Submission/Commons/Geometry/Convex/John/john_ellipsoid.lean` | StrongDual.smulRightL replaces ContinuousLinearMap.smulRightL (explicit arguments changed) |
 | `annals_reverse_minkowski/Submission/Commons/Analysis/Sobolev/memSobolev_one_of_weak_solutionH1.lean` | SchwartzMap.memLp now takes the hypothesis p ≠ 0 |
-| `annals_reverse_minkowski/Submission/Commons/Analysis/GaussianMeasure/mehler_gauge_le.lean` | import Mathlib.Analysis.Convex.Gauge (no longer transitive) |
-| `annals_reverse_minkowski/Submission/Commons/GeometryOfNumbers/EllNorm/continuousOn_integral_gauge_sq_gaussian.lean` | import Mathlib.Analysis.Convex.Gauge (no longer transitive) |
+| `annals_reverse_minkowski/Submission/Commons/Analysis/GaussianMeasure/mehler_gauge_le.lean` | public import Mathlib.Analysis.Convex.Gauge (not transitive; needed in public signatures) |
+| `annals_reverse_minkowski/Submission/Commons/GeometryOfNumbers/EllNorm/continuousOn_integral_gauge_sq_gaussian.lean` | public import Mathlib.Analysis.Convex.Gauge (not transitive; needed in public signatures) |
+| `annals_reverse_minkowski/Submission/Commons/Analysis/Sobolev/weakGradient_of_memSobolev_one.lean` | SchwartzMap.memLp now takes the hypothesis p ≠ 0 |

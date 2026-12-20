@@ -1,3 +1,4 @@
+-- Modified for Mathlib f6cd0673 in hadamard-random-entry-recovery: SchwartzMap.memLp now takes the hypothesis p ≠ 0
 -- Modified for the Hadamard counting supplement to resolve Lean build warnings.
 -- Redundant public imports removed for the Hadamard counting supplement.
 /- Modified for Lean 4.36.0 and the Lean module system. -/
@@ -133,11 +134,11 @@ theorem weakGradient_of_memSobolev_one {E : Type*} [NormedAddCommGroup E]
       exact hUI (LineDeriv.lineDerivOp (b i) (Commons.Analysis.Sobolev.cplxMap χ))
     have h1 : Integrable (fun x => (Commons.Analysis.Sobolev.cplxMap χ) x * wi i x)
         (volume : Measure E) :=
-      MemLp.integrable_mul (SchwartzMap.memLp _ 2 volume) (Lp.memLp (wi i))
+      MemLp.integrable_mul (SchwartzMap.memLp _ 2 two_ne_zero volume) (Lp.memLp (wi i))
     have h2 : Integrable (fun x =>
         (LineDeriv.lineDerivOp (b i) (Commons.Analysis.Sobolev.cplxMap χ)) x * ((ψ x : ℝ) : ℂ))
         (volume : Measure E) :=
-      MemLp.integrable_mul (SchwartzMap.memLp _ 2 volume) hψ
+      MemLp.integrable_mul (SchwartzMap.memLp _ 2 two_ne_zero volume) hψ
     have hre := congrArg Complex.reCLM hcomplex
     rw [map_neg, ← Complex.reCLM.integral_comp_comm h1, ← Complex.reCLM.integral_comp_comm h2] at hre
     simp only [Complex.reCLM_apply, Commons.Analysis.Sobolev.cplxMap_apply, Complex.ofReal_re,
@@ -207,7 +208,7 @@ theorem weakGradient_of_memSobolev_one {E : Type*} [NormedAddCommGroup E]
               ψ x * (LineDeriv.lineDerivOp (b i) (LineDeriv.lineDerivOp (b i) Φ)) x) ?_
           intro i _
           exact hψreal.integrable_mul
-            ((LineDeriv.lineDerivOp (b i) (LineDeriv.lineDerivOp (b i) Φ)).memLp 2 volume)
+            ((LineDeriv.lineDerivOp (b i) (LineDeriv.lineDerivOp (b i) Φ)).memLp 2 two_ne_zero volume)
       _ = -∑ i, ∫ x, (fderiv ℝ (⇑Φ) x) (b i) * Wi i x := by
           rw [← Finset.sum_neg_distrib]
           exact Finset.sum_congr rfl (fun i _ => key i)
@@ -354,7 +355,7 @@ theorem weakGradient_of_memSobolev_one {E : Type*} [NormedAddCommGroup E]
       have hfunΔ : (fun x => Laplacian.laplacian (⇑Φ) x) = ⇑(Laplacian.laplacian Φ) :=
         funext (fun x => (SchwartzMap.laplacian_apply Φ x).symm)
       have hΔ : MemLp (fun x => Laplacian.laplacian (⇑Φ) x) 2 (volume : Measure E) := by
-        rw [hfunΔ]; exact SchwartzMap.memLp _ 2 volume
+        rw [hfunΔ]; exact SchwartzMap.memLp _ 2 two_ne_zero volume
       have h' : Integrable (fun x => ψ x * Laplacian.laplacian (⇑Φ) x) (volume : Measure E) :=
         MemLp.integrable_mul hψreal hΔ
       rw [hΦfun] at h'
