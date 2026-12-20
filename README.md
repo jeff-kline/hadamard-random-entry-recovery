@@ -18,8 +18,6 @@ The adaptive identification theorem and its decision-tree application are formal
 
 ## What is new
 
-[[TBD: the author to approve this section; it restates the paper's own claims and must be re-checked against the final paper and the prior-art rescan.]]
-
 Write $N=n^2/\log n$.
 
 | Question | Earlier results | This paper |
