@@ -20,7 +20,7 @@ The adaptive identification theorem and its decision-tree application are formal
 
 Write $N=n^2/\log n$.
 
-| Question | Earlier results | This paper |
+| Question&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Earlier results | This paper |
 |---|---|---|
 | How many Hadamard matrices of order $n$ are there? | [Blackthorn](https://hexagonmath.org/pdf/2612.00850v1): at most $\exp(O(N))$. | The same bound holds locally: at most $\exp(O(d/\log n))$ Hadamard matrices differ from a given sign matrix in at most $d$ entries, for $n\le d\le n^2$ (Theorem 1.2). |
 | How many random entries determine a Hadamard matrix? | [Kline (2019)](https://doi.org/10.1016/j.tcs.2019.01.025): one can expect recovery after $O(N)$ random entries are **deleted**. | $O(N)$ uniformly random **observed** entries determine each fixed Hadamard matrix with probability tending to one (Theorem 1.1). |
