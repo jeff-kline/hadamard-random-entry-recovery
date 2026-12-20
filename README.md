@@ -79,6 +79,6 @@ Jeffery Kline directed the work and used AI in deriving, checking and writing it
 
 ## Citation
 
-Jeffery Kline, *A Hadamard matrix is determined by a vanishing fraction of its entries*, version [[TBD]], [doi:[[TBD]]](https://doi.org/[[TBD]]). All versions: [doi:[[TBD]]](https://doi.org/[[TBD]]). See the [citation metadata](CITATION.cff).
+Jeffery Kline, *A Hadamard matrix is determined by a vanishing fraction of its entries*, version [[TBD]], [doi:[[TBD]]](https://doi.org/[[TBD]]). All versions: [doi:[[TBD]]](https://doi.org/[[TBD]]). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
-The paper and code are available under GPL-3.0-only. [[TBD: the predecessor also licenses paper/main.tex and main.pdf under CC BY 4.0; confirm the same here.]] [License](LICENSE) · [Citation metadata](CITATION.cff)
+The paper and code are available under GPL-3.0-only. The paper itself (`paper/main.tex` and `paper/main.pdf`) is also available under CC BY 4.0. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)
