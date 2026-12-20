@@ -37,14 +37,10 @@ def castHom (s : ℝ) : Vec m →+ Euc m := AddMonoidHom.mk' (castE s) (castE_ad
 
 theorem castE_sum {ι : Type*} (s : ℝ) (t : Finset ι) (f : ι → Vec m) :
     castE s (∑ i ∈ t, f i) = ∑ i ∈ t, castE s (f i) := by
-  first
-    | exact map_sum (castHom s) f t
-    | simpa [castHom] using map_sum (castHom s) f t
+  exact map_sum (castHom s) f t
 
 theorem castE_zsmul (s : ℝ) (n : ℤ) (x : Vec m) : castE s (n • x) = n • castE s x := by
-  first
-    | exact map_zsmul (castHom s) n x
-    | simpa [castHom] using map_zsmul (castHom s) n x
+  exact map_zsmul (castHom s) n x
 
 theorem castE_injective {s : ℝ} (hs : s ≠ 0) : Function.Injective (castE (m := m) s) := by
   intro x y h
@@ -74,9 +70,7 @@ theorem gram_castE_det (s : ℝ) {k : ℕ} (g : Fin k → Vec m) :
     simp [Gm]
   have hdet : ((Rat.castHom ℝ).mapMatrix (Gm g)).det = ((gd g : ℚ) : ℝ) := by
     rw [← RingHom.map_det]
-    first
-      | rfl
-      | simp [gd]
+    rfl
   rw [h, Matrix.det_smul, hdet, Fintype.card_fin]
 
 theorem gd_ne_zero_of_gram_pos {s : ℝ} {k : ℕ} (g : Fin k → Vec m)
@@ -144,7 +138,7 @@ theorem discrete_span_of_linIndep {k : ℕ} {w : Fin k → Euc m} (hw : LinearIn
     rw [h1]
     exact hyL
   have hc1 : Continuous (fun x : Submodule.span ℤ (Set.range w) => (⟨(x : Euc m), hV x⟩ : V)) :=
-    Continuous.subtype_mk continuous_subtype_val hV
+    Continuous.subtype_mk continuous_subtypeVal hV
   have hc2 : Continuous (fun x : Submodule.span ℤ (Set.range w) =>
       (⟨(⟨(x : Euc m), hV x⟩ : V), hL x⟩ : Submodule.span ℤ (Set.range bV))) :=
     Continuous.subtype_mk hc1 hL
@@ -153,7 +147,7 @@ theorem discrete_span_of_linIndep {k : ℕ} {w : Fin k → Euc m} (hw : LinearIn
     intro x y h
     have h1 := congrArg (fun z : Submodule.span ℤ (Set.range bV) => ((z : V) : Euc m)) h
     exact Subtype.ext h1
-  haveI : DiscreteTopology (Submodule.span ℤ (Set.range bV)) := inferInstance
+  have : DiscreteTopology (Submodule.span ℤ (Set.range bV)) := inferInstance
   exact DiscreteTopology.of_continuous_injective hc2 hinj
 
 /-! ### Real-number helpers -/

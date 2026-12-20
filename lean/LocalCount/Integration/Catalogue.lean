@@ -59,13 +59,11 @@ theorem catalogue_estimate_aux : D2.CatalogueEstimate := by
     hb0Z.trans (Set.inter_eq_left.mpr hGB)
   have hdimle : dim B ≤ m := by
     have h1 := Submodule.finrank_le B
-    first
-      | simpa [dim] using h1
-      | (unfold dim; simpa using h1)
+    simpa [dim] using h1
   have hw0li : LinearIndependent ℝ (fun j => castE R (b0 j)) := linIndep_real hR0.ne' hb0li
   obtain ⟨A, hAdef⟩ : ∃ A : Submodule ℤ (Euc m),
       A = Submodule.span ℤ (Set.range fun j => castE R (b0 j)) := ⟨_, rfl⟩
-  haveI hAdisc : DiscreteTopology A := by
+  have hAdisc : DiscreteTopology A := by
     rw [hAdef]
     exact discrete_span_of_linIndep hw0li
   have hmemA : ∀ x ∈ A, ∃ g ∈ G, x = castE R g := by
@@ -115,7 +113,7 @@ theorem catalogue_estimate_aux : D2.CatalogueEstimate := by
       rw [← hcZ] at h1
       exact h1
     have hwcli : LinearIndependent ℝ (fun j => castE R (c j)) := linIndep_real hR0.ne' hcli
-    haveI hMdisc : DiscreteTopology (Submodule.span ℤ (Set.range fun j => castE R (c j))) :=
+    have hMdisc : DiscreteTopology (Submodule.span ℤ (Set.range fun j => castE R (c j))) :=
       discrete_span_of_linIndep hwcli
     have hMA : Submodule.span ℤ (Set.range fun j => castE R (c j)) ≤ A := by
       rw [Submodule.span_le]
@@ -135,11 +133,7 @@ theorem catalogue_estimate_aux : D2.CatalogueEstimate := by
       have h1 : ((dot z z : ℚ) : ℝ) ≤ (m : ℝ) := by exact_mod_cast hzdot
       exact mul_le_mul_of_nonneg_left h1 (sq_nonneg R)
     unfold HadamardCount.SingleScale.shortSublatticeVectors
-    first
-      | exact ⟨hcastA z hzG, hnorm, _, hMA, hfM, hrk, hdet⟩
-      | (rw [Set.mem_setOf_eq]; exact ⟨hcastA z hzG, hnorm, _, hMA, hfM, hrk, hdet⟩)
-      | (simp only [Set.mem_setOf_eq]; exact ⟨hcastA z hzG, hnorm, _, hMA, hfM, hrk, hdet⟩)
-  have hinj : Function.Injective (castE (m := m) R) := castE_injective hR0.ne'
+    exact ⟨hcastA z hzG, hnorm, _, hMA, hfM, hrk, hdet⟩
   obtain ⟨hfin, hcard⟩ := HadamardCount.SingleScale.small_sublattice_vectors_ncard_le_of_short_vectors
     (R_row := R * Real.sqrt (m : ℝ)) A hrank hstab hshort
   have hPle : P.card ≤ (HadamardCount.SingleScale.shortSublatticeVectors A k w

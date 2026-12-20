@@ -30,9 +30,7 @@ theorem ball_estimate_aux : BallEstimate := by
     hb0Z.trans (Set.inter_eq_left.mpr hGB)
   have hdimle : dim B ≤ m := by
     have h1 := Submodule.finrank_le B
-    first
-      | simpa [dim] using h1
-      | (unfold dim; simpa using h1)
+    simpa [dim] using h1
   have hvli : LinearIndependent ℝ (fun j => castE (1 : ℝ) (b0 j)) :=
     linIndep_real one_ne_zero hb0li
   obtain ⟨V, bV, hbV⟩ : ∃ (V : Submodule ℝ (Euc m)) (bV : Module.Basis (Fin (dim B)) ℝ V),
@@ -43,9 +41,7 @@ theorem ball_estimate_aux : BallEstimate := by
     rw [Submodule.map_span, ← Set.range_comp]
     have h1 : ((V.subtype.restrictScalars ℤ) ∘ bV) = fun j => castE (1 : ℝ) (b0 j) :=
       funext fun j => hbV j
-    first
-      | rw [h1]
-      | exact congrArg (fun f => Submodule.span ℤ (Set.range f)) h1
+    rw [h1]
   have hL1 : ∀ u : V, u ∈ Submodule.span ℤ (Set.range bV) →
       ∃ g ∈ G, (u : Euc m) = castE 1 g := by
     intro u hu
@@ -82,7 +78,7 @@ theorem ball_estimate_aux : BallEstimate := by
     linarith
   have hlog := HadamardCount.LatticePoints.log_card_ball_le V bV (0 : Euc m) (0 : Euc m) 2 N D h
     (2 * Real.sqrt N) hN.le hD hh hGeom hk le_rfl
-  haveI : DiscreteTopology (Submodule.span ℤ (Set.range bV)) := inferInstance
+  have : DiscreteTopology (Submodule.span ℤ (Set.range bV)) := inferInstance
   have hfin := (HadamardCount.LatticePoints.ambientTranslateBall_projection V
     (Submodule.span ℤ (Set.range bV)) (0 : Euc m) (0 : Euc m) (2 * Real.sqrt N)).1
   have hinj : Function.Injective (castE (m := m) 1) := castE_injective one_ne_zero
