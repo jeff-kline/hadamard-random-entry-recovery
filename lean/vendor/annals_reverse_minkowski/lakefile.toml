@@ -13,7 +13,7 @@ rev = "f6cd0673a49f02d6e4e9f2c5b05c5e9b1da792b1"
 
 [[lean_lib]]
 name = "Submission"
-globs = ["Submission.+"]
+globs = ["Submission", "Submission.+"]
 
 [[lean_lib]]
 name = "ChallengeDeps"
