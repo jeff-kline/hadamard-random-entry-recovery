@@ -1,0 +1,8 @@
+'LocalCount.local_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalCount.Unconditional.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalCount.Unconditional.recovery_bernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalCount.Unconditional.recovery_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalCount.Unconditional.prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalCount.Unconditional.counting_iff_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalCount.Unconditional.random_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalCount.Unconditional.adaptive_hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]

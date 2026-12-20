@@ -276,6 +276,7 @@ jobs:
             LocalCount.Unconditional.recovery_replacement LocalCount.Unconditional.prediction \
             LocalCount.Unconditional.counting_iff_prediction LocalCount.Unconditional.random_signs \
             LocalCount.Unconditional.adaptive_hadamard
+          grep . axioms-u.txt | cmp - ../evidence/lean-axioms-v1.1.txt && echo "MATCH: evidence/lean-axioms-v1.1.txt"
       - name: Save bounded Lean build diagnostics
         if: ${{ always() && !cancelled() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
