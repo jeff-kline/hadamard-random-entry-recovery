@@ -12,7 +12,7 @@ Predicting a single unseen entry characterizes when Blackthorn's bound can be im
 
 At every order $n\ge2$ admitting a Hadamard matrix, any fixed set of cells that distinguishes all Hadamard matrices of order $n$ has more than $n^2/4$ cells, yet $O(N)$ adaptive queries identify every one of them with certainty. More generally, suppose that for every codeword of a binary code of length $\ell$, observing each coordinate independently with probability $p$ leaves an expected number of competing codewords at most $1/2$. Then $O(p\ell)$ deterministic adaptive queries identify every codeword. For example, for $t\ge1$ and $m\ge2$, $O(t2^t\log m)$ such queries identify every function computed by a decision tree of depth $t$ on $m$ variables, improving Bshouty's deterministic bound $O(t4^t\log m)$.
 
-The adaptive identification theorem and its decision-tree application are formally verified in Lean 4. The local counting theorem and its main consequences are also formally verified; the lattice results they use come from Blackthorn's Lean formalization, which we adapt and include.
+The local counting theorem, the adaptive identification theorem and their main consequences are formally verified in Lean 4; the lattice inputs come from Blackthorn's Lean formalization.
 
 ## What is new
 
