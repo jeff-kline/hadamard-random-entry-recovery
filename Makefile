@@ -14,6 +14,7 @@ paper:
 # Lean 4 formalization: needs elan; downloads the Mathlib cache (several gigabytes).
 lean:
 	@mkdir -p build
-	cd lean && lake exe cache get && lake build LocalCount
-	cd lean && lake env lean LocalCountAudit.lean | grep . > ../build/lean-axioms.txt
+	cd lean && bash scripts/check-config.sh && lake exe cache get && bash scripts/build.sh LocalCount
+	cd lean && lake env lean LocalCountAudit.lean > ../build/lean-axioms.raw
+	grep . build/lean-axioms.raw > build/lean-axioms.txt
 	cmp build/lean-axioms.txt evidence/lean-axioms.txt && echo "MATCH: Lean axiom report equals evidence/lean-axioms.txt"

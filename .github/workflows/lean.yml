@@ -1,12 +1,12 @@
 # Lean build for the formalization in lean/.
-# Runs on pushes to main or lean that touch lean/ (and on manual dispatch); a newer push cancels a
+# Runs on pushes to the branches below that touch lean/ (and on manual dispatch); a newer push cancels a
 # superseded run. Compiled modules (lean/.lake/build) are cached across runs and saved after each build
 # stage, so a run that dies part-way keeps its progress. Dispatch with clean=true for an uncached
 # verification build (used for the release record). 30-minute job timeout (owner ceiling); 20 per build stage.
 name: lean
 on:
   push:
-    branches: [main, lean]
+    branches: [main, lean, 'lean-*']
     paths:
       - 'lean/**'
       - '.github/workflows/lean.yml'
@@ -25,6 +25,9 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash # includes pipefail for the axiom-report pipelines
     steps:
       - name: Free disk space
         run: |
@@ -34,6 +37,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Check Lean warning configuration and log handling
+        working-directory: lean
+        run: |
+          bash scripts/check-config.sh
+          bash scripts/test-build-log.sh
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
           lake-package-directory: lean
@@ -53,7 +61,7 @@ jobs:
       - name: Build stage 1 (Section 2-3 chain)
         working-directory: lean
         timeout-minutes: 20
-        run: lake build LocalCount.Level.Statements
+        run: bash scripts/build.sh LocalCount.Level.Statements
       - name: Save compiled modules (stage 1)
         if: ${{ always() && !cancelled() }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
@@ -63,7 +71,7 @@ jobs:
       - name: Build stage 2 (Theorem 1.2 chain)
         working-directory: lean
         timeout-minutes: 20
-        run: lake build LocalCount.Final
+        run: bash scripts/build.sh LocalCount.Final
       - name: Save compiled modules (stage 2)
         if: ${{ always() && !cancelled() }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
@@ -73,7 +81,7 @@ jobs:
       - name: Build LocalCount
         working-directory: lean
         timeout-minutes: 20
-        run: lake build LocalCount
+        run: bash scripts/build.sh LocalCount
       - name: Save compiled modules (full)
         if: ${{ always() && !cancelled() }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
@@ -96,7 +104,7 @@ jobs:
             if grep -nE '\bsorry\b|\badmit\b|native_decide|^axiom ' "$f"; then bad=1; fi
           done
           if [ $bad = 1 ]; then echo "placeholder in the closure of Theorem 1.9"; exit 1; fi
-          lake build LocalCount.Adaptive.Theorem
+          bash scripts/build.sh LocalCount.Adaptive.Theorem
           lake env lean AdaptiveAudit.lean | tee axioms-adaptive.txt
           grep -q "adaptive_identification' depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms-adaptive.txt
           echo "Theorem 1.9: placeholder-free closure, standard axioms only."
@@ -113,7 +121,7 @@ jobs:
             if grep -nE '\bsorry\b|\badmit\b|native_decide|^axiom ' "$f"; then bad=1; fi
           done
           if [ $bad = 1 ]; then echo "placeholder in the closure of the decision-tree results"; exit 1; fi
-          lake build LocalCount.DecisionTree.Theorem
+          bash scripts/build.sh LocalCount.DecisionTree.Theorem
           lake env lean DecisionTreeAudit.lean | tee axioms-dt.txt
           for d in dt_dist dt_count dt_identification; do
             grep -q "$d' depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms-dt.txt
@@ -132,7 +140,7 @@ jobs:
             if grep -nE '\bsorry\b|\badmit\b|native_decide|^axiom ' "$f"; then bad=1; fi
           done
           if [ $bad = 1 ]; then echo "placeholder in the closure of Proposition 5.2"; exit 1; fi
-          lake build LocalCount.Sparse.Theorem
+          bash scripts/build.sh LocalCount.Sparse.Theorem
           lake env lean SparseAudit.lean | tee axioms-sparse.txt
           grep -q "sparse_range' depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms-sparse.txt
           echo "Proposition 5.2: placeholder-free closure, standard axioms only."
@@ -149,7 +157,7 @@ jobs:
             if grep -nE '\bsorry\b|\badmit\b|native_decide|^axiom |\bunsafe\b|implemented_by' "$f"; then bad=1; fi
           done
           if [ $bad = 1 ]; then echo "placeholder in the closure of L4+ package A"; exit 1; fi
-          lake build LocalCount.L4Plus.Assemble
+          bash scripts/build.sh LocalCount.L4Plus.Assemble
           lake env lean L4PlusAudit.lean | tee axioms-l4plus.txt
           for d in ldet_bot ldet_nonneg ldet_coord pot_submod exists_largest_minimizer Phi_le U_le pot_U U_largest U_mono U_unique U_one_E U_one_E_zero; do
             grep -qE "HeightData\.$d' (depends on axioms: \[|does not depend on any axioms)" axioms-l4plus.txt
@@ -173,7 +181,7 @@ jobs:
             if grep -nE '\bsorry\b|\badmit\b|native_decide|^axiom |\bunsafe\b|implemented_by' "$f"; then bad=1; fi
           done
           if [ $bad = 1 ]; then echo "placeholder in the closure of Theorem 1.2 (conditional)"; exit 1; fi
-          lake build LocalCount.Final
+          bash scripts/build.sh LocalCount.Final
           lake env lean FinalAudit.lean | tee axioms-final.txt
           grep -q "local_count_of_inputs' depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms-final.txt
           if grep -E 'sorryAx|ofReduceBool' axioms-final.txt; then echo "non-standard axiom"; exit 1; fi
@@ -204,3 +212,11 @@ jobs:
         run: |
           if grep -E 'sorryAx' axioms.txt; then echo "sorryAx in the audit"; exit 1; fi
           echo "audit lines: $(wc -l < axioms.txt); sorryAx count: 0"
+      - name: Save bounded Lean build diagnostics
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: lean-build-logs-${{ github.run_attempt }}
+          path: build/lean-logs/*.log
+          if-no-files-found: ignore
+          retention-days: 7
