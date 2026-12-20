@@ -25,9 +25,7 @@ Before this paper, the best known upper bound on the number of Hadamard matrices
 - **Decision trees (Lemma 7.4, Corollary 7.5).** For $t\ge1$ and $m\ge2$, $O(t2^t\log m)$ deterministic adaptive membership queries identify every function computed by a decision tree of depth $t$ on $m$ variables. For $1\le t\le m/2$ this is within a factor $O(t)$ of the lower bound $\Omega(2^t\log m)$. The same number of queries was known, even nonadaptively, for functions of at most $t$ variables (Bshouty and Costa). For adaptive strategies this is a factor $2^t$ below Bshouty's deterministic bound $O(t4^t\log m)$ (Theorem 8 of his survey). Bshouty and Haddad-Zaknoon give polynomial-time algorithms using $2^{5.83t}+2^{2t+o(t)}\log m$ queries (deterministic) and $\tilde O(4^t)+2^t\log m$ (randomized); ours is the smaller bound when $\log m$ is small compared with $2^t/t$.
 - **Counting and prediction are equivalent at scale $N$ (Corollaries 1.5 and 1.6).** The last claim of the abstract.
 
-[[TBD: confirm theorem numbers against the frozen paper; they match the compiled draft of 19 December 2026 and may shift.]]
-
-The following are not new. The lattice inputs are Blackthorn's, and rest on Letwin, Reis and Rothvoss, on Stuhler, on Regev and Stephens-Davidowitz, and on Banaszczyk. Entropy inequalities for sums are classical in additive combinatorics. The paper says explicitly which step of Blackthorn's Theorem 3.1 it applies to arbitrary rational subspaces (Lemma 2.7, checked by reconstruction and not covered by Blackthorn's Lean files).
+The following are not new. The lattice inputs are Blackthorn's, and rest on Letwin, Reis and Rothvoss, on Stuhler, on Regev and Stephens-Davidowitz, and on Banaszczyk. Entropy inequalities for sums are classical in additive combinatorics. The paper says explicitly which step of Blackthorn's Theorem 3.1 it applies to arbitrary rational subspaces (Lemma 2.7, checked by reconstruction).
 
 These statements are bounded by the sources we searched. [[TBD: link the prior-work record, if it is released.]]
 
@@ -44,21 +42,27 @@ Blackthorn proved the upper bound $\exp(O(n^2/\log n))$ on the number of Hadamar
 - Section 3 proves the one-level inequality, Section 4 the row bound, and Section 5 deduces the local count.
 - Section 6 proves the recovery, counting and prediction results, and Section 7 the adaptive theorem and its decision-tree application.
 
-[[TBD: section numbers above follow the draft's organization paragraph; verify against the final paper.]]
-
 | Claim | Status |
 |---|---|
 | Theorems 1.1 and 1.2, and the results that depend on them | proved on paper; checked by process-separated AI reviews and by an examination from a second model family; independent human expert review [[TBD]] |
-| Theorem 1.9, Lemma 7.4, Corollary 7.5, Proposition 1.3 | proved on paper; formalized in Lean 4 [[TBD: final scope]] |
-| Theorem 1.2 | [[TBD: formalized / formalized conditional on `LatticeFacts` / not formalized]] |
+| Theorem 1.9, Lemma 7.4, Corollary 7.5, Propositions 1.3 and 5.2 | proved on paper; formalized in Lean 4 in full |
+| Theorem 1.2 | proved on paper without conditions; formalized in Lean 4 conditional on five lattice facts that Lean takes as hypotheses |
 
-A Lean 4 formalization on [[TBD: path in the release repository, e.g. `lean/`]] checks the following. [[TBD: final scope; drafting-time facts only.]]
-- Theorem 1.9 (adaptive identification), with the least distance allowed to be any positive integer lower bound, and with a formal constant; Lemma 7.4 and Corollary 7.5 (decision trees), with a constant that does not depend on $m$ or $t$; Proposition 1.3, in full. Each uses only Lean's standard axioms and depends on no unproved statement.
-- Proposition 1.4 (pigeonhole), apart from its last sentence, which uses Theorem 1.1.
-- Theorem 1.1 and Corollaries 1.5, 1.6, 1.7 and 1.10 in versions that take Theorem 1.2 as a hypothesis.
-- Theorem 1.2 is not formalized as of this draft. The one-level inequality is under way relative to a structure `LatticeFacts` of lattice inputs; see [VERIFICATION.md](VERIFICATION.md) for the disclosures.
+The directory [`lean/`](lean/) holds a Lean 4 formalization with Mathlib. It contains no `sorry`, and every formal proof uses only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The [CI workflow](.github/workflows/lean.yml) checks both on every change to the formalization.
+- **In full.** Theorem 1.9, with the least distance allowed to be any positive integer lower bound (the formal constant is $K=1188$); Lemma 7.4 and Corollary 7.5, with a constant that does not depend on $m$ or $t$; Proposition 5.2, with a counting form of Chernoff's bound in place of Bernstein's inequality; Proposition 1.3; and Proposition 1.4 apart from its last sentence, which uses Theorem 1.1.
+- **Theorem 1.2: unconditional on paper, conditional in Lean.** The paper proves Theorem 1.2 without conditions. Lean proves `local_count_of_inputs`: five lattice facts imply the statement of Theorem 1.2. Lean takes the five facts as hypotheses and does not prove them:
+  1. three properties of the determinant $H(V)$ of the lattice $V\cap\mathbb Z^m$ of a rational subspace $V$: $H\ge1$, $H=1$ on coordinate subspaces, and Stuhler's inequality $H(V\cap W)H(V+W)\le H(V)H(W)$;
+  2. the volume identity for the projection of $V\cap\mathbb Z^m$ along a subspace $T\le V$;
+  3. the volume identity for its dual;
+  4. the lattice-point bound of Lemma 2.2;
+  5. the short-vector catalogue bound from Step 3 of the proof of Blackthorn's Theorem 3.1.
 
-Run `make lean` (needs `elan`; downloads the Mathlib cache), or see the CI run named in [VERIFICATION.md](VERIFICATION.md).
+  Facts 4 and 5 follow from results that Blackthorn proves in Lean; we have not connected the two formalizations. A separate AI review, not machine-checked, found that the true heights of integer lattices satisfy all five facts as stated in Lean, given Stuhler's inequality, the classical volume identities and Blackthorn's Lean results. Lean also records the unconditional statement as the proposition `LocalCountStatement`, without proof, for future integration.
+- **Consequences.** Theorem 1.1 and Corollaries 1.5, 1.6, 1.7 and 1.10 are formalized with Theorem 1.2 as a hypothesis, so with the conditional theorem they hold under the same five facts.
+- **Changes of route.** Lemma 5.1 is proved without projections, by Parseval's identity and Cauchy–Schwarz. The coordinate step in Lemma 2.9 comes from Stuhler's inequality. The entropy inequalities are used in finite form. In the proof of Lemma 3.2 a pointwise AM–GM bound replaces a use of Cauchy–Schwarz. Theorem 4.1 uses a shorter dyadic schedule of stages. Section 5 splits at $d=n^2/\log^6 n$ rather than $n^2/\log^4 n$ and uses a recursion over decreasing sums.
+- **Planned for version 1.1.** Connect this formalization to Blackthorn's, so that the five facts are proved in Lean rather than assumed.
+
+To build locally (needs `elan`; downloads the Mathlib cache): `cd lean && lake exe cache get && lake build LocalCount`. Then `lake env lean LocalCountAudit.lean` prints the axioms of every audited declaration.
 
 No result depends on a numerical computation.
 
