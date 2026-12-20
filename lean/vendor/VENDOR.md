@@ -1,6 +1,6 @@
 # Vendored third-party Lean files
 
-This directory holds a copy of part of Ben Blackthorn's Lean formalization of the counting bound for
+This directory holds a copy of part of Benedek Blackthorn's Lean formalization of the counting bound for
 Hadamard matrices, with the reverse Minkowski formalization bundled with it, adapted to this
 project's pin (Lean v4.37.0-rc2, Mathlib f6cd0673). Upstream targets Lean v4.36.0 and Mathlib
 fc4f59e.
