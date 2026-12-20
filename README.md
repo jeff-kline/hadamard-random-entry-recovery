@@ -30,7 +30,7 @@ Write $N=n^2/\log n$.
 
 The sampling hypothesis of Theorem 1.9 is that, for every codeword of a binary code of length $\ell$, observing each coordinate independently with probability $p$ leaves an expected number of competing codewords at most $1/2$. The decision-tree bound holds for $t\ge1$ and $m\ge2$; for $1\le t\le m/2$ it is within a factor $O(t)$ of the lower bound $\Omega(2^t\log m)$. The same number of queries was known, even nonadaptively, for functions of at most $t$ variables (Bshouty and Costa), and Bshouty and Haddad-Zaknoon give polynomial-time algorithms using $2^{5.83t}+2^{2t+o(t)}\log m$ queries (deterministic) and $\tilde O(4^t)+2^t\log m$ (randomized); our bound is the smaller one when $\log m$ is small compared with $2^t/t$, and the randomized bound when $\log m$ is large compared with $2^t$ times a polynomial in $t$. We do not consider the running time of our adaptive strategies, and the proofs of the recovery results give no efficient decoder.
 
-**Formal verification.** The main results are formalized in Lean 4 with Mathlib. The adaptive identification theorem and its decision-tree application are verified in full, as are Propositions 1.3 and 5.2. Since version 1.1, the local counting theorem and its main consequences (Theorem 1.1 and Corollaries 1.5–1.7 and 1.10) are verified without conditions; the lattice results they use come from Blackthorn's Lean formalization, which we adapt and include. The formalization contains no unfinished proofs and uses only Lean's standard axioms. Details are under [Paper and verification](#paper-and-verification).
+**Formal verification.** The main results are formalized in Lean 4 with Mathlib. The adaptive identification theorem and its decision-tree application are verified in full, as are Propositions 1.3 and 5.2. Since version 1.1, the local counting theorem and its main consequences (Theorem 1.1 and Corollaries 1.5–1.7 and 1.10) are verified too; the lattice results they use come from Blackthorn's Lean formalization, which we adapt and include. The formalization contains no unfinished proofs and uses only Lean's standard axioms. Details are under [Paper and verification](#paper-and-verification).
 
 The following are not new. The lattice inputs are Blackthorn's, and rest on Letwin, Reis and Rothvoss, on Stuhler, on Regev and Stephens-Davidowitz, and on Banaszczyk. Entropy inequalities for sums are classical in additive combinatorics. The paper says explicitly which step of Blackthorn's Theorem 3.1 it applies to arbitrary rational subspaces (Lemma 2.7, checked by reconstruction); that use is not covered by Blackthorn's Lean files; our formalization derives it from results proved there.
 
@@ -49,15 +49,19 @@ Blackthorn proved the upper bound $\exp(O(n^2/\log n))$ on the number of Hadamar
 - Section 3 proves the one-level inequality, Section 4 the row bound, and Section 5 deduces the local count.
 - Section 6 proves the recovery, counting and prediction results, and Section 7 the adaptive theorem and its decision-tree application.
 
-| Claim | Status |
-|---|---|
-| Theorems 1.1 and 1.2, and the results that depend on them | proved on paper; checked by process-separated AI reviews and by an examination from a second model family; no independent human expert review |
-| Theorem 1.9, Lemma 7.4, Corollary 7.5, Propositions 1.3 and 5.2 | proved on paper; formalized in Lean 4 in full |
-| Theorem 1.2, Theorem 1.1 and Corollaries 1.5, 1.6, 1.7 and 1.10 | proved on paper without conditions; formalized in Lean 4 without conditions (version 1.1) |
+| Result | Proof in the paper | Formalized in Lean 4 |
+|---|---|---|
+| Theorems 1.1 and 1.2; Corollaries 1.5, 1.6, 1.7 and 1.10 | yes | yes |
+| Theorem 1.9, Lemma 7.4, Corollary 7.5 | yes | yes |
+| Propositions 1.3 and 5.2 | yes | yes |
+| Proposition 1.4 | yes | yes, except its last sentence |
+| Remark 1.8 (noise) | yes | no |
+
+The paper's proofs were checked by process-separated AI reviews and by an examination from a second model family; no independent human expert has examined them.
 
 The directory [`lean/`](lean/) holds a Lean 4 formalization with Mathlib. It contains no `sorry`, and every formal proof uses only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The [CI workflow](.github/workflows/lean.yml) checks both on every change to the formalization.
-- **In full.** Theorem 1.9, with the least distance allowed to be any positive integer lower bound (the formal constant is $K=1188$); Lemma 7.4 and Corollary 7.5, with a constant that does not depend on $m$ or $t$; Proposition 5.2, with a counting form of Chernoff's bound in place of Bernstein's inequality; Proposition 1.3; and Proposition 1.4 apart from its last sentence, which uses Theorem 1.1.
-- **Theorem 1.2, without conditions (version 1.1).** `LocalCount.local_count` proves the statement `LocalCountStatement` of Theorem 1.2. Version 1.0 proved only `local_count_of_inputs`: five lattice facts, taken as hypotheses, imply the statement of Theorem 1.2. The five facts are:
+- **In full.** Theorem 1.9, with the least distance allowed to be any positive integer lower bound (the formal constant is $K=1188$); Lemma 7.4 and Corollary 7.5, with a constant that does not depend on $m$ or $t$; Proposition 5.2, with a counting form of Chernoff's bound in place of Bernstein's inequality; Proposition 1.3; and Proposition 1.4 apart from its last sentence.
+- **Theorem 1.2 (since version 1.1).** `LocalCount.local_count` proves the statement `LocalCountStatement` of Theorem 1.2. Version 1.0 proved only `local_count_of_inputs`: five lattice facts, taken as hypotheses, imply the statement of Theorem 1.2. The five facts are:
   1. three properties of the Gram determinant $H(V)$ of the lattice $V\cap\mathbb Z^m$ of a rational subspace $V$: $H\ge1$, $H=1$ on coordinate subspaces, and Stuhler's inequality $H(V\cap W)H(V+W)\le H(V)H(W)$;
   2. the volume identity for the projection of $V\cap\mathbb Z^m$ along a subspace $T\le V$;
   3. the volume identity for the dual of that lattice;
@@ -66,7 +70,8 @@ The directory [`lean/`](lean/) holds a Lean 4 formalization with Mathlib. It con
 
   Version 1.1 proves all five, in [`lean/LocalCount/Integration/`](lean/LocalCount/Integration/). Facts 1–3 are proved directly. Facts 4 and 5 are derived from results of Blackthorn's Lean formalization: his binomial bound on lattice points in a ball (`log_card_ball_le`) and his short-vector catalogue (`small_sublattice_vectors_ncard_le_of_short_vectors` with `exists_catalogue_span_vectors`). Our formalization derives the bound of Lemma 2.7, for arbitrary rational subspaces, from facts 3 and 5.
 - **Blackthorn's formalization, included.** [`lean/vendor/`](lean/vendor/) holds a copy of the part of his formalization that these results need (363 files, Apache-2.0). Nineteen files were adapted to the version of Mathlib used here, following renamed or changed Mathlib definitions; no result in them changed its meaning. [`lean/vendor/VENDOR.md`](lean/vendor/VENDOR.md) lists each change, and `lean/vendor/UPSTREAM.sha256` records the upstream files.
-- **Consequences.** Theorem 1.1, in all three observation models, and Corollaries 1.5, 1.6, 1.7 and 1.10 are proved without conditions in [`Unconditional.lean`](lean/LocalCount/Integration/Unconditional.lean), each from its version with Theorem 1.2 as a hypothesis.
+- **Consequences (since version 1.1).** Theorem 1.1, in all three observation models, and Corollaries 1.5, 1.6, 1.7 and 1.10 are proved in [`Unconditional.lean`](lean/LocalCount/Integration/Unconditional.lean), each from its version with Theorem 1.2 as a hypothesis.
+- **Not formalized.** The last sentence of Proposition 1.4, which compares part (ii) with Theorem 1.1, and Remark 1.8 (noise).
 - **Changes of route.** Lemma 5.1 is proved without projections, by Parseval's identity and Cauchy–Schwarz. The coordinate step in Lemma 2.9 comes from Stuhler's inequality. The entropy inequalities are used in finite form. In the proof of Lemma 3.2 a pointwise AM–GM bound replaces a use of Cauchy–Schwarz. Theorem 4.1 uses a shorter dyadic schedule of stages. Section 5 splits at $d=n^2/\log^6 n$ rather than $n^2/\log^4 n$ and uses a recursion over decreasing sums.
 
 To build locally (needs `elan`; downloads the Mathlib cache): `make lean` builds the version 1.0 targets and compares their axiom report with [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt); `make lean-v1.1` also compiles the vendored files (the Mathlib cache does not cover them), Theorem 1.2 and its unconditional consequences, and compares their axiom report with [`evidence/lean-axioms-v1.1.txt`](evidence/lean-axioms-v1.1.txt).
