@@ -280,3 +280,6 @@ Validated and applied:
   remarks removed. Withheld: frozen manuscript copies and third-party texts (digests only), plans,
   prompts, an excerpt of the private notes used as a review input (digest only), and a stopped,
   partial audit of a possible refinement of the round count that the paper does not use.
+
+## 2026-12-20 r7 scope corrected (outside reading)
+- ADMISSION.md and audit/README.md had called r7 a blind examination of the whole paper; its Stage 1 packet (statement.md) assumes Theorem 1.2 and targets adaptive identification, decision trees, comparisons and disclosures. Corrected; r2 described as covering the core mathematics (its ledger lists Lemmas 3.2, 3.3, Prop 3.1, lattice extensions, Thm 4.1, Thm 1.2).
